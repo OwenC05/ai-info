@@ -258,7 +258,7 @@ async function fillThinSnippets(items: Item[], pageMeta: PageMetaCache): Promise
 }
 
 export interface IngestOptions {
-  /** Length of the window an edition covers. Nothing is remembered between runs yet, so overlapping windows repeat items. */
+  /** Length of the window an edition covers. Windows overlap from one day to the next; the edition step leaves out what earlier editions covered. */
   hours: number;
   dataDir: string;
   /** Restrict the run to these source ids. */

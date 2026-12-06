@@ -1,0 +1,88 @@
+name: Morning edition
+
+# Writes the day's edition and commits it to main. Vercel deploys every push to main,
+# so the reader app shows the new edition about a minute later.
+
+on:
+  schedule:
+    # 05:10 in London, summer and winter. The edition is due by 07:00; a run takes a few
+    # minutes, and GitHub can start a scheduled run late when it is busy.
+    - cron: '10 5 * * *'
+      timezone: 'Europe/London'
+    # A second try an hour later, in case the first was dropped or failed.
+    # It does nothing when today's edition is already published.
+    - cron: '10 6 * * *'
+      timezone: 'Europe/London'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: morning-edition
+  cancel-in-progress: false
+
+jobs:
+  edition:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      # The pipeline names an edition by the local date.
+      TZ: Europe/London
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: See whether today's edition is already published
+        id: today
+        run: |
+          date="$(date +%F)"
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          if [ -f "editions/$date.json" ]; then
+            echo "published=true" >> "$GITHUB_OUTPUT"
+            echo "The edition for $date is already published. Nothing to do."
+          else
+            echo "published=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.today.outputs.published == 'false'
+        with:
+          node-version: 24
+          package-manager-cache: false
+
+      - name: Install
+        if: steps.today.outputs.published == 'false'
+        run: |
+          npm install --global pnpm@12.6.0
+          pnpm install --frozen-lockfile
+
+      # The collector's record of pages it has seen, which is how it tells a newly listed
+      # page from an old one. Each run saves its own copy and the next run starts from the latest.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        if: steps.today.outputs.published == 'false'
+        with:
+          path: data/cache
+          key: page-meta-${{ github.run_id }}
+          restore-keys: page-meta-
+
+      - name: Write the edition
+        if: steps.today.outputs.published == 'false'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: pnpm edition --publish
+
+      # An edition the app cannot build must not reach main: the build there would fail too.
+      - name: Check that the reader app builds with it
+        if: steps.today.outputs.published == 'false'
+        run: pnpm build
+
+      - name: Publish
+        if: steps.today.outputs.published == 'false'
+        env:
+          DATE: ${{ steps.today.outputs.date }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add editions
+          git commit -m "Edition for $DATE"
+          git push || { git pull --rebase && git push; }

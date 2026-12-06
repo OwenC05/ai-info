@@ -1,4 +1,5 @@
 import { z } from 'zod/v4';
+import { renderCovered, type CoveredStory } from './covered';
 import { hostOf } from './lib/url';
 import { callStructured, RefusalError, type CallUsage, type ModelId } from './llm';
 import { describeSignals, shortDate } from './report';
@@ -62,6 +63,12 @@ The deep dive must not also appear in the briefing. If the day's most important 
 # Also notable
 
 Up to ${MAX_ALSO_NOTABLE} further candidates that deserve a one-line mention and a link, each with a note of at most 20 words. The reader sees the title next to the note, so the note adds what the title leaves out (who, how much, why it is worth a look) and never restates it. Do not repeat anything already in the briefing, the reserves or the deep dive.
+
+# What the reader has already read
+
+When there are earlier editions, the message lists their stories and deep dives under <already_covered>. The reader has read them. The pages those editions were written from have been taken out of the candidates, but other coverage of the same events may remain.
+
+Do not give a place in the briefing, the reserves, the deep dive or the further links to a candidate that only repeats a story on that list. A real development in one of those stories is different: a result, a response, a reversal, new figures. Treat it as a new story, judge it on its merits, and make the working headline say what is new.
 
 # Things to know
 
@@ -174,16 +181,27 @@ export interface TriageResult {
   usage: CallUsage[];
 }
 
-export async function runTriage(
-  items: Item[],
-  opts: { model: ModelId; fallbackModel: ModelId; today: string; since: string },
-): Promise<TriageResult> {
+export interface TriageBrief {
+  today: string;
+  since: string;
+  /** What earlier editions gave the reader, which today's must not repeat. */
+  covered?: CoveredStory[];
+}
+
+/** The message the model is given: the date, what the reader has already read, and the numbered candidates. */
+export function renderBrief(items: Item[], brief: TriageBrief): string {
+  const covered = brief.covered?.length ? `<already_covered>\n${renderCovered(brief.covered)}\n</already_covered>\n\n` : '';
+  return (
+    `Today is ${brief.today}. The candidates below were published or first surfaced since ${brief.since}.\n\n` +
+    `${covered}<candidates>\n${renderCandidates(items)}\n</candidates>`
+  );
+}
+
+export async function runTriage(items: Item[], opts: TriageBrief & { model: ModelId; fallbackModel: ModelId }): Promise<TriageResult> {
   const request = {
     label: 'triage',
     system: SYSTEM,
-    user:
-      `Today is ${opts.today}. The candidates below were published or first surfaced since ${opts.since}.\n\n` +
-      `<candidates>\n${renderCandidates(items)}\n</candidates>`,
+    user: renderBrief(items, opts),
     schema: TriageOutput,
     maxTokens: 16_000,
   };

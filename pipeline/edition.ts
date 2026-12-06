@@ -1,5 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { dropCovered, loadCovered } from './covered';
 import type { IngestResult } from './ingest';
 import { anchorConcepts } from './lib/anchor';
 import { glossaryKey, mergeConcepts, type Concept } from './lib/glossary';
@@ -307,6 +308,8 @@ export interface EditionOptions {
   reuseSelection: boolean;
   /** Where the reader app looks for editions. When set, the edition is also saved there as <date>.json. */
   publishDir?: string;
+  /** Where the editions already published are kept. When set, today's edition leaves out what they covered. */
+  earlierEditionsDir?: string;
   log: (line: string) => void;
   now?: Date;
 }
@@ -316,12 +319,20 @@ async function prepareMaterials(opts: EditionOptions, now: Date): Promise<Materi
   const today = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   const since = new Date(opts.candidates.since).toLocaleString('en-GB', { dateStyle: 'full', timeStyle: 'short', timeZone: 'UTC' });
 
-  opts.log(`Choosing stories from ${opts.candidates.items.length} candidates with ${MODELS[opts.triageModel].name}...`);
-  const { selection, usage } = await runTriage(opts.candidates.items, {
+  // Each day's window overlaps the last one, and newsletters bring older stories back. What earlier
+  // editions were written from is taken out here; the editor is told the rest of what the reader has had.
+  const covered = opts.earlierEditionsDir ? await loadCovered(opts.earlierEditionsDir, date) : [];
+  const { fresh, dropped } = dropCovered(opts.candidates.items, covered);
+  if (dropped.length > 0) opts.log(`Left out ${dropped.length} candidates that earlier editions were written from.`);
+  if (fresh.length === 0) throw new Error('Earlier editions already covered every candidate, so there is nothing new to choose from');
+
+  opts.log(`Choosing stories from ${fresh.length} candidates with ${MODELS[opts.triageModel].name}...`);
+  const { selection, usage } = await runTriage(fresh, {
     model: opts.triageModel,
     fallbackModel: opts.writers[0] ?? opts.triageModel,
     today,
     since: `${since} UTC`,
+    covered,
   });
   for (const call of usage) opts.log(`  ${describeUsage(call)}`);
 

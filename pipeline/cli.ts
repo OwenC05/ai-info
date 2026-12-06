@@ -18,7 +18,8 @@ ingest: collect the candidate stories from every source.
   --data-dir  Where output and caches are written (default ./data)
 
 edition: choose the day's stories, read them in full and write the edition.
-  --publish          Also save the edition to editions/<date>.json, where the reader app picks it up
+Stories that the editions published in the last nine days already covered are left out.
+  --publish         Also save the edition to editions/<date>.json, where the reader app picks it up
   --writer           Which model writes it: opus (default), sonnet, or both for a side-by-side
   --triage           Which model chooses the stories: sonnet (default) or haiku
   --fresh            Collect candidates again even if today's list already exists
@@ -106,12 +107,14 @@ async function main(): Promise<void> {
   const candidates = await loadCandidates(hours, dataDir, values.fresh);
   if (candidates.items.length === 0) throw new Error('There are no candidates to choose from');
 
+  const editionsDir = path.resolve('editions');
   const editions = await buildEditions({
     candidates,
     dataDir,
     triageModel,
     writers,
-    publishDir: values.publish ? path.resolve('editions') : undefined,
+    publishDir: values.publish ? editionsDir : undefined,
+    earlierEditionsDir: editionsDir,
     reuseSelection: values['reuse-selection'],
     log: (line) => console.log(line),
   });
