@@ -1,0 +1,422 @@
+{
+  "date": "2026-12-06",
+  "generatedAt": "2026-12-06T18:23:58.031Z",
+  "writer": "claude-opus-5-5",
+  "intro": "Two threads run through today. An old institution decides that a machine-checked result is not enough on its own. Several research results suggest that giving models simple tools and room to search beats carefully engineered machinery built around them.",
+  "stories": [
+    {
+      "headline": "Clay Institute calls Anthropic researcher's formally verified Riemann proof historic but holds back the $1m prize",
+      "whatHappened": "The Clay Mathematics Institute has called a formally verified proof of the Riemann hypothesis \"a moment of enormous historic significance\". The proof is by Anthropic mathematician Levent Alpöge, but the institute is not yet awarding the $1 million Millennium Prize.\n\nIts position is that formal verification alone is not enough. Mathematicians must also understand the proof, and it must win broad acceptance. The institute acknowledges that its rules date from a time when computers and formal proof checking were far weaker. It says it stands by them despite \"the dramatic increase in the power of artificial intelligence\".\n\nIt expects the work of understanding the proof to be \"arduous\" and sees value in an \"unhurried review\". A reported Navier-Stokes solution from September 2026 is under the same kind of review. The report does not say how the proof was produced or what role AI played.",
+      "whyItMatters": "This pulls apart two things that used to arrive together: knowing a statement is true, and understanding why it is true. If machine-checked proofs arrive faster than people can absorb them, prizes, journals and peer review must decide which of the two they reward. For now, the Clay Institute has chosen comprehension.",
+      "background": [
+        {
+          "term": "Formal verification (of proofs)",
+          "explanation": "Formal verification of a proof means writing it in a proof assistant such as Lean, Coq or Isabelle. A small trusted kernel then mechanically checks that every step follows from axioms and earlier results. It works like a type checker for mathematics: if the proof compiles, the logic holds, provided the definitions say what was intended. It guarantees correctness, not that any human understands the argument.",
+          "anchor": "formally verified"
+        }
+      ],
+      "caveat": "This rests on a single short report that gives the institute's reaction but not the proof's details or how AI was involved in it.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Clay Mathematics Institute calls the Riemann proof \"a moment of enormous historic significance\" but won't pay until humans understand it",
+          "url": "https://the-decoder.com/clay-mathematics-institute-calls-the-riemann-proof-a-moment-of-enormous-historic-significance-but-wont-pay-until-humans-understand-it/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Stanford shows a simple rotation lets one language model use another's internal representation of facts",
+      "whatHappened": "Stanford's Hazy Research group showed that one language model can use another model's internal representation of a fact. The only mapping needed is a rotation plus a single scale factor, calculated directly in one step (closed form) rather than trained.\n\nIn their test, a recipient model is prompted with \"The capital of Germany is\". The researchers take a donor model's hidden state for \"France\", map it across, and swap it in at \"Germany\". The recipient then answers \"Paris\".\n\nAcross 20 pairs drawn from 12 models in eight families (1.5 to 27 billion parameters), this flipped the answer a median 41% of the time. The comparison is 55% when a model swaps in its own \"France\" state. More flexible maps rarely did better, and rotations chained across three models with little loss. Donor states also recovered 18% of \"dark memories\": facts a model stores but fails to recall.",
+      "whyItMatters": "This is functional evidence for the Platonic Representation Hypothesis. Separately trained models are not just similar inside but partly interchangeable, possibly rotated views of one shared, lower-dimensional space. The dark-memory result suggests some recall failures come from a poor lookup key rather than missing knowledge. So far the work covers only base models and simple factual recall.",
+      "background": [
+        {
+          "term": "Hidden state",
+          "explanation": "A hidden state is the vector a transformer holds for each token at each layer: the intermediate result of its computation, typically a few thousand numbers. Early layers mostly encode the token itself; later layers mix in context and retrieved knowledge. Researchers can read or overwrite these vectors mid-run, much like changing a variable in a debugger, to see how the output changes.",
+          "anchor": "hidden state"
+        },
+        {
+          "term": "Platonic Representation Hypothesis",
+          "explanation": "The Platonic Representation Hypothesis holds that neural networks trained on different data and architectures, and even different modalities, converge towards a shared internal model of the world. Their representations therefore end up geometrically similar. The name alludes to Plato's ideal forms behind appearances. Evidence usually comes from checking whether the same inputs sit near each other in two models' vector spaces.",
+          "anchor": "Platonic Representation Hypothesis"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "hazyresearch.stanford.edu",
+          "title": "Plato's Key-a rotation and a global scale let an LLM use other's representations",
+          "url": "https://hazyresearch.stanford.edu/blog/2026-11-25-platos-key",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "AI models may be building Plato's vision of one shared factual world",
+          "url": "https://the-decoder.com/ai-models-may-be-building-platos-vision-of-one-shared-factual-world/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50780294",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Senators from both parties say they distrust Jensen Huang's testimony on Nvidia chip sales to China",
+      "whatHappened": "Nvidia chief executive Jensen Huang faced a hostile Senate Banking Committee hearing over the company's chip sales to China. Nearly every Republican on the committee said they did not trust his answers.\n\nHuang said Nvidia \"complies fully\" with export controls and that its chips \"are not being diverted\". He conceded it is hard to track where computers containing them end up. Senator Elizabeth Warren said he \"demonstrably lied to Congress\" and is pushing for a criminal referral to the Justice Department.\n\nA transcript of an earlier 11-hour House interview shows he said \"I do not recall\" or \"I don't know\" more than 250 times. The following day, Nvidia delayed its quarterly 10-Q filing, citing a \"material weakness\" in its controls. Huang has returned as chief executive after resigning, with White House involvement. Commerce Secretary Howard Lutnick testifies on 17 December.",
+      "whyItMatters": "Nvidia's China sales have become a bipartisan investigation rather than a lobbying fight. Republicans say they will back Democratic inquiries once Democrats take control of Congress next month. Tighter enforcement on AI chips, including remote access to data centres, looks more likely. That affects Nvidia's revenue and how quickly Chinese labs can train frontier models.",
+      "background": [
+        {
+          "term": "Export controls (AI chips)",
+          "explanation": "Export controls are government rules restricting which goods and technologies may be sold to which countries or organisations. In AI, the United States limits sales of its most advanced accelerator chips to China and certain other buyers. It increasingly restricts remote rental access to those chips too, aiming to slow rivals' model training. Enforcement is hard because chips can be resold through intermediaries and shell companies.",
+          "anchor": "export controls"
+        },
+        {
+          "term": "Material weakness",
+          "explanation": "A material weakness is an accounting finding: a flaw in a company's internal controls serious enough that a significant error in its financial statements might not be prevented or caught. US public companies must disclose one, and it often delays filings such as the quarterly 10-Q report. In effect, it means the checks guarding the reported numbers cannot be relied on.",
+          "anchor": "material weakness"
+        }
+      ],
+      "caveat": "The main source is a strongly opinionated commentary that was only partly available, so its accusations of lying and misconduct are the author's and senators' claims, not established findings.",
+      "sources": [
+        {
+          "name": "Don't Worry About the Vase (Zvi)",
+          "title": "Congress Roasts Jensen Huang",
+          "url": "https://thezvi.substack.com/p/congress-roasts-jensen-huang",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Ai2 trains a small research agent in a $17.52 simulated web and beats larger open agents",
+      "whatHappened": "Ai2 (the Allen Institute for Artificial Intelligence) trained DR Tulu 2, a 4-billion-parameter research agent, inside a simulated search environment that cost $17.52 to build. Running the same 9 million-plus training queries through a commercial search API would have cost about $4,548.\n\nA tool called DR-Anything generates practice questions and scoring criteria from a document collection. It also downloads realistic distractor pages once, so reinforcement learning then runs entirely on local machines.\n\nTested on the real web, agents trained in simulation scored 38.2 against 35.4 for agents trained on the live web. Part of the reason is speed: searches took 0.8 seconds instead of 186, which allowed up to 150 actions per task. DR Tulu 2 beat every open research agent Ai2 compared it with on nine of 10 tests. It averaged just 0.9 points below Qwen3.5-397B, a model nearly 100 times its size.",
+      "whyItMatters": "Search API fees made research agents expensive to train outside large labs. This approach makes it feasible to train specialists on private documents, with only 100 questions per domain. A crude BM25 keyword engine also taught more persistent searching than a smarter one did. The catch is that nearly all performance comes from search, because a small model holds little knowledge itself.",
+      "background": [
+        {
+          "term": "Reinforcement learning (RL)",
+          "explanation": "Reinforcement learning trains a model by letting it attempt tasks, scoring each outcome with a reward, and updating the model so high-reward behaviour becomes more likely. Unlike supervised learning, it needs no worked answers, only a way to grade results. For agents, each attempt is a sequence of actions such as searches and page reads. Training therefore needs many practice tasks and an environment to act in.",
+          "anchor": "reinforcement learning"
+        },
+        {
+          "term": "BM25",
+          "explanation": "BM25 is a classic keyword ranking function used by search engines such as Lucene and Elasticsearch. It scores a document by how often the query terms appear in it. Rare terms count for more, and the effects of repetition and document length are dampened. It matches exact words rather than meaning, so it misses synonyms that embedding-based semantic search would catch.",
+          "anchor": "BM25"
+        }
+      ],
+      "caveat": "The benchmark comparisons are Ai2's own evaluations, not independent measurements.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "A fake mini-internet built for under $20 can train AI research tools that outperform systems trained on the live web",
+          "url": "https://the-decoder.com/a-fake-mini-internet-built-for-under-20-can-train-ai-research-tools-that-outperform-systems-trained-on-the-live-web/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Chinese developers turn to distilling Google's Gemini 4 after Anthropic and OpenAI tighten defences",
+      "whatHappened": "Chinese AI developers are increasingly trying to distil Google's new Gemini 4 Carbon and Gemini 4 Neon models, The Information reports. The shift follows Anthropic and OpenAI making it much harder to distil Claude and GPT-6 Astra. Google DeepMind has spotted unusual access patterns and is blocking suspicious accounts, including enterprise ones.\n\nThe labs give figures for how well their own defences work. Anthropic says it cut extraction of Claude's internal reasoning tokens by 90 to 99%. OpenAI says prompts that extracted protected reasoning 54% of the time on GPT-6 Astra now succeed 0.2% of the time on GPT-6.2 Astra.\n\nEmployees at Chinese firms told The Information that their efforts against Gemini have yielded little so far.",
+      "whyItMatters": "Distillation has been a cheap way to close the gap with frontier labs. DeepSeek researchers reportedly estimate that without it, their lag behind leading US models could grow from three to six months to nine. Alongside chip export controls, this makes API access itself a security perimeter, where the weakest lab's defences set the effective level.",
+      "background": [
+        {
+          "term": "Distillation",
+          "explanation": "Distillation trains a smaller or cheaper \"student\" model to imitate a stronger \"teacher\" model by learning from the teacher's outputs. Done through a public API, it lets someone absorb much of a model's capability without its weights or training data. Providers' terms usually forbid it. It resembles reverse-engineering a system by recording its responses to a very large number of inputs.",
+          "anchor": "distil"
+        },
+        {
+          "term": "Reasoning tokens",
+          "explanation": "Reasoning tokens are the intermediate working a reasoning model generates before its final answer: a chain of thought that is often hidden or summarised for users. They are valuable training data because they show how a problem is solved, not just the result. Providers therefore try to stop them leaking through prompts crafted to make the model reveal them.",
+          "anchor": "reasoning tokens"
+        }
+      ],
+      "caveat": "The story rests on one outlet's anonymous sources, and the effectiveness figures are the labs' own claims.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Chinese AI developers target Google's Gemini 4 for distillation after Anthropic and OpenAI lock down their models",
+          "url": "https://the-decoder.com/chinese-ai-developers-target-googles-gemini-4-for-distillation-after-anthropic-and-openai-lock-down-their-models/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Minimal Freehand agent harness beats OpenAI, Anthropic and Google's own harnesses in 11 comparisons",
+      "whatHappened": "Researchers at Microsoft and several Chinese universities built Freehand, an agent harness that leaves almost every decision to the language model. It gives the model a Bash shell and lets it manage its own memory.\n\nLike OpenAI Codex, Claude Code and the Gemini CLI, it is the software that sends the model context, runs its commands and returns the results. Tested with top models from OpenAI, Anthropic and Google, Freehand beat each developer's own harness in all 11 comparisons. It did so at about half the average cost per task. Smaller models, however, scored higher with fixed instructions.",
+      "whyItMatters": "This extends the bitter lesson to agent scaffolding: as models improve, hand-built workflows may hold them back rather than help them. For engineers building agents, a minimal, general toolset may suit frontier models, while smaller models still benefit from structure. The summaries do not say which tasks and benchmarks lie behind the 11 comparisons.",
+      "background": [
+        {
+          "term": "Agent harness",
+          "explanation": "An agent harness is the software around a language model that turns it into an agent. It assembles the prompt and context, exposes tools, executes the commands the model requests, and feeds the results back in a loop. It plays a role similar to a runtime or orchestrator: the model decides what to do, and the harness acts and manages state.",
+          "anchor": "agent harness"
+        },
+        {
+          "term": "The bitter lesson",
+          "explanation": "The bitter lesson is Richard Sutton's 2019 observation that, across decades of AI research, general methods that scale with computation have eventually beaten systems built on human expertise and hand-coded rules. Search and learning are the main examples of such methods. The lesson is \"bitter\" because carefully engineered domain knowledge tends to help in the short term and later becomes an obstacle.",
+          "anchor": "bitter lesson"
+        }
+      ],
+      "caveat": "Only summaries of the article were available, so the setup and benchmarks behind these results could not be checked.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "The \"Bitter Lesson\" lesson now applies to the software that runs AI agents",
+          "url": "https://the-decoder.com/the-bitter-lesson-lesson-now-applies-to-the-software-that-runs-ai-agents/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Essay reports that agents searching their own raw event logs beat specialised memory systems",
+      "whatHappened": "An essay by Arjun Kumar of Hatchery reports that letting an agent run SQL queries and full-text search over its own raw event log beats or matches specialised memory systems on five memory benchmarks.\n\nOn DolphinBench the approach scored 85.7% at $4.73, against 84.0% at $11.84 for Graphon and 70.7% at $96.21 for Mem0. It also led LongMemEval V1 and all BEAM sizes up to 10 million tokens. Gains grew with model strength: switching from GPT-6 Luna to GPT-6.1 Sol added 13.8 points at BEAM's 10-million-token size.\n\nSleep-time compute, where an agent consolidates notes into a wiki between tasks, helped smaller models but added nothing on the strongest ones.",
+      "whyItMatters": "The argument is that summarising memories up front discards information by guessing which questions will come later. Searching raw logs defers compression until the question is known, and better models search better. Kumar proposes memory as caches and indexes layered over an immutable log, like a CPU memory hierarchy. That design is untested, and latency-sensitive products may still need precomputed memory.",
+      "background": [
+        {
+          "term": "Sleep-time compute",
+          "explanation": "Sleep-time compute is processing an agent does while idle between interactions, such as reviewing past sessions and rewriting notes, summaries or a knowledge base so that later questions are cheaper to answer. It is named by analogy with memory consolidation during sleep. It trades background compute for lower latency later, much like a nightly batch job that precomputes reports.",
+          "anchor": "Sleep-time compute"
+        }
+      ],
+      "caveat": "These are self-reported results from a company that sells agent evaluation tools, with prompts tuned on part of one benchmark, and they have not been independently replicated.",
+      "sources": [
+        {
+          "name": "hatchery.build",
+          "title": "The bitter lesson for agent memory",
+          "url": "https://hatchery.build/blog/the-bitter-lesson-for-agent-memory",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50779419",
+          "read": false
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Why OpenAI's sharp perplexity drop hasn't shown up in agentic benchmarks",
+    "standfirst": "METR offers a tentative explanation for a measurement puzzle: OpenAI's base models suddenly got much better at predicting text, yet aggregate capability scores kept rising at their usual pace. The answer it proposes is a useful way to think about what loss does and does not tell you.",
+    "body": "## A sharp break in one measure, none in the others\n\nOpenAI's recent models show a pronounced trend break in base-model perplexity, a measure of how well a model predicts text. Their scores on two aggregate capability measures show no break at the same moment. Those measures are ECI (the Epoch Capability Index) and MCI (the METR Capability Index), both of which combine results from many benchmarks into one number.\n\nThat disagreement matters to METR, the research group that wrote this note. Its stated aim is to notice sudden acceleration in AI research and development as it happens. If one gauge says progress jumped and the others say it did not, you cannot tell which to believe. OpenAI has also recently called perplexity its \"closest approximation of model IQ\", which makes the mismatch harder to wave away.\n\nThe note, by Megan Kinniment, Manish Shetty and Brian Goodrich, proposes a reconciliation. Models differ in two ways, not one, and the two have moved at different speeds. The authors call the work \"scrappy\" and say other explanations are possible. Treat it as a plausible account with some evidence behind it, not a settled finding.\n\n## What perplexity measures\n\nA language model reads text and, at each position, outputs a probability for every possible next token (a word or word fragment). Log-perplexity is the average, over a large body of held-out text, of the negative log of the probability the model gave the token that actually came next. Lower is better. It is essentially the pretraining loss.\n\nA toy example: if a model gives the correct next token probability 0.5 every time, its log-perplexity is about 0.69 (using natural logs). Its perplexity, the exponential of that, is 2: it is as uncertain as a fair choice between two options. A model that gives 0.6 each time scores about 0.51. Small differences in log-perplexity reflect real gains in prediction.\n\nThe measurement is taken on the base model, the network straight out of pretraining on large amounts of text, before post-training such as reinforcement learning or instruction tuning turns it into a product. Perplexity is therefore a clean measure of what pretraining produced. It says nothing about what happens when the model is allowed to write a long chain of working before answering.\n\nThat gap is the crux. OpenAI's o1, its first public reasoning model, beat GPT-4o on \"reasoning-heavy\" tasks even though, according to the note, the two share an identical base-model log-perplexity. A reasoning model is one trained to produce a long chain of thought, intermediate reasoning written out as tokens, before giving its answer. Same base, very different benchmark results.\n\n## Two kinds of strength: within a token and across tokens\n\nThe authors split model ability into two rough axes.\n\nWithin-token strength is the quality of computation the model can do for each token it produces: how much it gets right in a single forward pass. Their proxy for this is base-model log-perplexity. They also note that benchmarks of factual recall and reasoning with no chain of thought allowed, which they call NCKI and NCRI, track log-perplexity well for OpenAI models.\n\nAcross-token strength is the ability to use many tokens effectively, chaining steps of reasoning or actions together to finish a task. Their proxy here is admittedly much shakier: the average number of output tokens a model chooses to spend on agentic and reasoning benchmarks, at the highest reasoning effort available.\n\nTo make token counts comparable across eight benchmark suites, where some tasks naturally need more tokens than others and not every model ran on every suite, they rescale each benchmark's counts to \"WeirdML-equivalent\" tokens using its average ratio to that reference benchmark, then average.\n\nThe obvious weakness, which the authors flag themselves, is that a token count measures quantity, not quality. A newer model that reasons better in fewer tokens will look weaker on this proxy than it is. The authors still think it is useful: it is quantitative, it jumps exactly when reasoning models arrived, and it is mechanically reasonable that more output tokens means more computation spread across tokens.\n\n## A three-parameter model that splits the credit\n\nWith two proxies in hand, the authors fit a deliberately simple linear model to ECI scores:\n\nECI = α − β × log-ppl + γ × log10(tokens / 3,000)\n\nHere log-ppl is base-model log-perplexity, tokens is the typical output token count, and 3,000 is a scaling constant roughly equal to what GPT-3.5 typically used. α is an intercept, β is how many ECI points you gain per 1.0 drop in log-perplexity, and γ is how many points you gain per tenfold increase in tokens.\n\nFitted across 15 OpenAI models, they get α = 308, β = 202 and γ = 16.0. In plainer terms: the model predicts a gain of 10 ECI points for every 0.05 drop in log-perplexity, or for every 4.2-fold increase in typical output tokens. The two routes are interchangeable at that rate.\n\nAnother way to read it: ten times more tokens buys as much ECI as a 0.079 drop in log-perplexity, with a 95% confidence interval of 0.057 to 0.106. That interval comes from a bootstrap, which refits the model many times on resampled sets of models to see how much the estimate wobbles.\n\nOnce fitted, the model lets you split each model's predicted ECI into a part associated with perplexity and a part associated with tokens. The splits look sensible. GPT-4.5 and GPT-4.1, non-reasoning models released after o1, get small token contributions, as you would expect.\n\n## How OpenAI's history looks through this lens\n\nPlotting typical output tokens against log-perplexity over time, the authors see two sharp turns in OpenAI's path. The first came with the introduction of reasoning models. The second came around late 2025 and early 2026.\n\nIn the first phase, base-model log-perplexity plateaued while token use shot up. The fitted model attributes the ECI gains of that period mostly to the token component: benchmark scores kept rising because models learned to think at length, not because pretraining improved.\n\nIn the recent phase the pattern flips. Log-perplexity starts falling fast, and the perplexity-linked contribution to ECI accelerates. Meanwhile, the token-linked contribution grows relatively more slowly. Typical output tokens barely rise after GPT-5.\n\nPut the two together and the steady ECI line makes sense. One engine of progress sped up just as the other slowed relative to it, so the sum kept a roughly constant pace. The trend break in perplexity is real; it was offset rather than missing.\n\nThe authors add a caveat about that flattening. They do not read it as OpenAI's models no longer improving at reasoning across tokens. More likely, they say, effort moved to using tokens better rather than using more of them, which their proxy cannot see.\n\nThere is some support for that. On METR's TH2 task suite, the tokens a model needs to reach a fixed MCI level fall as base-model log-perplexity improves. Token efficiency also improves among models with similar log-perplexity. Separately, once some model solves a task, later models often solve it with fewer tokens.\n\n## Checking the fit: shuffles and held-out models\n\nThree free parameters fitted to a handful of models invites an obvious worry: such a model might fit almost anything. This is overfitting, where a model matches its training data well without capturing any real relationship. The authors ran two basic, non-exhaustive checks.\n\nFirst, they randomly shuffled the inputs between models, scrambling perplexity, tokens, or both, and refitted. The fit quality, measured by R² (the share of variation in ECI the model explains, from 0 to 1), fell in all three cases. With both inputs shuffled, the median R² between estimated and published ECI was 0.10.\n\nSecond, an out-of-sample test. They fitted the model only on models up to GPT-5.4 and predicted ECI for the later ones. The prediction error, measured as RMSE (root mean squared error, roughly the typical size of a miss), was 2.7 ECI points.\n\nThe comparison is what gives that number meaning. Simply fitting ECI as a straight line against release date on the same 12 models gave an error of 7.7 points. So the two-factor model does better than assuming steady progress over time, which is the obvious naive baseline.\n\n## Anthropic as a second test\n\nWhile the note was being written, Anthropic released its own pretraining loss data. That allowed an informal cross-check, with the scaling constant changed to 10,000 tokens, roughly what Claude 3 Opus typically used.\n\nAnthropic's loss curve shows no pronounced recent break. Its ECI and MCI trends are also smooth. If the theory holds, its token proxy should also change smoothly, and it roughly does: OpenAI shows two abrupt turns, Anthropic's path is gentler, and the two contributions keep a more similar share over time.\n\nThe fit here is weaker, and the authors say so. Anthropic's loss and token counts are more correlated with each other, so the regression struggles to tell their effects apart. The uncertainty on γ, the token coefficient, is about 62% of the estimate on each side, against 16% for OpenAI. The authors treat the Anthropic result as a rough sanity check only.\n\nOne point of my own: Anthropic's β of 685 is not comparable with OpenAI's 202. The two companies report different loss metrics on different data, so the coefficients sit on different scales.\n\n## How far to trust it\n\nWhat the note shows is modest but real. A simple two-input model reproduces ECI for OpenAI models, beats a time-trend baseline on held-out models, and degrades when its inputs are scrambled. That makes the two-factor story consistent with the data.\n\nWhat it does not show is that this story is correct. Several cautions apply, most from the authors:\n\n- The token proxy predictably misses gains in reasoning quality that do not involve more tokens, which is likely where recent progress is concentrated.\n- The linear form was chosen because it was simple, not because it is principled.\n- The sample is small: 15 OpenAI models, 12 in the held-out test.\n- The note does not try to explain why OpenAI's log-perplexity dropped.\n\nTwo further points are my reading. The analysis depends on perplexity figures reported by the labs about their own models, which METR cannot independently reproduce; the authors note it would help to be able to run older models. And the out-of-sample test covers only a few post-GPT-5.4 models, so a 2.7-point error rests on thin evidence.\n\n## What this changes and what to watch\n\nThe lasting lesson is that loss and capability are not the same quantity. Pretraining loss measures how well a model thinks per token. Agentic benchmarks also reward how well it uses many tokens, which post-training shapes. One can surge while the other stalls, and a single headline metric can mislead in either direction.\n\nThe authors stress that their account does not rule out a future break in ECI or MCI. If both components accelerate together, much more capable models could arrive quickly. They also ask for a clean benchmark of post-training capability, the counterpart to NCKI and NCRI for pretraining. If one appears, it would test this explanation more directly than a token count can.",
+    "takeaways": [
+      "OpenAI's base-model perplexity shows a sharp recent improvement, but aggregate capability indices ECI and MCI show no matching jump.",
+      "METR proposes that capability has two parts: per-token computation, tracked by perplexity, and the ability to use many tokens well, which post-training and reasoning improve.",
+      "In METR's simple fit, a 0.05 drop in log-perplexity is worth about as much ECI as a 4.2-fold increase in output tokens.",
+      "The proposed reconciliation is that recent perplexity gains coincided with relatively slower gains from scaling reasoning, so the total kept a steady pace.",
+      "The token-count proxy cannot see better reasoning in fewer tokens, and the authors call the work scrappy, so treat it as plausible rather than proven."
+    ],
+    "background": [
+      {
+        "term": "Log-perplexity",
+        "explanation": "The average negative log-probability a language model assigns to the actual next token across held-out text; essentially the pretraining loss. Lower is better. Perplexity is its exponential, roughly how many equally likely options the model is choosing between at each step.",
+        "anchor": "Log-perplexity"
+      },
+      {
+        "term": "Base model",
+        "explanation": "A language model as it comes out of pretraining on large amounts of text, before post-training such as instruction tuning or reinforcement learning turns it into an assistant or reasoning model. Pretraining metrics like perplexity are measured on it.",
+        "anchor": "base model"
+      },
+      {
+        "term": "Reasoning model",
+        "explanation": "A language model trained to write out a long chain of intermediate reasoning tokens before giving its final answer, spending extra computation at answer time. It can score much better on hard tasks than a model sharing the same base.",
+        "anchor": "reasoning model"
+      },
+      {
+        "term": "Within-token vs across-token strength",
+        "explanation": "A rough split of model ability used by METR. Within-token strength is the quality of computation done per generated token; across-token strength is how effectively a model chains many tokens, through reasoning or actions, to complete a task.",
+        "anchor": "Within-token strength"
+      },
+      {
+        "term": "Capability index",
+        "explanation": "A single score combining results from many benchmarks so that models can be compared and tracked over time on one scale. Examples include Epoch's ECI and METR's MCI, which put weight on reasoning and agentic tasks.",
+        "anchor": "aggregate capability measures"
+      },
+      {
+        "term": "Out-of-sample test",
+        "explanation": "Checking a fitted model by training it on part of the data, such as earlier models, and measuring its prediction error on data it never saw, such as later models. It guards against overfitting, where a model fits noise instead of a real relationship.",
+        "anchor": "out-of-sample test"
+      }
+    ],
+    "sources": [
+      {
+        "name": "METR",
+        "title": "OpenAI perplexity shows a trend break, but we don’t see this in agentic capability measures like ECI and MCI. We present a possible reconciliation: models differ in their ability to utilize multiple output tokens.",
+        "url": "https://metr.org/notes/2026-12-05-possible-explanation-for-trend-break-discrepancies/",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "Tencent solves 65 unsolved math problems with open-weight models and traces",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source": "hy.tencent.ai",
+      "note": "Tencent says open-weight models and traces solved 65 previously unsolved math problems. The source could not be read, so this is a link only."
+    },
+    {
+      "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
+      "url": "https://machinelearning.apple.com/research/core-contextual-representations",
+      "source": "Apple Machine Learning Research",
+      "note": "Apple's CoRe jointly learns image and text representations for understanding and generation."
+    },
+    {
+      "title": "Local models are good enough now",
+      "url": "https://www.potluria.com/blog/local-models-are-good-enough-now",
+      "source": "potluria.com",
+      "note": "Popular essay arguing locally run models now suffice for most tasks; 295 comments with practical engineer experiences."
+    },
+    {
+      "title": "An OpenAI model could close a chapter in mathematics spanning more than a century if its claimed proof holds up",
+      "url": "https://the-decoder.com/an-openai-model-could-close-a-chapter-in-mathematics-spanning-more-than-a-century-if-its-claimed-proof-holds-up/",
+      "source": "The Decoder",
+      "note": "Adds that one route of the claimed Poincaré disproof is already Lean-verified, and that Alpöge reached similar results."
+    },
+    {
+      "title": "Less news coverage pushed Claude users to seek more voting guidance",
+      "url": "https://the-decoder.com/less-news-coverage-pushed-claude-users-to-seek-more-voting-guidance/",
+      "source": "The Decoder",
+      "note": "Anthropic data on Election Day: about 10% of US Claude conversations were political, and less-covered races drew more voting-help requests."
+    },
+    {
+      "title": "YouTube says it’s cutting off ‘fully AI’ tracks from subscription payouts",
+      "url": "https://techcrunch.com/2026/12/05/youtube-says-its-cutting-off-fully-ai-tracks-from-subscription-payouts/",
+      "source": "TechCrunch",
+      "note": "Fully AI-generated tracks lose subscription payouts, but YouTube stops short of removing or demonetizing AI music."
+    },
+    {
+      "title": "I gave Claude a $100 drone and some instructions",
+      "url": "https://oleksgorpynich.com/blog/claude-drone",
+      "source": "oleksgorpynich.com",
+      "note": "Hands-on experiment putting Claude in control of a $100 drone through a custom harness."
+    },
+    {
+      "title": "Mistral Vibe: The coding agent for chonky codebases",
+      "url": "https://mistral.ai/products/vibe/",
+      "source": "mistral.ai",
+      "note": "Mistral's coding agent, aimed at very large codebases, rebrands Le Chat as Vibe."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Formal verification (of proofs)",
+      "explanation": "Formal verification of a proof means writing it in a proof assistant such as Lean, Coq or Isabelle. A small trusted kernel then mechanically checks that every step follows from axioms and earlier results. It works like a type checker for mathematics: if the proof compiles, the logic holds, provided the definitions say what was intended. It guarantees correctness, not that any human understands the argument."
+    },
+    {
+      "term": "Hidden state",
+      "explanation": "A hidden state is the vector a transformer holds for each token at each layer: the intermediate result of its computation, typically a few thousand numbers. Early layers mostly encode the token itself; later layers mix in context and retrieved knowledge. Researchers can read or overwrite these vectors mid-run, much like changing a variable in a debugger, to see how the output changes."
+    },
+    {
+      "term": "Platonic Representation Hypothesis",
+      "explanation": "The Platonic Representation Hypothesis holds that neural networks trained on different data and architectures, and even different modalities, converge towards a shared internal model of the world. Their representations therefore end up geometrically similar. The name alludes to Plato's ideal forms behind appearances. Evidence usually comes from checking whether the same inputs sit near each other in two models' vector spaces."
+    },
+    {
+      "term": "Export controls (AI chips)",
+      "explanation": "Export controls are government rules restricting which goods and technologies may be sold to which countries or organisations. In AI, the United States limits sales of its most advanced accelerator chips to China and certain other buyers. It increasingly restricts remote rental access to those chips too, aiming to slow rivals' model training. Enforcement is hard because chips can be resold through intermediaries and shell companies."
+    },
+    {
+      "term": "Material weakness",
+      "explanation": "A material weakness is an accounting finding: a flaw in a company's internal controls serious enough that a significant error in its financial statements might not be prevented or caught. US public companies must disclose one, and it often delays filings such as the quarterly 10-Q report. In effect, it means the checks guarding the reported numbers cannot be relied on."
+    },
+    {
+      "term": "Reinforcement learning (RL)",
+      "explanation": "Reinforcement learning trains a model by letting it attempt tasks, scoring each outcome with a reward, and updating the model so high-reward behaviour becomes more likely. Unlike supervised learning, it needs no worked answers, only a way to grade results. For agents, each attempt is a sequence of actions such as searches and page reads. Training therefore needs many practice tasks and an environment to act in."
+    },
+    {
+      "term": "BM25",
+      "explanation": "BM25 is a classic keyword ranking function used by search engines such as Lucene and Elasticsearch. It scores a document by how often the query terms appear in it. Rare terms count for more, and the effects of repetition and document length are dampened. It matches exact words rather than meaning, so it misses synonyms that embedding-based semantic search would catch."
+    },
+    {
+      "term": "Distillation",
+      "explanation": "Distillation trains a smaller or cheaper \"student\" model to imitate a stronger \"teacher\" model by learning from the teacher's outputs. Done through a public API, it lets someone absorb much of a model's capability without its weights or training data. Providers' terms usually forbid it. It resembles reverse-engineering a system by recording its responses to a very large number of inputs."
+    },
+    {
+      "term": "Reasoning tokens",
+      "explanation": "Reasoning tokens are the intermediate working a reasoning model generates before its final answer: a chain of thought that is often hidden or summarised for users. They are valuable training data because they show how a problem is solved, not just the result. Providers therefore try to stop them leaking through prompts crafted to make the model reveal them."
+    },
+    {
+      "term": "Agent harness",
+      "explanation": "An agent harness is the software around a language model that turns it into an agent. It assembles the prompt and context, exposes tools, executes the commands the model requests, and feeds the results back in a loop. It plays a role similar to a runtime or orchestrator: the model decides what to do, and the harness acts and manages state."
+    },
+    {
+      "term": "The bitter lesson",
+      "explanation": "The bitter lesson is Richard Sutton's 2019 observation that, across decades of AI research, general methods that scale with computation have eventually beaten systems built on human expertise and hand-coded rules. Search and learning are the main examples of such methods. The lesson is \"bitter\" because carefully engineered domain knowledge tends to help in the short term and later becomes an obstacle."
+    },
+    {
+      "term": "Sleep-time compute",
+      "explanation": "Sleep-time compute is processing an agent does while idle between interactions, such as reviewing past sessions and rewriting notes, summaries or a knowledge base so that later questions are cheaper to answer. It is named by analogy with memory consolidation during sleep. It trades background compute for lower latency later, much like a nightly batch job that precomputes reports."
+    },
+    {
+      "term": "Log-perplexity",
+      "explanation": "The average negative log-probability a language model assigns to the actual next token across held-out text; essentially the pretraining loss. Lower is better. Perplexity is its exponential, roughly how many equally likely options the model is choosing between at each step."
+    },
+    {
+      "term": "Base model",
+      "explanation": "A language model as it comes out of pretraining on large amounts of text, before post-training such as instruction tuning or reinforcement learning turns it into an assistant or reasoning model. Pretraining metrics like perplexity are measured on it."
+    },
+    {
+      "term": "Reasoning model",
+      "explanation": "A language model trained to write out a long chain of intermediate reasoning tokens before giving its final answer, spending extra computation at answer time. It can score much better on hard tasks than a model sharing the same base."
+    },
+    {
+      "term": "Within-token vs across-token strength",
+      "explanation": "A rough split of model ability used by METR. Within-token strength is the quality of computation done per generated token; across-token strength is how effectively a model chains many tokens, through reasoning or actions, to complete a task."
+    },
+    {
+      "term": "Capability index",
+      "explanation": "A single score combining results from many benchmarks so that models can be compared and tracked over time on one scale. Examples include Epoch's ECI and METR's MCI, which put weight on reasoning and agentic tasks."
+    },
+    {
+      "term": "Out-of-sample test",
+      "explanation": "Checking a fitted model by training it on part of the data, such as earlier models, and measuring its prediction error on data it never saw, such as later models. It guards against overfitting, where a model fits noise instead of a real relationship."
+    }
+  ],
+  "minutes": {
+    "briefing": 12,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "What does it show when a rotated hidden state from one language model, swapped into another model, changes that model's factual answer?",
+      "answer": "It shows that separately trained models store facts in representations that are not just geometrically similar but partly interchangeable, possibly as rotated views of a shared space. That is functional evidence for the Platonic Representation Hypothesis."
+    },
+    {
+      "question": "Why might an agent that searches its raw event log at question time outperform a memory system that summarises past interactions in advance?",
+      "answer": "Summarising in advance compresses the history by guessing which future questions will matter, so it throws away details that might later be needed. Searching the raw log defers compression until the actual question is known, and stronger models are better at writing the searches."
+    },
+    {
+      "question": "How can a language model's pretraining perplexity improve sharply without its agentic benchmark scores showing a matching jump?",
+      "answer": "Perplexity measures per-token prediction quality, but agentic benchmarks also reward how well a model uses many output tokens to reason and act. If gains in that second ability slow relatively while perplexity improves faster, the combined capability score can keep rising at a steady pace."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 9108,
+      "outputTokens": 2475,
+      "costUsd": 0.042966,
+      "seconds": 18
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 30647,
+      "outputTokens": 11718,
+      "costUsd": 0.356948,
+      "seconds": 107
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 9264,
+      "outputTokens": 6690,
+      "costUsd": 0.170856,
+      "seconds": 64
+    }
+  ],
+  "warnings": [
+    "Left out of the briefing because nothing could be read: \"Tencent says open-weight models and traces solved 65 previously unsolved math problems\" (no article text in the page (drawn by script, or behind a paywall))"
+  ]
+}
