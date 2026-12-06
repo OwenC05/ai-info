@@ -1,0 +1,586 @@
+/* The reading itself: a story, its notes, caveat and sources, and the deep dive article. */
+
+/* A story */
+.story {
+  margin-top: 4.5rem;
+}
+
+.story__count,
+.article .article__count {
+  margin: 0 0 0.5rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--green);
+}
+
+.story__headline {
+  margin: 0 0 1rem;
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  font-weight: 750;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/*
+  Every paragraph of a story keeps the same space below it, the last one too, so that a note opening
+  after any of them sits the same distance from it.
+*/
+.story__body p,
+.story__body .prose p:last-child {
+  margin: 0 0 1em;
+  text-wrap: pretty;
+}
+
+/* What the text never names, listed after it. */
+.story__notes {
+  margin-top: 1.5rem;
+}
+
+.story__label {
+  margin: 0 0 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+/*
+  A term in the text. It acts as a button but is laid out as text, so it breaks across lines where the words
+  around it would. It is in two pieces, and both are cloned at a line break so that each line's piece is whole.
+
+  The outer piece is what a finger hits: at least 44px each way. It takes no room. Padding above and below
+  inline text adds nothing to the height of a line, and the padding at the sides is taken back by the margin.
+  The inner piece, `.term__words`, is what is seen.
+*/
+.term {
+  margin: 0 -0.7rem;
+  padding: 0.75rem 0.7rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.term__words {
+  border-radius: 0.15em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* New to the reader: the highlighter. */
+.term--new .term__words {
+  padding: 0.05em 0.3em;
+  background-color: var(--mark);
+  color: var(--mark-ink);
+}
+
+/* Met before: no highlighter, but still plainly something to tap. */
+.term--met .term__words {
+  text-decoration: underline dotted var(--green);
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.2em;
+}
+
+.term--new[aria-expanded='true'] .term__words {
+  box-shadow: inset 0 -0.11em 0 var(--mark-ink);
+}
+
+.term--met[aria-expanded='true'] .term__words {
+  text-decoration-style: solid;
+}
+
+/*
+  The same feedback a link or a button gets from globals.css, as a layer over the words' own background.
+  `data-pressed` is the Space key held down, which `:active` does not cover on anything but a real button.
+*/
+@media (hover: hover) {
+  .term:hover .term__words {
+    background-image: linear-gradient(var(--hovered), var(--hovered));
+  }
+}
+
+.term:active .term__words,
+.term[data-pressed] .term__words {
+  background-image: linear-gradient(var(--pressed), var(--pressed));
+}
+
+/* The focus ring goes round the words, not round the larger piece a finger hits. */
+.term:focus-visible {
+  outline: none;
+}
+
+.term:focus-visible .term__words {
+  outline: 0.1875rem solid var(--green);
+  outline-offset: 0.125rem;
+}
+
+/*
+  The link from the glossary or a later edition lands on the mark: leave the lines above it in view.
+  The mark's own padding adds another 0.75rem above the words.
+*/
+.term[id^='term-'] {
+  scroll-margin-top: 5.25rem;
+}
+
+/* Notes: a concept explained, set apart from the story by face and indent. */
+.notes {
+  display: grid;
+  gap: 1.1rem;
+  margin: 0;
+}
+
+.note,
+.term-note--inline {
+  padding-left: 1rem;
+  border-left: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.term-note .note {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.note__term {
+  font-weight: 700;
+}
+
+/* The explanation, then where the reader met the term before: each a `dd`, so each is a line of its own. */
+.note__text,
+.note__origin {
+  margin: 0.4rem 0 0;
+}
+
+.note__origin {
+  color: var(--ink-soft);
+}
+
+/*
+  The link in that line is a tap target of its own, so it gets at least 44px of height the way a mark does:
+  padding above and below inline text adds nothing to the height of the line. It still looks like the text
+  link it is: the hover and pressed layers are kept to the words, and so is the focus ring.
+*/
+.note__link {
+  padding: 0.85rem 0;
+  background-clip: content-box;
+}
+
+.note__link:focus-visible {
+  outline: none;
+}
+
+.note__link:focus-visible .note__link-words {
+  outline: 0.1875rem solid var(--green);
+  outline-offset: 0.125rem;
+  border-radius: 0.125rem;
+}
+
+/* In an opened note the Close button is directly below the line, so all of the link's room is above its words. */
+.term-note--inline .note__link {
+  padding: 1.7rem 0 0;
+}
+
+/* That room reaches over the end of the explanation. A link there stays on top of it, so it can still be tapped. */
+.note__text a {
+  position: relative;
+}
+
+/* The note a tap opens, directly after the paragraph that uses the term. Pulled up, so it belongs to that paragraph. */
+.term-note--inline {
+  margin: -0.4em 0 1.1rem;
+}
+
+.term-note--inline[hidden],
+.term-note--margin {
+  display: none;
+}
+
+.article li > .term-note--inline {
+  margin: 0.5em 0 0.75em;
+}
+
+/*
+  Close. The space above it keeps its tap area 8px clear of the line before it: when the link to the first
+  explanation wraps, the end of that link sits directly over this button.
+*/
+.term-note__close {
+  display: inline-flex;
+  align-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin-top: 0.4rem;
+  color: var(--green);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+/* Sources: one to a row, each row a comfortable thing to tap. */
+.sources {
+  margin-top: 1.25rem;
+  font-family: var(--sans);
+}
+
+.sources__label {
+  margin: 0 0 0.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-soft);
+}
+
+.sources__list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+  The whole row is the link. One line of text sits in the middle of 44px; a row whose title wraps grows,
+  and the padding keeps its lines as far from the next row's as one-line rows are from each other.
+*/
+.sources__row {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.75rem 0;
+  font-size: 0.9375rem;
+  line-height: 1.3;
+  text-decoration: none;
+}
+
+/* The name, the article's title when there is one, and the note: one run of text that wraps like a sentence. */
+.sources__text {
+  min-width: 0;
+  text-wrap: pretty;
+}
+
+a.sources__row .sources__name {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.18em;
+}
+
+.sources__title,
+.sources__note {
+  color: var(--ink-soft);
+}
+
+/* Short enough to stay in one piece: it moves to the next line whole. */
+.sources__note {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+/* Deep dive */
+.dive-head {
+  padding-top: 1.5rem;
+}
+
+.dive-head__context {
+  margin: 0 0 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+.dive-head__title {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: clamp(2rem, 8.5vw, 3rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.dive-head__standfirst {
+  margin: 1.25rem 0 0;
+  font-size: 1.3125rem;
+  line-height: 1.45;
+}
+
+.article {
+  margin-top: 2.5rem;
+}
+
+.article h2,
+.article h3 {
+  font-family: var(--sans);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+.article h2 {
+  margin: 2.75rem 0 0.75rem;
+  font-size: 1.375rem;
+  font-weight: 750;
+}
+
+/* Where you are in a long article, in the same words as the "1 of 7" above a story. */
+.article .article__count {
+  margin-top: 2.75rem;
+}
+
+.article > .article__count:first-child {
+  margin-top: 0;
+}
+
+.article .article__count + h2 {
+  margin-top: 0;
+}
+
+.article h3 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+.article p,
+.article ul,
+.article ol,
+.article blockquote,
+.article pre {
+  margin: 0 0 1em;
+}
+
+.article p,
+.article li {
+  text-wrap: pretty;
+}
+
+.article ul,
+.article ol {
+  padding-left: 1.25rem;
+}
+
+.article li {
+  margin-bottom: 0.4em;
+}
+
+.article li::marker {
+  color: var(--green);
+}
+
+.article blockquote {
+  padding-left: 1rem;
+  border-left: 0.1875rem solid var(--line);
+}
+
+.article pre {
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.4rem;
+  background: var(--wash);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.article pre code {
+  padding: 0;
+  background: none;
+  font-size: 1em;
+}
+
+/* It scrolls sideways only. A term in the last row reaches a little below the table, and that must not make it scroll down. */
+.table-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0 0 1.25em;
+}
+
+.article table {
+  min-width: 100%;
+  border-collapse: collapse;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.article th,
+.article td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.article th {
+  font-weight: 700;
+}
+
+/*
+  To remember: the part meant to stay with the reader. It leaves the reading face for the one the app speaks in,
+  under a rule in green, and its points are numbered so they can be counted off.
+*/
+.remember {
+  margin-top: 3.5rem;
+  padding-top: 1.25rem;
+  border-top: 0.1875rem solid var(--green);
+  font-family: var(--sans);
+}
+
+.remember__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: point;
+}
+
+.remember__item {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  padding: 0.85rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-wrap: pretty;
+  counter-increment: point;
+}
+
+.remember__item:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.remember__item::before {
+  content: counter(point);
+  color: var(--green);
+  font-weight: 700;
+}
+
+.terms {
+  margin-top: 3.5rem;
+}
+
+.terms + .sources {
+  margin-top: 2.5rem;
+}
+
+/* A note opens gently, and only for a reader who has not asked for stillness. */
+@media (prefers-reduced-motion: no-preference) {
+  .term-note--inline:not([hidden]) {
+    animation: note-open 0.18s ease-out;
+  }
+
+  .term-note--margin[data-open] {
+    animation: note-noticed 0.9s ease-out;
+  }
+
+  @keyframes note-open {
+    from {
+      opacity: 0;
+      transform: translateY(-0.25rem);
+    }
+  }
+
+  @keyframes note-noticed {
+    from {
+      background: var(--wash);
+    }
+  }
+}
+
+/* Narrower than the margin column: a story whose terms are all marked in the text has nothing to list. */
+@media not all and (min-width: 64rem) {
+  .story__notes--margin-only {
+    display: none;
+  }
+}
+
+/*
+  Wide screens: the notes move out of the text and into the margin, the way a textbook sets them. They are
+  always on show there, so a tap on a term has nothing to open: it draws the eye to the term's note instead.
+*/
+@media (min-width: 64rem) {
+  .term-note--inline:not([hidden]) {
+    display: none;
+  }
+
+  /* The rule that marks the note in use sits in the gap between the columns, so the words stay on the column's edge. */
+  .term-note--margin {
+    display: block;
+    margin-left: -0.9375rem;
+    padding-left: 0.75rem;
+    border-left: 0.1875rem solid transparent;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+
+  .term-note--margin[data-open] {
+    border-left-color: var(--green);
+  }
+
+  /*
+    A story: its notes in the order the text uses them, then the ones it never names. The width is given outright
+    so the layout does not depend on how wide the column around the stories is.
+  */
+  .story {
+    display: grid;
+    grid-template-columns: minmax(0, var(--measure)) var(--margin-column);
+    grid-template-areas:
+      'head .'
+      'body notes'
+      'foot .';
+    column-gap: var(--column-gap);
+    width: calc(var(--measure) + var(--column-gap) + var(--margin-column));
+    max-width: calc(100vw - 2 * var(--gutter));
+  }
+
+  .story__head {
+    grid-area: head;
+  }
+
+  .story__body {
+    grid-area: body;
+  }
+
+  .story__notes {
+    grid-area: notes;
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    margin-top: 0.35rem;
+  }
+
+  .story__foot {
+    grid-area: foot;
+  }
+
+  .story__label {
+    display: none;
+  }
+
+  .story__notes .note {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /*
+    The deep dive: each note floats out of the text column into the margin, level with the paragraph that
+    introduces its term. One that would run into the note above it drops below it.
+  */
+  .dive-body {
+    max-width: var(--measure);
+  }
+
+  .article {
+    display: flow-root;
+  }
+
+  .article .term-note--margin {
+    float: right;
+    clear: right;
+    width: calc(var(--margin-column) + 0.9375rem);
+    margin: 0.35rem calc(-1 * (var(--column-gap) + var(--margin-column))) 1.25rem 0;
+  }
+}

@@ -1,0 +1,218 @@
+/* The app around the reading: the way past the header, the header at the top of every page, and the footer with its one setting. */
+
+/* Skip to content: the first thing a keyboard reaches. Out of sight above the page until it has focus. */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border-radius: 0.375rem;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(calc(-100% - 1rem));
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Header */
+.site-header {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0.5rem var(--gutter) 0;
+  display: flex;
+  /* With large text the sections drop to a line of their own instead of pushing off the side of the screen. */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+}
+
+/*
+  Each link is padded so that its pressed state has room around the word, and pulled back by the same
+  amount so that the words still line up with the edges of the text below.
+*/
+.site-header__name,
+.site-header__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 0.5rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+}
+
+.site-header__name {
+  gap: 0.5rem;
+  margin-inline-start: -0.5rem;
+  color: var(--ink);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+/*
+  The app icon in miniature. Its highlighted line always sits on the icon's own dark green tile,
+  never on the page, so the yellow reads in both themes: 8.56:1 by day and 6.23:1 by night.
+*/
+.site-header__mark {
+  flex: none;
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.site-header__mark-tile {
+  fill: var(--panel);
+}
+
+.site-header__mark-line {
+  fill: var(--panel-ink);
+}
+
+.site-header__mark-highlight {
+  fill: var(--panel-accent);
+}
+
+/* Pulled back on both sides: the right for the usual single line, the left for when it wraps below the name. */
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-inline: -0.5rem;
+}
+
+.site-header__link {
+  color: var(--ink-soft);
+}
+
+/* Where you are: full ink and an underline, so that it does not rest on colour alone. */
+.site-header__link[aria-current='page'],
+.site-header__name[aria-current='page'] .site-header__name-text {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--green);
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.4em;
+}
+
+/* Footer */
+.site-footer {
+  max-width: calc(var(--measure) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding: 0 var(--gutter) calc(2.5rem + env(safe-area-inset-bottom, 0px));
+  font-family: var(--sans);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+/* The hairline is drawn here and not as the fieldset's border, which a legend would cut a gap in. */
+.site-footer::before {
+  content: '';
+  display: block;
+  margin-bottom: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Appearance: follow the device, light or dark. */
+.appearance {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.appearance__legend {
+  padding: 0;
+  font-weight: 700;
+}
+
+.appearance__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.125rem -0.5rem 0;
+}
+
+.appearance__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 0.75rem 0 0.5rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .appearance__option:hover {
+    background-image: linear-gradient(var(--hovered), var(--hovered));
+  }
+}
+
+.appearance__option:active {
+  background-image: linear-gradient(var(--pressed), var(--pressed));
+}
+
+/* The ring goes round the whole option, which is the thing to tap, and not only round the small circle. */
+.appearance__option:has(:focus-visible) {
+  outline: 0.1875rem solid var(--green);
+  outline-offset: 0.125rem;
+}
+
+/* Drawn here so that its edge and its dot come from the tokens: soft ink is 5.9:1 on paper and 6.3:1 on the board. */
+.appearance__input {
+  appearance: none;
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  border: 0.125rem solid var(--ink-soft);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+/* Chosen: a filled dot, so that it does not rest on colour alone. */
+.appearance__input:checked {
+  border-color: var(--green);
+  background: var(--green);
+  box-shadow: inset 0 0 0 0.1875rem var(--paper);
+}
+
+.appearance__input:focus-visible {
+  outline: none;
+}
+
+.appearance__hint {
+  margin: 0.125rem 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Windows high contrast replaces colours and drops shadows, which would lose the dot: use the system's own radio button. */
+@media (forced-colors: active) {
+  .appearance__input {
+    appearance: auto;
+  }
+}
+
+@media (min-width: 64rem) {
+  .site-header,
+  .site-footer {
+    max-width: calc(var(--measure) + var(--column-gap) + var(--margin-column) + 2 * var(--gutter));
+  }
+
+  .site-footer > *,
+  .site-footer::before {
+    max-width: var(--measure);
+  }
+}
