@@ -5,18 +5,19 @@ name: Morning edition
 
 on:
   schedule:
-    # 05:10 in London, summer and winter. The edition is due by 07:00; a run takes a few
-    # minutes, and GitHub can start a scheduled run late when it is busy.
-    - cron: '10 5 * * *'
-      timezone: 'Europe/London'
-    # A second try an hour later, in case the first was dropped or failed.
-    # It does nothing when today's edition is already published.
-    - cron: '10 6 * * *'
-      timezone: 'Europe/London'
+    # Every half hour, all day. GitHub starts scheduled runs hours late, or not at all, without
+    # saying so: on 7 December 2026 neither of two fixed morning runs started. So no single start
+    # time is relied on. A run that does start decides for itself whether there is work to do
+    # (see the first step): the first one to arrive after 04:00 in London writes the edition,
+    # and every other run ends within seconds.
+    - cron: '7,37 * * * *'
+  # Started by hand, the edition is written whatever the time, if today's is not yet published.
   workflow_dispatch:
 
 permissions:
   contents: write
+  # To count the day's failed runs.
+  actions: read
 
 concurrency:
   group: morning-edition
@@ -32,26 +33,40 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - name: See whether today's edition is already published
+      - name: Decide whether to write today's edition
         id: today
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           date="$(date +%F)"
-          echo "date=$date" >> "$GITHUB_OUTPUT"
+          now="$(date +%H%M)"
+          # A run that fails spends money and sends an email, and another starts half an hour later.
+          failed="$(gh run list --workflow morning-edition.yml --status failure --created ">=$date" --json databaseId --jq length || echo 0)"
+          echo "It is $now in London on $date. Failed runs today: $failed."
+
+          write=false
           if [ -f "editions/$date.json" ]; then
-            echo "published=true" >> "$GITHUB_OUTPUT"
             echo "The edition for $date is already published. Nothing to do."
+          elif [ "$GITHUB_EVENT_NAME" != "schedule" ]; then
+            write=true
+          elif (( 10#$now < 400 )); then
+            echo "Too early: the edition is written from 04:00, to take in the night's news."
+          elif (( failed >= 3 )); then
+            echo "Three runs have failed today, so this one does not try again. Start one by hand once the cause is fixed."
           else
-            echo "published=false" >> "$GITHUB_OUTPUT"
+            write=true
           fi
+          echo "date=$date" >> "$GITHUB_OUTPUT"
+          echo "write=$write" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         with:
           node-version: 24
           package-manager-cache: false
 
       - name: Install
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         run: |
           npm install --global pnpm@12.6.0
           pnpm install --frozen-lockfile
@@ -59,25 +74,25 @@ jobs:
       # The collector's record of pages it has seen, which is how it tells a newly listed
       # page from an old one. Each run saves its own copy and the next run starts from the latest.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         with:
           path: data/cache
           key: page-meta-${{ github.run_id }}
           restore-keys: page-meta-
 
       - name: Write the edition
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: pnpm edition --publish
 
       # An edition the app cannot build must not reach main: the build there would fail too.
       - name: Check that the reader app builds with it
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         run: pnpm build
 
       - name: Publish
-        if: steps.today.outputs.published == 'false'
+        if: steps.today.outputs.write == 'true'
         env:
           DATE: ${{ steps.today.outputs.date }}
         run: |
