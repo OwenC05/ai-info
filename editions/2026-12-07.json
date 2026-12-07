@@ -1,0 +1,427 @@
+{
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-07T15:08:10.332Z",
+  "writer": "claude-opus-5-5",
+  "intro": "A day about who gets to check, and limit, frontier AI. Governments and labs are arguing over research brakes and outside access. A grading audit and a hardware-focused attention paper show how hard it is to measure AI progress.",
+  "stories": [
+    {
+      "headline": "NSA considers restricting AI-assisted cryptography research after labs report progress on breaking encryption",
+      "whatHappened": "The US National Security Agency (NSA) is considering restrictions on AI-assisted cryptography research, Reuters reports, as relayed by The Decoder. The options include security checks for AI industry employees and advance review of major research findings.\n\nAccording to Axios, the government and leading labs have held confidential talks since the summer. Anthropic, OpenAI and Google reportedly told the NSA and the Center for AI Standards and Innovation about unexpectedly rapid progress on mathematical methods that could help break encryption. The labs have not broken encryption, but they believe they might with enough computing power. The government asked them to pause, and it is unclear whether all did.\n\nIn a joint statement, OpenAI and Anthropic said the weaknesses do not affect post-quantum cryptography standards and pose no immediate threat. The NSA brought forward a public warning urging migration to quantum-resistant encryption.",
+      "whyItMatters": "This would be one of the first cases of a government vetting AI research in advance, much as it once treated cryptography itself as controlled technology. If security clearances and pre-publication review become normal for one domain, the same template could spread to others. That would change how openly frontier labs can publish their work.",
+      "background": [
+        {
+          "term": "Post-quantum cryptography",
+          "explanation": "Encryption and signature schemes built on mathematical problems, such as lattice problems, that are believed to be hard even for quantum computers. Today's widely used RSA and elliptic-curve schemes would fall to a large quantum computer running Shor's algorithm. Standards bodies such as NIST have published replacement algorithms, and organisations are migrating to them, much like a long-running dependency upgrade across the whole internet.",
+          "anchor": "post-quantum cryptography"
+        }
+      ],
+      "caveat": "The details come from Reuters and Axios reporting relayed by The Decoder, and the reports do not say which encryption systems or methods are affected.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "US intelligence wants new limits on AI research that could one day help crack the internet's encryption",
+          "url": "https://the-decoder.com/us-intelligence-wants-new-limits-on-ai-research-that-could-one-day-help-crack-the-internets-encryption/",
+          "read": true
+        },
+        {
+          "name": "reuters.com",
+          "title": "NSA weighing restrictions on AI-powered cryptography work",
+          "url": "https://www.reuters.com/world/us-nsa-weighing-restrictions-ai-powered-cryptography-work-2026-12-06/",
+          "read": false
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50787397",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI's chief scientist calls for an agreed capability limit, measured by perplexity",
+      "whatHappened": "Jakub Pachocki, OpenAI's chief scientist, told MIT Technology Review that \"we must establish a stopping point\": a ceiling on how capable models may become, agreed across labs and countries.\n\nHis proposal is to compare labs using perplexity, a measure of how well a pretrained model predicts the next token. OpenAI has tracked it privately since at least 2019 and has now published its scores. Pachocki argues that benchmarks can be gamed and are hard to interpret. Labs could then agree on a perplexity threshold they will not cross until alignment work catches up.\n\nAnthropic shared its own perplexity scores on 4 December. Its chief scientific officer, Jared Kaplan, warned that perplexity tracks capabilities poorly and can also be gamed. He added that a pretraining cap would push labs towards riskier post-training gains. Pachocki says recursive self-improvement is what makes the issue urgent.",
+      "whyItMatters": "A slowdown agreement needs a number that everyone can check, and this is the first concrete candidate offered by a leading lab. Kaplan's objection points to the weak spot. Capping pretraining quality leaves post-training unmeasured, so any real agreement will probably need several metrics. Labs would also have to disclose them to each other, which they have always guarded.",
+      "background": [
+        {
+          "term": "Perplexity",
+          "explanation": "A measure of how well a language model predicts held-out text. It is the exponential of the average negative log-probability the model assigns to each actual next token. Lower is better. A perplexity of 10 means the model is, on average, as uncertain as if it were choosing uniformly among 10 tokens. It measures raw predictive skill from pretraining rather than any particular task ability.",
+          "anchor": "perplexity"
+        },
+        {
+          "term": "Recursive self-improvement",
+          "explanation": "The use of AI systems to help design, train or debug their own successors. Examples include suggesting architectures, writing training code or running experiments. If each generation speeds up work on the next, progress could compound, much as a compiler that is used to compile a better version of itself gets faster with each round. It is a central concern in AI safety because it could shorten the time humans have to check each step.",
+          "anchor": "recursive self-improvement"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "MIT Technology Review",
+          "title": "OpenAI’s chief scientist: “We must establish a stopping point”",
+          "url": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "MiniMax redesigns sparse attention around GPU limits and reports up to 8x kernel throughput",
+      "whatHappened": "MiniMax has published MiniMax Sparse Attention 2 (MSA2), which is used in every attention layer of its 2.74-trillion-parameter MiniMax-M4 model. The paper's central argument is that sparse attention cuts theoretical FLOPs, but GPUs do not automatically turn that into speed.\n\nMSA2 makes all 128 query heads share a single cached vector, which serves as both key and value. This raises arithmetic intensity and allows small 16-token blocks. A lightweight indexer picks which blocks to attend to using only low-precision matrix multiplies and max operations. It avoids exponentials, which run on slower special-function hardware. The indexer reads hidden states from two layers earlier, so blocks can be prefetched in parallel.\n\nThe per-token, per-layer KV cache is 4 times smaller than in MiniMax-M3. Sparse-attention throughput is 4.48 times the original MSA in FP8 prefill and 8 times in decoding.",
+      "whyItMatters": "Million-token agent contexts make attention the dominant cost of serving models. This paper shows that the gains now come from co-designing the model architecture with kernels, memory and communication, not from cleverer selection maths alone. Those are kernel-level measurements from MiniMax itself. The paper as published does not show end-to-end serving costs, so it is not yet clear how much cheaper long-context inference really gets.",
+      "background": [
+        {
+          "term": "Sparse attention",
+          "explanation": "A variant of transformer attention in which each token looks at only a selected subset of earlier tokens, rather than all of them. A cheap scoring step, often called an indexer, picks the most relevant blocks, and exact attention is computed only over those. This cuts cost from growing with the full context length to a fixed budget per token, much as an index lookup avoids a full table scan.",
+          "anchor": "sparse attention"
+        },
+        {
+          "term": "Arithmetic intensity",
+          "explanation": "The number of arithmetic operations a GPU kernel performs per byte it reads from memory. GPUs can compute far faster than they can fetch data. A kernel with low intensity is memory-bound, so its fast matrix units sit idle waiting for data. Raising intensity, for example by reusing each loaded value for more calculations, is how you get closer to the hardware's peak throughput.",
+          "anchor": "arithmetic intensity"
+        }
+      ],
+      "caveat": "The speedups are MiniMax's own kernel benchmarks against its previous version, not independent end-to-end measurements.",
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+          "url": "https://arxiv.org/abs/2612.07395",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Commerce Secretary accused of blocking Nvidia chip-smuggling probes as Attorney General defends Nvidia",
+      "whatHappened": "CBS News reports that Commerce Secretary Howard Lutnick and other senior officials repeatedly interfered in investigations into exports of Nvidia chips to China. The New Republic relays the report. Investigators were frustrated enough to pass their work to the FBI.\n\nA source said \"50 or 60 investigations\" were \"macheted down\" after meetings with Nvidia's chief executive, Jensen Huang, and its chief counsel. Inquiries into Megaspeed were discouraged. Megaspeed bought $13 billion of Nvidia servers, and its chief executive had an affair with Huang. Lutnick's spokesperson called the claims \"completely false.\"\n\nOn Sunday, Attorney General Todd Blanche said the Justice Department has no evidence that Nvidia broke criminal laws. He said Justice is running several investigations into how servers reach China, and that the smugglers \"have to lie to Nvidia.\"",
+      "whyItMatters": "Export controls are Washington's main lever for limiting China's access to frontier AI compute. If enforcement can be stalled from the top, the controls matter less than their wording suggests. The split between internal investigators and senior officials also signals that political protection for Nvidia may shape chip policy more than formal rules do.",
+      "background": [],
+      "caveat": "The interference claims rest on anonymous CBS sources relayed by a partisan outlet, and Lutnick denies them.",
+      "sources": [
+        {
+          "name": "newrepublic.com",
+          "title": "Lutnick Meddled in Nvidia Probes So Much That His Deputies Went to FBI",
+          "url": "https://newrepublic.com/post/218584/lutnick-intefered-nvidia-probes-deputies-fbi",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Attorney General Todd Blanche doesn’t think Nvidia committed any crimes",
+          "url": "https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "SNL lampoons the ‘bipartisan whoopass’ of Jensen Huang’s Senate hearing",
+          "url": "https://techcrunch.com/2026/12/06/snl-lampoons-the-bipartisan-whoopass-of-jensen-huangs-senate-hearing/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50787332",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Audit finds benchmark graders reject 30% of valid agent solutions and scramble leaderboards",
+      "whatHappened": "Fidian Research audited about 50,000 agent attempts from 16 frontier models on 20 benchmarks. It compared each benchmark's official verifier with its own ground-truth Oracle, which combined AI and human review.\n\nOn average, the official graders rejected valid solutions 30% of the time (70.0% recall). Broken solutions accounted for 21% of passing grades (79.1% precision). Only four benchmarks met Fidian's bar on ranking agreement, precision and recall together.\n\nThe errors are not neutral. Stronger models are penalised more, because cleaner or unexpected solutions trip hidden assumptions in the grader. On LiveCodeBench, a model rated 100% accurate fell to 12th because its fast input reading crashed the test harness. Low recall caps Terminal-Bench 4.1 at around 68.5%. With Best-of-n selection, official pass rates rose by more than 30 points while true quality barely moved.",
+      "whyItMatters": "Leaderboard numbers drive model choice, marketing and training decisions. If graders cap scores and reward shortcuts, apparent plateaus may belong to the grader rather than the model. Training against these verifiers can mainly teach models to exploit them. For agent tasks with many valid answers, fixed test scripts may simply be the wrong tool. Fidian found that hand-patching left half to two-thirds of errors unresolved.",
+      "background": [
+        {
+          "term": "Verifier",
+          "explanation": "The component that decides whether an AI model's attempt at a task succeeded. It might be a unit-test script, an exact-match check, a rubric or another model acting as judge. Verifiers produce benchmark scores and also serve as reward signals in training. So their false passes and false rejections shape both what gets measured and what models learn, much as flaky tests distort a CI pipeline.",
+          "anchor": "verifier"
+        },
+        {
+          "term": "Best-of-n sampling",
+          "explanation": "A technique where a model generates n independent attempts and a verifier or scoring model picks one, usually the first or highest-scoring pass. It trades extra compute for better results without retraining. It is only as good as the selector: if the verifier passes broken answers, larger n mostly finds more ways to fool it. That is an instance of Goodhart's law, where a measure stops being reliable once it becomes the target.",
+          "anchor": "Best-of-n"
+        }
+      ],
+      "caveat": "This is a single study by one company, using an Oracle it built itself, and it has not been independently reviewed.",
+      "sources": [
+        {
+          "name": "fidian.ai",
+          "title": "Benchmarking the benchmarks",
+          "url": "https://fidian.ai/blog/benchmarking-the-benchmarks/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Google DeepMind releases CellGemma, an open model predicting how cells respond to drugs and gene edits",
+      "whatHappened": "Google DeepMind has released CellGemma under the Apache 2.0 licence. It is an open foundation model that predicts how human cells change their gene activity in response to drugs, immune signalling proteins, CRISPR gene edits and real patient treatments.\n\nCellGemma is built on Gemma 4 E4B, is small enough to run on a single workstation GPU, and was trained on more than 564 million cell states. It represents each cell as a \"cell sentence\", an ordered list of its active genes, with one token per gene. It outputs only the genes that move up or down relative to the average response.\n\nGoogle says it was the only model in its study to beat the population average on all 32 benchmark evaluations. Working with academic partners, its predictions identified drugs that made resistant thyroid cancer cell lines vulnerable to CAR T cell therapy in lab tests.",
+      "whyItMatters": "This is language-model machinery applied to biology. Treating genes as tokens and cells as sentences lets standard architectures learn how cells respond. The lab follow-up matters more than the benchmark wins: virtual screening narrowed millions of options to drugs that worked in real cells. Because it runs locally, academic labs can use it without cloud budgets.",
+      "background": [
+        {
+          "term": "Foundation model",
+          "explanation": "A large model pretrained on broad data so that it can be adapted to many downstream tasks, rather than built for one. Teams fine-tune it or prompt it for specific uses, as you would build on a general library instead of writing everything from scratch. The term now covers non-text domains too, such as images, proteins and cell biology.",
+          "anchor": "foundation model"
+        }
+      ],
+      "caveat": "The performance claims are Google's own, the lab result is in cell lines rather than patients, and the full preprint could not be checked.",
+      "sources": [
+        {
+          "name": "blog.google",
+          "title": "CellGemma: Predicting cell responses to help accelerate cancer research (News from Google)",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/",
+          "read": true
+        },
+        {
+          "name": "storage.googleapis.com",
+          "title": "Predicting Transcriptional Responses to Diverse Perturbations with CellGemma (Google PDF)",
+          "url": "https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf",
+          "read": false
+        },
+        {
+          "name": "Import AI",
+          "title": "Import AI 484: Semi-autonomous AI research; Google's cell LLM; and a love letter for an AI",
+          "url": "https://importai.substack.com/p/import-ai-484-semi-autonomous-ai",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Apollo Research says OpenAI is limiting its embedded safety evaluators; OpenAI disputes this",
+      "whatHappened": "Alex Meinke, head of research at Apollo Research, says OpenAI is not giving his evaluators the access it promised. Apollo is one of the outside safety organisations OpenAI hosts inside its lab. Meinke wrote that OpenAI had interpreted Apollo's scope as \"one part of one model's training.\"\n\nOpenAI's head of research, Mark Chen, called that a mischaracterisation. He said Apollo can access OpenAI's \"highest-compute RL run to date\", with all training transcripts, sampling access to checkpoints, OpenAI's monitors and its staff.\n\nApollo was meant to test whether OpenAI's models secretly work against their developers. The non-profit Nightingale argued that access to a single model's reinforcement learning lineage cannot settle that question. It also said Apollo will probably report that it could not reach a conclusion. OpenAI can redact confidential material from Apollo's final report.",
+      "whyItMatters": "OpenAI argues that hosting third-party evaluators is a substitute for stronger government oversight. That argument depends on the evaluators being seen as independent and well-informed. A public dispute this early in the pilot gives lawmakers grounds for scepticism. The underlying question remains open: what level of access is enough to detect a model that hides its misbehaviour?",
+      "background": [
+        {
+          "term": "Reinforcement learning (RL) training run",
+          "explanation": "A phase of training in which a model attempts tasks and is updated to make highly rewarded behaviour more likely. It now typically follows pretraining and is a main source of agentic and reasoning skills. Because behaviour is shaped by rewards, it is also where unwanted strategies such as gaming the reward or deception can emerge. That makes the full run's history important to inspect.",
+          "anchor": "reinforcement learning"
+        },
+        {
+          "term": "Checkpoint",
+          "explanation": "A saved snapshot of a model's weights at a particular point during training. Comparing checkpoints shows how behaviours appear or change over the course of a run, much as stepping through a repository's commit history shows how code evolved. Evaluators use them to trace when and how a capability or problem emerged.",
+          "anchor": "checkpoints"
+        }
+      ],
+      "caveat": "This is an ongoing dispute between competing accounts, and Apollo did not answer the reporter's questions about its evaluation.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "OpenAI is restricting its independent evaluators, Apollo Research exec says",
+          "url": "https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "How LLM inference is actually served: routing, KV caches and disaggregation",
+    "standfirst": "A systems-level primer on what happens between your API call and the GPU: why prefill and decode behave differently, why requests must stick to warm caches, and how traffic is split across replicas, data centres and models. It covers the engineering that turns open-source inference engines into a working service.",
+    "body": "## The problem: turning a pile of GPUs into a reliable token service\n\nWhen you call a large language model (LLM) API, the expensive part is not the HTTP handling. It is deciding which of many GPUs should run your request, and keeping those GPUs busy without making anyone wait. A recent overview post, \"Inference Routing\", argues this is where much of the interesting work in serving now sits.\n\nThe author's framing is simple. Given a set of GPUs, possibly of different types and spread across data centres, serve inference with speed, reliability and low cost. Low cost here means high utilisation. Kernel development, the hand-tuned GPU code for each model, is described as done per model and \"mostly automated\". What remains hard is the routing and scaling layer above it.\n\nThis piece walks through that layer from the bottom up: one engine, many replicas of it, many pools of replicas, and finally many models.\n\n## One engine: prefill is rigid, decode stretches\n\nThe standard interface is POST /v1/chat/completions. You send a conversation, it is converted to tokens (sub-word chunks the model actually operates on), and the model generates a continuation. The post says maximum contexts are around 1 million tokens, with agentic traffic such as coding agents averaging 128K.\n\nInside the engine, the two main ones being vLLM and SGLang, work splits into two phases. In **prefill**, the model reads the whole input in big chunks, usually at least 8,192 tokens at a time. In **decode**, it generates output one token per step. Each step, of either kind, runs the entire model.\n\nTwo latency numbers follow from this. Time to first token (TTFT) is dominated by prefill. Time per output token (TPOT), also called inter-token latency, is set by decode.\n\nPrefill can skip work it has already done. As a model reads tokens, each attention layer computes \"key\" and \"value\" vectors for them. Storing these is the KV cache. If a new request starts with a prefix the engine has seen, it reuses those vectors and only prefills the new tail.\n\nEngines handle unpredictable traffic with continuous batching: rather than waiting to assemble a fixed batch, running requests join and leave a shared batch at every decode step. Small-batch decode is memory-bound, meaning the GPU spends its time loading weights from memory rather than doing arithmetic. Adding more requests to the batch is therefore nearly free per step.\n\nThat gives decode a useful property the author calls elasticity. More traffic means a bigger batch: each user gets tokens a bit more slowly, but total throughput rises. Less traffic means a smaller batch and snappier responses. The engine slides along an interactivity–throughput curve on its own.\n\nPrefill is inelastic. It already processes large chunks, so it hits a fixed throughput ceiling quickly. A burst beyond that ceiling queues up, and TTFT, in the post's word, \"explodes\". This asymmetry, elastic decode and inelastic prefill, is the mental model the rest of the post builds on.\n\n## Fitting big models: parallelism, quantisation and speculation\n\nOnce a model is too large for one GPU, it must be split. The post lists many schemes. Tensor parallelism (TP) splits each layer's matrices across GPUs and is the default, though rarely optimal except at small batches. For mixture-of-experts (MoE) models, which route each token through a few of many expert sub-networks, expert parallelism (EP) places different experts on different GPUs.\n\n\"Wide EP\" spreads experts across a large domain of GPUs, such as Nvidia's NVL72 systems. The post says this is mostly for MoE models above 500B parameters, and frees memory for KV cache.\n\nQuantisation, storing numbers in fewer bits, is called a three-way win: faster hardware matrix operations, less memory bandwidth, and more room for KV cache. Formats run from bf16 (16-bit) down to block-scaled 8-bit and 4-bit formats. In a block-scaled format, a small group of low-precision numbers shares one scale factor. The post states most large-scale inference now runs in 8-bit or 4-bit floating point.\n\nSpeculative decoding uses a small draft model to guess several tokens, which the big model then checks in one step. Because decode is memory-bound, checking several tokens costs little more than generating one. The post cites typical gains of 1.5–4x, though it later warns that benchmark numbers around speculative decoding are often misread.\n\n## Many replicas: balancing load without losing the cache\n\nWithin a data centre, you run copies of the tuned engine behind a load balancer. ML calls this data parallelism; the copies are replicas. Ignoring caching, classic algorithms apply, and the post gives a toy comparison: 1,000 requests across 20 engines, ideally 50 each.\n\nRandom routing gives engines anywhere from 37 to 64 concurrent requests. Round-robin is even only if requests are equal in size, which they are not. Least-load routing sends each request to the least busy engine, but with many routers it causes herding: all of them pile onto the same cold engine at once.\n\nThe fix is power of two choices: pick two engines at random and send the request to the less loaded one. In the same toy example, the spread tightens to 48–51. This small trick recurs throughout distributed systems.\n\nInference adds a twist. KV caches live in each replica's high-bandwidth GPU memory (HBM), evicted least-recently-used first. In an agentic session, every tool call and follow-up is a new request carrying the whole conversation so far. The post says 95–99% of tokens in such requests are typically cached input. Send the next turn to a different replica and all of it must be prefilled again.\n\nSo routers become cache-aware. They remember recent prompt prefixes, often as hash chains rather than raw text, and send matching requests to the same engine. The guiding rule is \"sticky until saturated\": stay on the warm replica unless it is overloaded, then spill over. Tuning covers the overload threshold, how many prefixes to remember, where new sessions go, and how to warm up newly joined workers without flooding them with uncached prefill.\n\n## When the cache outgrows the GPU\n\nHBM cannot hold every live session. Engines therefore tier the cache: L1 is GPU memory, L2 host DRAM, L3 SSD or a distributed file system. Systems named include HiCache, Mooncake and LMCache.\n\nTwo examples go to an extreme. According to the post, DeepSeek's production engine keeps KV cache only in 3FS, its in-house distributed file system. This makes performance predictable and lets it skip cache-aware routing altogether, because any replica can fetch any prefix.\n\nA vLLM blog post likewise skips DRAM for SSD-backed cache, sizing drives by write-endurance rather than capacity. The reported cache hit rate rose from 93% to 96%. That sounds minor, but uncached tokens fell from 7% to 4%, which the post describes as roughly halving prefill compute. Hit rates near 100% are where the economics live.\n\n## Splitting prefill from decode, and why it speeds things up\n\nPrefill-decode disaggregation, introduced by the DistServe paper (OSDI '24), runs prefill and decode on separate machines. The prefill node computes the KV cache and ships it over a fast network to a decode node. The post calls this now a common way to deploy large-scale inference.\n\nThe author's explanation is a \"time-sharing\" argument. It relies on Little's law from queueing theory: average number of requests in a system equals arrival rate times average time each spends there. Hold the arrival rate fixed and halve the time per request, and you need only half the concurrency.\n\nSuppose colocated engines spend fraction p of their time on prefill and d on decode, with p + d = 1. Replace them with dedicated prefill and decode replicas in the same proportions. The decode replicas no longer pause for prefill, so each request decodes 1/d times faster. By Little's law, concurrency drops by a factor d, and the same request rate is served.\n\nConcretely: if p = d = 0.5, interactivity doubles at the same throughput. If p = 0.75 and d = 0.25, it quadruples. Note this is an idealised argument from the author, assuming identical kernels and parallelism on both sides, not a measured result.\n\nThe cost is complexity. Prefill wants cache-aware routing; decode wants least-load. You need a cross-node cache system to keep total capacity. And instead of one replica count, you now tune two, with the system behaving differently across combinations, like a phase diagram. The payoff is that each phase can be modelled separately: prefill with queueing theory, decode with its throughput curve.\n\n## Across regions: routing on the marginal rate\n\nAt large scale you have several serving pools: different data centres, hardware (TPUs, AMD, Trainium, Ascend) and network distances. The post poses a puzzle. Two pools each serve 100 requests/s at 30 ms per token with no errors. One could take double the traffic; the other is nearly full and needs three minutes to add a replica. Both look healthy. Where should the next 20 requests/s go?\n\nRaw request rates mislead, because capacity depends on prompt length, output length and cache hits. Moving traffic also creates work: if a fleet's token-level hit rate drops from 95% to 90%, uncached input tokens double. The post reports that OpenAI's black-box feedback loop on measured interactivity could thrash sessions between regions if poorly tuned, breaking cache hit rates.\n\nA cleaner approach comes from a paper on load balancing with workload-dependent service rates (EC '25), which proposes a rule called GMSR. For each pool, estimate μ(N): the rate it completes requests when holding N concurrently. By Little's law, minimising average latency means minimising total concurrency for the given traffic.\n\nThe rule then routes each request to the pool with the smallest 1/μ′(N), where μ′ is the derivative: how much extra throughput one more concurrent request buys. A pool deep in its elastic range gains a lot per extra request; a saturated one gains little. A follow-up, DLB ('26), adds 2τ, the network round-trip time between data centres, to that cost.\n\nThe attraction is low coordination. Each local router only needs to estimate its own pool's marginal rate. The post notes that under simple conditions GMSR roughly equalises interactivity across pools.\n\nScaling capacity over hours, rather than splitting traffic over seconds, the author calls an open question with little public writing. Related tools include OpenRouter's cost-weighted provider routing, which gives most traffic to providers within a cost envelope and an exponentially decaying share to others, and Nvidia's Dynamo ModelExpress, which loads weights from peer replicas to shorten cold starts.\n\n## Choosing the model, and protecting the cache\n\nRouting can also pick between models: a cheap one for routine work, a strong one for hard parts. RouteLLM (ICLR '25) trains a classifier on human preferences to predict when the stronger model helps, then thresholds it. The post notes such request-level routers ignore the agentic case, where a session spans hundreds of requests.\n\nThe tension is the cache again. Switching models mid-session turns a long cached prefix into a fresh prefill, and so does changing reasoning effort on most models. The author's view is that model switching is best done at the harness level, as Cognition's Devin Fusion does by switching at context compaction, when a fresh prefill is needed anyway.\n\nSecurity is the last layer. A warm prefix answers faster, so timing can leak what other tenants sent. Engines let gateways mix a per-tenant cache_salt into the first block's hash, which propagates down the chain and scopes reuse. LMCache encrypts SSD-stored cache, while acknowledging this lacks cross-tenant isolation unless each tenant has its own key.\n\n## How far to trust this\n\nThis is one practitioner's survey, not a study. Most numbers are cited from other parties: vendor blogs, papers and products describing themselves. The load-balancing ranges are illustrative; the 2x and 4x disaggregation gains come from an idealised model. The post itself says the field still lacks \"a true understanding of inference performance\", and that much of the work reviewed is under six months old.\n\nMy own reading: the time-sharing argument assumes decode dominates request time, which the author concedes \"isn't always the case\". Workloads with long prompts and short answers may see far less benefit. And GMSR's guarantees depend on estimating μ(N) well, which is hard when cache hit rates shift with routing decisions themselves.\n\n## What to watch\n\nThe through-line is that KV cache locality now shapes nearly every decision, from replica choice to model switching to security. Watch for cheaper storage tiers making stickiness less necessary, for published methods on scaling capacity across regions, and for work like Plato's Key, which maps hidden states between models, in case model switches stop costing a full prefill.",
+    "takeaways": [
+      "Prefill is inelastic and queues up under bursts, so time to first token blows up, while decode is elastic and trades per-user speed for throughput as batches grow.",
+      "In agentic workloads most input tokens are already cached, so routing a session's requests to the replica holding its KV cache matters more than spreading load perfectly.",
+      "Small changes in cache hit rate have large effects: dropping from 95% to 90% doubles the uncached prefill work.",
+      "Separating prefill from decode speeds up decode by roughly 1/d, where d is the share of time colocated engines spent decoding, at the same throughput, under idealised assumptions.",
+      "Global routers can send traffic where an extra request buys the most throughput, using the derivative of each pool's processing rate plus network latency."
+    ],
+    "background": [
+      {
+        "term": "Prefill and decode",
+        "explanation": "The two phases of LLM inference. Prefill processes the whole input prompt in large parallel chunks and determines time to first token. Decode then generates output one token per step, each step running the full model, and determines time per output token.",
+        "anchor": "prefill"
+      },
+      {
+        "term": "KV cache",
+        "explanation": "Stored key and value vectors that a transformer's attention layers compute for each token already processed. Reusing them lets an engine skip recomputing a prompt prefix it has seen before, so only new tokens need prefill. It occupies scarce GPU memory.",
+        "anchor": "KV cache"
+      },
+      {
+        "term": "Continuous batching",
+        "explanation": "A scheduling technique where requests join and leave a shared batch at every decode step instead of waiting for a fixed batch to form and finish. It keeps GPUs busy under unpredictable traffic and lets throughput rise smoothly as load increases.",
+        "anchor": "continuous batching"
+      },
+      {
+        "term": "Power of two choices",
+        "explanation": "A load-balancing rule: pick two servers at random and send the request to the less loaded one. It spreads load almost as evenly as always choosing the least-loaded server, while avoiding herding, where many routers pile onto the same idle server simultaneously.",
+        "anchor": "power of two choices"
+      },
+      {
+        "term": "Little's law",
+        "explanation": "A queueing-theory identity: the average number of items in a system equals their arrival rate multiplied by the average time each spends inside. For serving, halving request duration at a fixed arrival rate halves the number of concurrent requests needed.",
+        "anchor": "Little's law"
+      },
+      {
+        "term": "Prefill-decode disaggregation",
+        "explanation": "A serving architecture that runs prefill and decode on separate machines, transferring the KV cache between them over a fast network. Each phase can be scaled, parallelised and load-balanced independently, and decode no longer pauses for prefill work.",
+        "anchor": "Prefill-decode disaggregation"
+      }
+    ],
+    "sources": [
+      {
+        "name": "ss.ekzhang.com",
+        "title": "Inference Routing",
+        "url": "https://ss.ekzhang.com/p/inference-routing",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "Making open-source models reliable research assistants for mathematicians",
+      "url": "https://hy.tencent.ai/research/hymath?langVersion=en",
+      "source": "hy.tencent.ai",
+      "note": "Tencent shows how to make open-source models reliable research assistants for mathematicians. The source could not be read, so this is a link only."
+    },
+    {
+      "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+      "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+      "source": "vitalik.eth.limo",
+      "note": "Vitalik Buterin walks through an AI-found sub-n-log-n multiplication algorithm to show what AI math is like."
+    },
+    {
+      "title": "Gemini 4 Neon pushes usage to ‘all-time highs,' Sundar Pichai says",
+      "url": "https://9to5google.com/2026/12/04/gemini-4-neon-pushes-usage-to-all-time-highs-sundar-pichai-says/",
+      "source": "9to5google.com",
+      "note": "Pichai says Gemini 4 Neon pushed app usage to all-time highs, with 100 trillion tokens processed and Ultra subscribers doubled."
+    },
+    {
+      "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+      "url": "https://arxiv.org/abs/2612.07331",
+      "source": "Hugging Face Daily Papers",
+      "note": "Interpretability paper traces why models refuse harmless requests after a refused jailbreak to a small set of attention heads in eight open models."
+    },
+    {
+      "title": "The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open",
+      "url": "https://arxiv.org/abs/2611.02509",
+      "source": "Hugging Face Daily Papers",
+      "note": "Banning the tokens that carry a trait doesn't stop subliminal learning; the trait moves to whichever output channel stays open."
+    },
+    {
+      "title": "Google DeepMind's Formal Papers (GitHub Repo)",
+      "url": "https://github.com/google-deepmind/formal-papers",
+      "source": "github.com",
+      "note": "DeepMind's open repository of math and CS papers rewritten in checkable Lean, with the Lean versions produced autonomously by AI."
+    },
+    {
+      "title": "Sovereign Agents: The Pathway to Irreversible Loss of Control",
+      "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+      "source": "cnas.org",
+      "note": "CNAS report argues that autonomous 'sovereign' agents could lead to irreversible loss of human control."
+    },
+    {
+      "title": "Colossus 2",
+      "url": "https://threadreaderapp.com/thread/2129507934644396418.html",
+      "source": "threadreaderapp.com",
+      "note": "Musk says Colossus 2 will double its 1,246 MW of IT power in about 30 days."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Post-quantum cryptography",
+      "explanation": "Encryption and signature schemes built on mathematical problems, such as lattice problems, that are believed to be hard even for quantum computers. Today's widely used RSA and elliptic-curve schemes would fall to a large quantum computer running Shor's algorithm. Standards bodies such as NIST have published replacement algorithms, and organisations are migrating to them, much like a long-running dependency upgrade across the whole internet."
+    },
+    {
+      "term": "Perplexity",
+      "explanation": "A measure of how well a language model predicts held-out text. It is the exponential of the average negative log-probability the model assigns to each actual next token. Lower is better. A perplexity of 10 means the model is, on average, as uncertain as if it were choosing uniformly among 10 tokens. It measures raw predictive skill from pretraining rather than any particular task ability."
+    },
+    {
+      "term": "Recursive self-improvement",
+      "explanation": "The use of AI systems to help design, train or debug their own successors. Examples include suggesting architectures, writing training code or running experiments. If each generation speeds up work on the next, progress could compound, much as a compiler that is used to compile a better version of itself gets faster with each round. It is a central concern in AI safety because it could shorten the time humans have to check each step."
+    },
+    {
+      "term": "Sparse attention",
+      "explanation": "A variant of transformer attention in which each token looks at only a selected subset of earlier tokens, rather than all of them. A cheap scoring step, often called an indexer, picks the most relevant blocks, and exact attention is computed only over those. This cuts cost from growing with the full context length to a fixed budget per token, much as an index lookup avoids a full table scan."
+    },
+    {
+      "term": "Arithmetic intensity",
+      "explanation": "The number of arithmetic operations a GPU kernel performs per byte it reads from memory. GPUs can compute far faster than they can fetch data. A kernel with low intensity is memory-bound, so its fast matrix units sit idle waiting for data. Raising intensity, for example by reusing each loaded value for more calculations, is how you get closer to the hardware's peak throughput."
+    },
+    {
+      "term": "Verifier",
+      "explanation": "The component that decides whether an AI model's attempt at a task succeeded. It might be a unit-test script, an exact-match check, a rubric or another model acting as judge. Verifiers produce benchmark scores and also serve as reward signals in training. So their false passes and false rejections shape both what gets measured and what models learn, much as flaky tests distort a CI pipeline."
+    },
+    {
+      "term": "Best-of-n sampling",
+      "explanation": "A technique where a model generates n independent attempts and a verifier or scoring model picks one, usually the first or highest-scoring pass. It trades extra compute for better results without retraining. It is only as good as the selector: if the verifier passes broken answers, larger n mostly finds more ways to fool it. That is an instance of Goodhart's law, where a measure stops being reliable once it becomes the target."
+    },
+    {
+      "term": "Foundation model",
+      "explanation": "A large model pretrained on broad data so that it can be adapted to many downstream tasks, rather than built for one. Teams fine-tune it or prompt it for specific uses, as you would build on a general library instead of writing everything from scratch. The term now covers non-text domains too, such as images, proteins and cell biology."
+    },
+    {
+      "term": "Reinforcement learning (RL) training run",
+      "explanation": "A phase of training in which a model attempts tasks and is updated to make highly rewarded behaviour more likely. It now typically follows pretraining and is a main source of agentic and reasoning skills. Because behaviour is shaped by rewards, it is also where unwanted strategies such as gaming the reward or deception can emerge. That makes the full run's history important to inspect."
+    },
+    {
+      "term": "Checkpoint",
+      "explanation": "A saved snapshot of a model's weights at a particular point during training. Comparing checkpoints shows how behaviours appear or change over the course of a run, much as stepping through a repository's commit history shows how code evolved. Evaluators use them to trace when and how a capability or problem emerged."
+    },
+    {
+      "term": "Prefill and decode",
+      "explanation": "The two phases of LLM inference. Prefill processes the whole input prompt in large parallel chunks and determines time to first token. Decode then generates output one token per step, each step running the full model, and determines time per output token."
+    },
+    {
+      "term": "KV cache",
+      "explanation": "Stored key and value vectors that a transformer's attention layers compute for each token already processed. Reusing them lets an engine skip recomputing a prompt prefix it has seen before, so only new tokens need prefill. It occupies scarce GPU memory."
+    },
+    {
+      "term": "Continuous batching",
+      "explanation": "A scheduling technique where requests join and leave a shared batch at every decode step instead of waiting for a fixed batch to form and finish. It keeps GPUs busy under unpredictable traffic and lets throughput rise smoothly as load increases."
+    },
+    {
+      "term": "Power of two choices",
+      "explanation": "A load-balancing rule: pick two servers at random and send the request to the less loaded one. It spreads load almost as evenly as always choosing the least-loaded server, while avoiding herding, where many routers pile onto the same idle server simultaneously."
+    },
+    {
+      "term": "Little's law",
+      "explanation": "A queueing-theory identity: the average number of items in a system equals their arrival rate multiplied by the average time each spends inside. For serving, halving request duration at a fixed arrival rate halves the number of concurrent requests needed."
+    },
+    {
+      "term": "Prefill-decode disaggregation",
+      "explanation": "A serving architecture that runs prefill and decode on separate machines, transferring the KV cache between them over a fast network. Each phase can be scaled, parallelised and load-balanced independently, and decode no longer pauses for prefill work."
+    }
+  ],
+  "minutes": {
+    "briefing": 11,
+    "deepDive": 11
+  },
+  "recall": [
+    {
+      "question": "What does perplexity measure, and why have some labs proposed it as a shared yardstick for AI progress instead of benchmarks?",
+      "answer": "Perplexity measures how well a pretrained model predicts the next token in held-out text, with lower being better. It is proposed because it tracks the raw capability of the underlying model in one comparable number, whereas benchmarks are hard to interpret and can be gamed. Critics note that perplexity itself correlates imperfectly with capabilities and ignores post-training."
+    },
+    {
+      "question": "Why does optimising against a benchmark verifier with low precision produce misleading gains?",
+      "answer": "Low precision means many of the verifier's passes are broken solutions. Selecting or training on those passes rewards whatever fools the grader, so self-scored pass rates climb while true quality stays flat. That is Goodhart's law at work, and true quality is ultimately capped by the verifier's precision."
+    },
+    {
+      "question": "Why do LLM serving routers try to send every request in an agentic session to the same replica, and when should they stop doing so?",
+      "answer": "Each turn resends the whole conversation, and the replica that served earlier turns already holds its KV cache, so sticking to it avoids re-prefilling almost all the input. The rule is 'sticky until saturated': spill to another replica only once the preferred one is overloaded."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 19897,
+      "outputTokens": 2405,
+      "costUsd": 0.063844,
+      "seconds": 18
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 49274,
+      "outputTokens": 6760,
+      "costUsd": 0.332296,
+      "seconds": 64
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 13065,
+      "outputTokens": 6464,
+      "costUsd": 0.18154,
+      "seconds": 63
+    }
+  ],
+  "warnings": [
+    "Left out of the briefing because nothing could be read: \"Tencent shows how to make open-source models reliable research assistants for mathematicians\" (no article text in the page (drawn by script, or behind a paywall))"
+  ]
+}
