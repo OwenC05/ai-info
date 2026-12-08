@@ -1,0 +1,412 @@
+{
+  "date": "2026-12-08",
+  "generatedAt": "2026-12-08T04:37:22.500Z",
+  "writer": "claude-opus-5-5",
+  "intro": "A day of careful measurements and fine print. Several stories show that what AI actually delivers depends on what surrounds the model: the workflow it sits in, the notes it keeps, the network it trains on, and the checker that verifies its output.",
+  "stories": [
+    {
+      "headline": "Anthropic trial: Claude Code helped social scientists start 14% more projects, but not publish more",
+      "whatHappened": "Researchers randomly given Claude Code started 14% more empirical projects than a control group over six months, but they submitted or posted no more papers. The randomised controlled trial was run by MIT and Anthropic researchers from March 2026. It gave 400 quantitative social scientists two months of free Claude Max and compared them with 560 controls.\n\nTreated researchers used AI more for data cleaning (34% vs 25%) and robustness checks (39% vs 28%). Afterwards, 31% paid for Claude Max themselves, against 14% of controls. An automated LLM grader (Claude Opus 5.5) scored their papers no better than the controls'.\n\nAbout 250 early adopters, who had taken up the tools by choice, did produce more and higher-scoring work, even after controlling for their earlier output. Participants named finding data and writing, not coding, as their main bottlenecks.",
+      "whyItMatters": "This is rare causal evidence on coding agents in work other than software engineering. It suggests that speeding up one step does little when the real bottleneck lies elsewhere. It also suggests that the gains seen in early adopters partly reflect who chooses the tools. The authors argue that real gains need workflows rebuilt around AI, not just automated coding tasks.",
+      "background": [
+        {
+          "term": "Randomised controlled trial (RCT)",
+          "explanation": "An experiment in which participants are assigned to a treatment or control group by chance, so the groups differ only in the treatment. Any later difference in outcomes can then be attributed to the treatment rather than to who chose it. It works like an A/B test on users. Comparing people who adopted something by choice is weaker evidence, because those people may already differ.",
+          "anchor": "randomised controlled trial"
+        },
+        {
+          "term": "LLM grader (LLM-as-a-judge)",
+          "explanation": "Using a language model to score outputs such as essays, code or papers against a rubric, in place of human raters. It is cheap and consistent at scale. It inherits the model's biases, though, and has to be validated against measures people trust. It is a bit like an automated linter for quality: useful, but only as good as its rules and calibration.",
+          "anchor": "LLM grader"
+        }
+      ],
+      "caveat": "Anthropic sells Claude Code and co-authored the study, and the quality scores come from its own model, although the outcomes were preregistered.",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "title": "Can coding agents accelerate social science?",
+          "url": "https://www.anthropic.com/research/social-science-rct",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Epoch: three new models are the first to learn substantially from practice on its board-game benchmark",
+      "whatHappened": "Epoch AI reports that Gemini 4 Carbon, Gemini 4 Neon and Claude Fable 5.2 are the first models to improve substantially through practice on EBR-bench, its benchmark built on the board game Earthborne Rangers.\n\nEach model plays eight unscored practice games and then two scored ones. That result is compared with a run that gets no practice. With practice, Gemini 4 Carbon completed 7.2 more of the game's 21 hidden objectives, about 80% of the median human's nine-objective gain. The other two models gained roughly half as much as the human median. Earlier models often did not improve at all.\n\nEpoch attributes the jump to three changes. The models discover objectives 62% more efficiently, revise their notes four times as often, and almost always reread their notes after context compaction.",
+      "whyItMatters": "Model weights stay frozen during play, so test-time learning here happens only through what the model writes down and rereads. In practice it is note-taking discipline. That captures declarative facts rather than skill. The benchmark is also saturating: recent models already reach 15 to 18 objectives without practice, so Epoch plans tests that depend less on recorded facts.",
+      "background": [
+        {
+          "term": "Test-time learning",
+          "explanation": "A model improving at a task while it is being used, without any retraining of its weights. Because the weights are fixed after training, any such learning has to live in the context: notes, examples or memories the model writes and later reads back. It resembles a stateless service that gets better only by writing to and reading from an external store.",
+          "anchor": "test-time learning"
+        },
+        {
+          "term": "Context compaction",
+          "explanation": "When a long-running agent's conversation approaches the model's context-window limit, the harness summarises or prunes earlier content so the work can continue. Detail not kept in the summary or in saved notes is lost. It is similar to log rotation with a summary step: whatever was not deliberately persisted disappears.",
+          "anchor": "context compaction"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "title": "AI can now learn from practice almost as much as humans on EBR-bench",
+          "url": "https://epoch.ai/data-insights/ebr-bench-learning-from-practice",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Report: Nvidia's non-public Mellanox deal with China let DeepSeek offset chip export limits",
+      "whatHappened": "TechCrunch, following CBS News, reports that a non-public agreement Nvidia made with Chinese regulators appears to have helped DeepSeek train its open-weight V3 model. Nvidia struck the agreement to win approval for its 2019 purchase of Mellanox. One provision said Mellanox's critical networking technology would not move to the United States, where export rules could restrict it.\n\nDeepSeek trained V3 for just under $6 million on Nvidia H800 chips, which have slower GPU-to-GPU links than the H100. DeepSeek's technical report says each node carried eight 400G InfiniBand network cards to compensate for that bandwidth deficit. Unrestricted Mellanox networking gear therefore seems to have offset limits on the chips themselves.\n\nNvidia did not respond to TechCrunch. Jensen Huang told lawmakers last week the deal wasn't \"a secret — it's a non-public agreement.\"",
+      "whyItMatters": "Export controls have focused on accelerator chips, but large-scale training depends as much on the network linking them. If the networking gear stayed freely available, the chip limits leaked from the start. The article notes bigger gaps too: remote access to advanced chips in Southeast Asian data centres until last month, and alleged diversion of GPUs into China.",
+      "background": [
+        {
+          "term": "Open-weight model",
+          "explanation": "A model whose trained parameters (weights) are published, so anyone can download, run and fine-tune it on their own hardware. The training data and code are usually not released, so it is not fully open source. It is like shipping a compiled binary under a permissive licence rather than the full build pipeline.",
+          "anchor": "open-weight"
+        },
+        {
+          "term": "InfiniBand",
+          "explanation": "A high-bandwidth, low-latency networking standard widely used to connect servers in GPU clusters. Training a large model splits the work across thousands of GPUs that must constantly exchange results. Network speed between machines (scale-out) can therefore limit training as much as raw chip speed. It plays roughly the role a fast internal bus plays inside a single machine.",
+          "anchor": "InfiniBand"
+        }
+      ],
+      "caveat": "The link between the Mellanox deal and DeepSeek rests on press reporting and on inference from DeepSeek's own report; Nvidia has not commented and no violation has been established.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "Nvidia’s secret deal with Beijing regulators helped Chinese AI labs catch up",
+          "url": "https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "DeepMind publishes Formal Papers, AI-written machine-checked Lean versions of research papers",
+      "whatHappened": "Google DeepMind has published Formal Papers, an open collection of mathematics and computer science papers translated into Lean 4 by AI systems working autonomously.\n\nThe formalisations build on PaperLib, a new shared library of reusable definitions and theorems layered on Mathlib and other libraries. DeepMind describes PaperLib as broader and less curated than those libraries, and says it will remove material as upstream libraries cover it. The papers sit in separate repositories sharded by publication period, ranging from arXiv preprints back to a result from Euclid's Elements.\n\nSome papers cite a well-known theorem whose proof would need theory that does not yet exist in Lean. PaperLib states such a result as a 'megatheorem', backed by an axiom, and tooling tracks exactly which results depend on each one. Only permissively licensed works are formalised. The repository does not say how many papers it includes.",
+      "whyItMatters": "Machine-checked AI mathematics is moving from showcase single results towards bulk verification of the literature. But a checker only confirms that the proof matches the statement as written in Lean. If the AI mistranslates a definition or a megatheorem, the check still passes. DeepMind says to expect such mistakes, so human review of the statements remains the bottleneck.",
+      "background": [
+        {
+          "term": "Lean (proof assistant)",
+          "explanation": "A programming language and proof assistant in which mathematical definitions, theorems and proofs are written as code. A small trusted kernel then checks every step. If a proof compiles, it is correct relative to its stated assumptions. Whether the statement means what the author intended is a separate matter, much as passing type-checks does not prove that a spec was right.",
+          "anchor": "Lean 4"
+        },
+        {
+          "term": "Mathlib",
+          "explanation": "The large, community-maintained library of formalised mathematics for Lean. It covers much of undergraduate and some research-level material, with strict review standards. New formalisations build on its definitions and theorems instead of starting from scratch. It plays the role a standard library plays for a programming language.",
+          "anchor": "Mathlib"
+        }
+      ],
+      "caveat": "DeepMind itself warns that the formalisations are AI-generated experimental artefacts whose statements may diverge from the original mathematics even where the proofs check.",
+      "sources": [
+        {
+          "name": "github.com",
+          "title": "Google DeepMind's Formal Papers (GitHub Repo)",
+          "url": "https://github.com/google-deepmind/formal-papers",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Paper traces why models over-refuse after a jailbreak attempt to a small 'suspicion' circuit",
+      "whatHappened": "After a language model refuses a harmful request or jailbreak, it refuses the same user's later harmless requests more often. Researchers at Hanyang University have traced this to a small internal circuit.\n\nAcross eight open models, refusal of harmless follow-ups rose by 4.0 to 15.4 percentage points after such histories in real WildChat conversations. The cause is suspicion of the user, inferred from what the user did. An apology, or a note that a different person was now typing, lowered it.\n\nUsing activation patching, the authors found that the top 40 attention heads read past user turns. These heads drive late-layer neurons that push every request towards refusal by the same amount, while the new request's own representation stays unchanged. In Llama models this suspicion is also what blocks attacks that split a harmful goal into harmless-looking steps.",
+      "whyItMatters": "Over-refusal and protection can be one internal quantity, and benchmarks that score requests one at a time cannot see it. Where the defence lives elsewhere, resetting a small subspace of activations removed 78% to 85% of excess refusal in three models at no measured cost. Where it does not, the authors add a check of the model's own output.",
+      "background": [
+        {
+          "term": "Attention head",
+          "explanation": "A transformer layer contains several attention heads running in parallel. Each one decides which earlier tokens the current position should draw information from, and copies a weighted mix of that information forward. Different heads specialise, for example in tracking syntax or earlier speakers. Interpretability work often finds that a behaviour depends on a handful of specific heads.",
+          "anchor": "attention heads"
+        },
+        {
+          "term": "Activation patching",
+          "explanation": "An interpretability technique that runs a model on two inputs and copies the internal activations of one component from one run into the other. Researchers then measure how much the output changes. If transplanting a component reproduces a behaviour, that component is sufficient; if reverting it removes the behaviour, it is necessary. It is like swapping one module's state between two program runs to localise a bug.",
+          "anchor": "activation patching"
+        }
+      ],
+      "caveat": "This is a single preprint that has not been peer reviewed, and it was tested only on open models of up to 70 billion parameters.",
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+          "url": "https://arxiv.org/abs/2612.07331",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI seeks dismissal of Tumbler Ridge shooting suits after judge refuses to seal ChatGPT logs",
+      "whatHappened": "OpenAI is asking federal courts to dismiss lawsuits over the Tumbler Ridge school shooting. It argues it had no legal duty to alert police about shooter Jesse Van Rootselaar's ChatGPT use. Newly unredacted versions of its filings became public after US District Judge Jacqueline Corley rejected OpenAI's bid to keep the conversation excerpts sealed, allowing only limited redactions.\n\nOpenAI banned the account in June 2025 after she described violent scenarios. Staff debated contacting police but did not. Victims and families allege negligence and aiding and abetting. OpenAI says the plaintiffs quote selectively, and that ChatGPT refused her prompts more than 1,800 times and suggested professional help more than 500 times.\n\nCorley noted that no British Columbia authority had sought sealing. She also found OpenAI had not shown that the Stored Communications Act applies to ChatGPT.",
+      "whyItMatters": "The core question is whether chatbot makers owe a duty of care to users and to people those users might harm, as a psychotherapist does when a patient threatens someone. The answer will shape how much monitoring and escalation AI companies must do. The sealing ruling also signals that chat logs can become public court evidence.",
+      "background": [
+        {
+          "term": "Duty of care",
+          "explanation": "A legal obligation to take reasonable steps to avoid causing foreseeable harm to others. A negligence claim usually requires showing that such a duty existed, was breached, and caused the harm. Courts decide case by case which relationships create a duty and how far it extends, for example whether it reaches third parties a user might hurt.",
+          "anchor": "duty of care"
+        }
+      ],
+      "caveat": "The figures on refusals and referrals come from OpenAI's own court filings and have not yet been tested in court.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "OpenAI seeks to dismiss school shooting lawsuits as judge rejects bid to seal ChatGPT conversations",
+          "url": "https://techcrunch.com/2026/12/07/openai-moves-to-dismiss-school-shooting-lawsuits-after-judge-rejects-bid-to-seal-chatgpt-conversations/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Cohere releases Transcribe 2 and a small Nano model as open-weight speech recognition",
+      "whatHappened": "Cohere has released two open-weight speech recognition models under the Apache 2.0 licence: Transcribe 2, with 2 billion parameters, and Transcribe 2 Nano, with 450 million. Cohere says Transcribe 2 ranks first among open models on Hugging Face's Open ASR Leaderboard in both the English and multilingual tracks, with a 4.39% word error rate on English. It says Nano matches the original Transcribe at a quarter of the size.\n\nNew features include word-level timestamps, automatic language detection and a choice of verbatim or cleaned-up output, across 14 languages.\n\nSimon Willison built a web app that adds live transcription, which the models do not support directly. It re-processes the growing audio clip up to each pause, with a 20-second cap. Nano's weights are 933MB.",
+      "whyItMatters": "Speech recognition is becoming a commodity. The leading models are a few percentage points apart, and capable ones now fit on consumer devices. A permissive licence lets developers run transcription locally, controlling cost and keeping users' audio on their own machines. This is incremental progress in a crowded field rather than a step change.",
+      "background": [
+        {
+          "term": "Word error rate (WER)",
+          "explanation": "The standard accuracy metric for speech recognition. It is the number of word substitutions, deletions and insertions needed to turn the model's transcript into a reference transcript, divided by the number of reference words. Lower is better. It is essentially edit distance computed over words instead of characters.",
+          "anchor": "word error rate"
+        }
+      ],
+      "caveat": "The leaderboard ranking and the comparisons with commercial services are Cohere's own claims.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Cohere's Transcribe 2 tops open-weight speech recognition benchmarks",
+          "url": "https://the-decoder.com/coheres-transcribe-2-tops-open-weight-speech-recognition-benchmarks/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Cohere updates its open source transcription model, launches a nano version",
+          "url": "https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/",
+          "read": true
+        },
+        {
+          "name": "Simon Willison",
+          "title": "A web app for running live transcription through Cohere Transcribe 2",
+          "url": "https://simonwillison.net/2026/Dec/7/transcribe-2/",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "How AI found a faster way to multiply, and why it will never be used",
+    "standfirst": "Vitalik Buterin takes apart an AI-discovered algorithm that multiplies integers faster than n log n. He uses it to argue what machine-made mathematics looks like, why so much of it is impractical, and what that suggests for cryptography.",
+    "body": "## Why an essay about a useless algorithm matters\n\nVitalik Buterin's essay opens with a list of algorithmic results that he credits to AI. They include integer multiplication faster than n log n, matrix multiplication in O(n^(9/4)), a disproof of the exponential time hypothesis and a quantum attack on lattice cryptography. He also mentions a rumoured attack on elliptic curves. The essay does not name the systems or the papers behind these results, so treat the list as his summary rather than a verified catalogue.\n\nHis observation is that most of these results are \"galactic\". A galactic algorithm wins in theory but carries overheads so large that it never wins on any input you could build. He picks one result, sub-n-log-n multiplication, and walks through how it works.\n\nHe is not interested in the algorithm for its own sake, since it is impractical and, he notes, already superseded. He wants to answer three questions. What kind of mathematics do AIs produce? Where does the impracticality come from? And where might the ceiling on AI-driven progress lie?\n\n## The classic way to multiply big numbers\n\nTo follow the essay you need big-O notation. It describes how running time grows with input size n and ignores constant factors. Schoolbook multiplication of two n-digit numbers is O(n^2), because every digit meets every other digit.\n\nThe standard fast method uses the Fast Fourier Transform (FFT). An FFT converts a list of values into a different representation in about n log n steps. Its key property for this purpose is that convolution, the operation that multiplying digit strings really is, turns into simple pointwise multiplication.\n\nHere is a toy case. Treat 12 and 34 as the digit lists [2, 1] and [4, 3], lowest digit first. Their product's digits before carrying are the convolution [8, 10, 3]: 2×4, then 2×3 + 1×4, then 1×3. Carrying gives 408. Computing that convolution directly costs every pair of digits. An FFT lets you transform both lists, multiply position by position and transform back instead.\n\nThe essay's version works modulo a number m chosen large enough that nothing overflows. It runs the FFT, multiplies pointwise, runs the inverse FFT and applies carries. Vitalik's accounting goes like this. There are about n/log(n) values, the FFT has depth about log(n), and each modular multiplication costs about log(n)^(1+ε), where ε is an arbitrarily small positive number. Multiplying those together gives O(n·log(n)^(1+ε)), the bound that stood for decades.\n\n## Rebuilding the FFT out of many small transforms\n\nThe new algorithm keeps that outline and replaces how the FFT itself is computed. Instead of a power-of-two width, it uses a width that is a product of distinct primes, such as 3 × 5 = 15.\n\nThere is a classical trick here. You place value number x at coordinates (x mod 3, x mod 5) in a 3-by-5 grid, do a size-3 FFT along one axis and a size-5 FFT along the other, then put the values back. The result is a valid FFT of all 15 values. With more primes the grid becomes a k-dimensional box.\n\nEach prime can be used only once, so the primes grow as the width grows. Prime-sized FFTs need special methods. The essay names Rader's algorithm and Bluestein's algorithm. Inside them, the repeated building block is what Vitalik calls the √NOT gate. This is a 2×2 matrix applied to pairs of values in each \"butterfly\" step, so named because applying it twice swaps the pair.\n\nThe core move is to run the FFTs along all the axes at the same time rather than one after another. Wherever butterflies happen simultaneously along k dimensions, they are replaced by a single k-dimensional Walsh transform. In Vitalik's definition, this means arranging 2^k numbers as a k-dimensional hypercube and applying √NOT along each dimension in turn.\n\nA Walsh transform on 2^k values normally takes k stages of linear work each. The problem therefore becomes: given an enormous batch of Walsh transforms, compute them slightly faster than that.\n\n## Saving one step per pair, many times over\n\nThis is the intricate part. Vitalik tracks each partially transformed hypercube's \"type\", which the underlying paper calls a \"frame\". The type records which axes have been transformed so far, written as a bitfield. You can add or subtract hypercubes of the same type, but not of different types.\n\nTwo Walshes, X and Y, would normally need 2k stages between them. The plan is to start X partway along, at type 100…0, and finish Y one step short, at 011…1. Swapping their contents midway with \"shear\" steps, which are just additions and subtractions, would then save stages. Additions are linear work, and against super-linear transforms linear work is asymptotically free.\n\nThe obstacle is that Y would have to visit X's type to interact with it and then come back. That costs the saved steps again. Three ingredients fix this.\n\nFirst, directions. A Walsh can step along diagonals as well as axes, provided the set of directions is \"orthonormal over F2\". Each direction has an odd number of ones, and any two share an even number of ones. With d dimensions there are only d axis directions but about d³/6 weight-3 directions. That gives roughly d³/6 (X, Y) pairs that each save a step.\n\nSecond, go-between wires. X and Y never touch directly. A small set of d+1 \"centre\" wires, one per axis plus one global wire, accumulates sums of many X values. Many \"side\" wires then apply corrections to isolate the one X you want. For d=5, the wire for axis 1 collects the X values for directions 123, 124, 125, 134, 135 and 145. Combining the centre wires and subtracting the right side wires recovers just the 123 value.\n\nThird, a reversible-computing trick lets the algorithm borrow wires that already hold unknown values. Suppose you want to add x into y using a wire s. Do y −= s, then s += x, then y += s, then s −= x. Now y has gained x and s is back where it started.\n\nThe accounting is that the centre wires waste 2d(d+1) steps moving back and forth between types. Meanwhile about d³/6 pairs each save steps. For large enough d the savings win. A full swap needs three shears, so the construction is \"tensored\" into a cube of directions, with fresh side wires for each shear.\n\n## Why a tiny saving becomes an asymptotic win\n\nShaving a step off each pair sounds like a constant-factor improvement. It becomes an asymptotic one through recursion, the same idea behind Karatsuba multiplication and Strassen's matrix algorithm. If you can split a super-linear problem into fewer sub-problems than the obvious split requires, plus linear glue, then applying the split recursively lowers the growth rate.\n\nKaratsuba multiplies two halves of a number using three multiplications instead of four. Applied all the way down, that turns n^2 into about n^1.58.\n\nHere, the √NOT block at the bottom is replaced by a smaller Walsh, and \"dimension\" becomes \"bucket of dimensions\". Vitalik states the result this way: a batch of size k reduces to l Walsh batches of size k/m, with l less than m, plus linear work. Recursing gives N Walshes in O(N·log(N)^(log_m(l))). Because l is less than m, that exponent is below 1. The figure he gives is roughly log(N)^(1 − 2^(−182)).\n\nThat exponent is 1 minus an absurdly small number. In the lessons section he describes the multiplication result as reaching O(n·log(n)^(0.5+ε)). The essay does not spell out how the Walsh-level figure maps onto that headline bound.\n\n## How far to trust it\n\nThis is an explainer by an interested reader, not the paper itself. Vitalik does not name the AI system or the paper, and he does not say whether the result has been formally verified or peer-reviewed. The broader list of AI breakthroughs is also his framing, presented without citations.\n\nWhat the essay establishes well is the shape of the construction. Each layer is an old, well-understood tool: prime-factor FFTs, Rader and Bluestein, Walsh transforms, reversible tricks and Karatsuba-style recursion. The novelty lies in how they are stacked.\n\nMy own reading is that the essay's tone of confidence about the cryptographic future is opinion, which he flags himself: \"a very opinionated take\". It is extrapolated from a handful of cases.\n\n## Vitalik's reading: Lego bricks and galactic towers\n\nHis central metaphor is that algorithm design is like assembling a few hundred kinds of Lego brick. Humans, he says, hold 5–9 objects in mind at once. AI uses \"the same basic Lego bricks\" but can keep 6089 objects in view. It can therefore build towers too tall for any person to have designed.\n\nThe height of the tower explains the galacticness. Every layer adds overhead. Bluestein and Rader are chosen because they tensor well, not because they are fast in practice. There is a cube inside a cube, and an \"ungodly amount of additions\" is spent to avoid a single sub-transform. He sees the same pattern in indistinguishability obfuscation, a cryptographic construction built by stacking many earlier primitives.\n\nHe also argues for diminishing returns. Schoolbook multiplication lasted centuries, FFT multiplication about sixty years, and now the exponent on the log falls further at enormous cost. Matrix multiplication followed a similar path: Strassen at about n^2.8 was useful, and the later drops to about n^2.37 and, he says, an AI-driven n^2.25 were not.\n\nHe speculates that a problem's true complexity may not be a clean formula like n log n. It may instead resemble an \"inverse Busy Beaver\", an uncomputable limit approached by ever more complex algorithms with ever smaller gains.\n\n## What this means for cryptography\n\nVitalik distinguishes polynomial from exponential problems. When the best known attack takes exponential time, a better exponent can swamp even large constant factors. That is why he thinks a rumoured O(n^(1/3)) elliptic-curve attack could matter in practice.\n\nHis precedent is factoring. Trial division runs in O(n^(1/2)). The quadratic sieve beat it decisively in the era he describes, and the general number field sieve went further for a smaller gain at much higher complexity.\n\nHis predictions follow from this. He expects P ≠ NP. Few cryptographic schemes will be fully broken, but many will be broken at current parameter sizes, forcing larger keys. Some primitives will be outcompeted rather than broken; he expects lattice-based signatures to become less efficient than hash-based ones. And attacks will show diminishing returns as complexity grows.\n\n## What to watch\n\nThe useful habit this essay teaches is to ask two questions of any \"AI beats decades-old bound\" headline. Is the improvement in a polynomial exponent or an exponential one? And how tall is the tower of constructions behind it? For the elliptic-curve rumour in particular, the question is whether a paper appears and whether its constants survive contact with real parameter sizes. If Vitalik is right, the practical response will be larger keys and slower schemes rather than wholesale collapse.",
+    "takeaways": [
+      "The AI-found sub-n-log-n multiplication algorithm stacks decades-old tools (prime-factor FFTs, Walsh transforms, reversible tricks, recursion) into a construction too complex for humans to have easily assembled.",
+      "Saving one step per pair of transforms becomes an asymptotic speed-up through Karatsuba-style recursion, because splitting a super-linear problem into fewer sub-problems lowers the growth rate.",
+      "The same tower of layers that made the algorithm hard to find is what makes it galactic: each layer adds overhead, so it never wins at practical sizes.",
+      "Vitalik argues that ever more complex algorithms bring diminishing asymptotic gains, so the true complexity of many problems may be an unreachable limit rather than a clean formula.",
+      "Attacks on problems with exponential cost are more likely to matter in practice, so he expects cryptography to respond with larger parameters rather than total breaks."
+    ],
+    "background": [
+      {
+        "term": "Big-O notation",
+        "explanation": "A way of describing how an algorithm's running time or memory grows with input size n, ignoring constant factors and small terms. O(n^2) means roughly quadratic growth. It captures the trend as n gets large, not the actual speed at any particular size.",
+        "anchor": "big-O notation"
+      },
+      {
+        "term": "Galactic algorithm",
+        "explanation": "An algorithm with a better asymptotic running time than its rivals but constant factors or overheads so large that it is only faster on inputs too big ever to occur. Such algorithms advance theory without being useful in practice.",
+        "anchor": "galactic"
+      },
+      {
+        "term": "Fast Fourier Transform (FFT)",
+        "explanation": "An algorithm that converts a list of n values into a frequency-like representation in about n log n steps. It turns convolution, the core of polynomial and integer multiplication, into cheap pointwise multiplication, which is why it underlies fast multiplication.",
+        "anchor": "Fast Fourier Transform (FFT)"
+      },
+      {
+        "term": "Walsh transform",
+        "explanation": "A transform on 2^k values arranged as a k-dimensional hypercube, applying the same simple 2×2 operation along each dimension in turn. It takes k linear-time stages and serves as a building block inside larger FFT-style algorithms.",
+        "anchor": "Walsh transform"
+      },
+      {
+        "term": "Karatsuba-style recursion",
+        "explanation": "The technique of splitting a super-linear problem into fewer sub-problems than the obvious split needs, plus linear work, then recursing. Karatsuba multiplication uses three half-size multiplications instead of four, which lowers the cost from n^2 to about n^1.58.",
+        "anchor": "Karatsuba"
+      }
+    ],
+    "sources": [
+      {
+        "name": "vitalik.eth.limo",
+        "title": "What AI math is like: a look into the sub-n-log-n multiplication algorithm",
+        "url": "https://vitalik.eth.limo/general/2026/12/07/what_ai_math_is_like_a_look_into_the_sub-n-log-n_multiplication_algorithm.html",
+        "read": true
+      },
+      {
+        "name": "Hacker News discussion",
+        "url": "https://news.ycombinator.com/item?id=50792109",
+        "read": false
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open",
+      "url": "https://arxiv.org/abs/2611.02509",
+      "source": "Hugging Face Daily Papers",
+      "note": "Banning the tokens that carry subliminal traits just moves the trait elsewhere."
+    },
+    {
+      "title": "Maxwell made DeepSeek-v4.1-Flash on B200s faster than comparable GB300s",
+      "url": "https://www.doubleai.com/research/gb300-speed-on-b200-hardware",
+      "source": "doubleai.com",
+      "note": "Maxwell makes DeepSeek-V4.1-Flash on B200s faster than comparable GB300 setups."
+    },
+    {
+      "title": "Sovereign Agents: The Pathway to Irreversible Loss of Control",
+      "url": "https://www.cnas.org/publications/reports/sovereign-agents",
+      "source": "cnas.org",
+      "note": "CNAS argues that autonomous agents operating without human owners could slip beyond control; a policy framing of loss-of-control risk."
+    },
+    {
+      "title": "Asynchronous Agentic Poisoning",
+      "url": "https://arxiv.org/abs/2612.06851",
+      "source": "Hugging Face Daily Papers",
+      "note": "Shows a malicious model provider can plant delayed attacks that spread through the evolving memory of self-improving agents."
+    },
+    {
+      "title": "RSI's human factors",
+      "url": "https://www.interconnects.ai/p/rsis-human-factors",
+      "source": "Interconnects",
+      "note": "Nathan Lambert argues that human emotions and organisations are underrated limits on recursive self-improvement in AI labs."
+    },
+    {
+      "title": "Colossus 2",
+      "url": "https://threadreaderapp.com/thread/2129507934644396418.html",
+      "source": "threadreaderapp.com",
+      "note": "Musk claims xAI's Colossus 2 will double from 1,246 MW within about 30 days; a compute-scale claim."
+    },
+    {
+      "title": "Learnings from running an LLM honeypot network",
+      "url": "https://vectoral.com/blog/llm-honeypot-network",
+      "source": "vectoral.com",
+      "note": "Fraud-detection firm's 14 decoy LLM servers drew 426,832 requests from 11,312 addresses in four weeks; shows what attackers probe."
+    },
+    {
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "url": "https://arxiv.org/abs/2612.04464",
+      "source": "Hugging Face Daily Papers",
+      "note": "Benchmark of 56 simulated company workdays, each with 15 colleagues and nine business systems, testing unsupervised agent coworkers."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Randomised controlled trial (RCT)",
+      "explanation": "An experiment in which participants are assigned to a treatment or control group by chance, so the groups differ only in the treatment. Any later difference in outcomes can then be attributed to the treatment rather than to who chose it. It works like an A/B test on users. Comparing people who adopted something by choice is weaker evidence, because those people may already differ."
+    },
+    {
+      "term": "LLM grader (LLM-as-a-judge)",
+      "explanation": "Using a language model to score outputs such as essays, code or papers against a rubric, in place of human raters. It is cheap and consistent at scale. It inherits the model's biases, though, and has to be validated against measures people trust. It is a bit like an automated linter for quality: useful, but only as good as its rules and calibration."
+    },
+    {
+      "term": "Test-time learning",
+      "explanation": "A model improving at a task while it is being used, without any retraining of its weights. Because the weights are fixed after training, any such learning has to live in the context: notes, examples or memories the model writes and later reads back. It resembles a stateless service that gets better only by writing to and reading from an external store."
+    },
+    {
+      "term": "Context compaction",
+      "explanation": "When a long-running agent's conversation approaches the model's context-window limit, the harness summarises or prunes earlier content so the work can continue. Detail not kept in the summary or in saved notes is lost. It is similar to log rotation with a summary step: whatever was not deliberately persisted disappears."
+    },
+    {
+      "term": "Open-weight model",
+      "explanation": "A model whose trained parameters (weights) are published, so anyone can download, run and fine-tune it on their own hardware. The training data and code are usually not released, so it is not fully open source. It is like shipping a compiled binary under a permissive licence rather than the full build pipeline."
+    },
+    {
+      "term": "InfiniBand",
+      "explanation": "A high-bandwidth, low-latency networking standard widely used to connect servers in GPU clusters. Training a large model splits the work across thousands of GPUs that must constantly exchange results. Network speed between machines (scale-out) can therefore limit training as much as raw chip speed. It plays roughly the role a fast internal bus plays inside a single machine."
+    },
+    {
+      "term": "Lean (proof assistant)",
+      "explanation": "A programming language and proof assistant in which mathematical definitions, theorems and proofs are written as code. A small trusted kernel then checks every step. If a proof compiles, it is correct relative to its stated assumptions. Whether the statement means what the author intended is a separate matter, much as passing type-checks does not prove that a spec was right."
+    },
+    {
+      "term": "Mathlib",
+      "explanation": "The large, community-maintained library of formalised mathematics for Lean. It covers much of undergraduate and some research-level material, with strict review standards. New formalisations build on its definitions and theorems instead of starting from scratch. It plays the role a standard library plays for a programming language."
+    },
+    {
+      "term": "Attention head",
+      "explanation": "A transformer layer contains several attention heads running in parallel. Each one decides which earlier tokens the current position should draw information from, and copies a weighted mix of that information forward. Different heads specialise, for example in tracking syntax or earlier speakers. Interpretability work often finds that a behaviour depends on a handful of specific heads."
+    },
+    {
+      "term": "Activation patching",
+      "explanation": "An interpretability technique that runs a model on two inputs and copies the internal activations of one component from one run into the other. Researchers then measure how much the output changes. If transplanting a component reproduces a behaviour, that component is sufficient; if reverting it removes the behaviour, it is necessary. It is like swapping one module's state between two program runs to localise a bug."
+    },
+    {
+      "term": "Duty of care",
+      "explanation": "A legal obligation to take reasonable steps to avoid causing foreseeable harm to others. A negligence claim usually requires showing that such a duty existed, was breached, and caused the harm. Courts decide case by case which relationships create a duty and how far it extends, for example whether it reaches third parties a user might hurt."
+    },
+    {
+      "term": "Word error rate (WER)",
+      "explanation": "The standard accuracy metric for speech recognition. It is the number of word substitutions, deletions and insertions needed to turn the model's transcript into a reference transcript, divided by the number of reference words. Lower is better. It is essentially edit distance computed over words instead of characters."
+    },
+    {
+      "term": "Big-O notation",
+      "explanation": "A way of describing how an algorithm's running time or memory grows with input size n, ignoring constant factors and small terms. O(n^2) means roughly quadratic growth. It captures the trend as n gets large, not the actual speed at any particular size."
+    },
+    {
+      "term": "Galactic algorithm",
+      "explanation": "An algorithm with a better asymptotic running time than its rivals but constant factors or overheads so large that it is only faster on inputs too big ever to occur. Such algorithms advance theory without being useful in practice."
+    },
+    {
+      "term": "Fast Fourier Transform (FFT)",
+      "explanation": "An algorithm that converts a list of n values into a frequency-like representation in about n log n steps. It turns convolution, the core of polynomial and integer multiplication, into cheap pointwise multiplication, which is why it underlies fast multiplication."
+    },
+    {
+      "term": "Walsh transform",
+      "explanation": "A transform on 2^k values arranged as a k-dimensional hypercube, applying the same simple 2×2 operation along each dimension in turn. It takes k linear-time stages and serves as a building block inside larger FFT-style algorithms."
+    },
+    {
+      "term": "Karatsuba-style recursion",
+      "explanation": "The technique of splitting a super-linear problem into fewer sub-problems than the obvious split needs, plus linear work, then recursing. Karatsuba multiplication uses three half-size multiplications instead of four, which lowers the cost from n^2 to about n^1.58."
+    }
+  ],
+  "minutes": {
+    "briefing": 12,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "Why might giving researchers a coding agent increase the number of projects they start without increasing the papers they finish?",
+      "answer": "The agents sped up coding, data cleaning and analysis, but the binding constraints were finding suitable data and writing the paper, which treated researchers did not hand to AI. Speeding up a non-bottleneck step leaves overall output largely unchanged."
+    },
+    {
+      "question": "Why can't the 'suspicion of the user' that makes some language models over-refuse after a jailbreak always be removed for free?",
+      "answer": "In some models, notably Llama, the same internal direction that makes them refuse harmless requests from a suspicious user also blocks attacks that split a harmful goal into harmless-looking steps. Removing it removes that defence, so the protection has to be supplied another way, such as checking the model's own output."
+    },
+    {
+      "question": "Why can shaving a single step off each pair of transforms produce an asymptotic speed-up rather than just a constant-factor one?",
+      "answer": "Because the saving lets a batch of transforms be reduced to fewer smaller batches than normal, plus only linear extra work. Applying that reduction recursively, as Karatsuba does for multiplication, lowers the exponent in the growth rate."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 19537,
+      "outputTokens": 2511,
+      "costUsd": 0.064184,
+      "seconds": 18
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 34920,
+      "outputTokens": 10110,
+      "costUsd": 0.34188,
+      "seconds": 87
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 11600,
+      "outputTokens": 6309,
+      "costUsd": 0.17258,
+      "seconds": 60
+    }
+  ],
+  "warnings": []
+}
