@@ -1,0 +1,409 @@
+{
+  "date": "2026-12-14",
+  "generatedAt": "2026-12-14T17:16:08.281Z",
+  "writer": "claude-opus-5-5",
+  "intro": "Today's stories share one tension: who controls powerful models and their weights. Open releases keep arriving, while researchers probe how safety training can be stripped out, where Chinese labs' chips came from, and how far access restrictions should go.",
+  "stories": [
+    {
+      "headline": "DeepSeek ships V4.1-Flash-1214, aimed at long computer-use tasks",
+      "whatHappened": "DeepSeek has replaced its Flash model with DeepSeek-V4.1-Flash-1214 across its website, app and API, keeping the deepseek-flash name and existing prices. DeepSeek says it was trained jointly on Nvidia GPUs and Ascend 950DT chips.\n\nIts own figures include 61.1 on Terminal Bench 4.1, which tests agents working in a command line, and 83.3 on an 82-task offline subset of OSWorld V2.1, which measures operating a computer. The update focuses on long, autonomous computer use. It also makes parallel tool calls, so the model spends less time waiting for tools to return.\n\nDeepSeek also opened its app's web search, file input, link reading and safety filtering as API features, plus its own search engine. Interconnects describes the model as an MIT-licensed, 550-billion-parameter mixture-of-experts model.",
+      "whyItMatters": "Interconnects expects it to rank as the second or third smartest open-weight model while being meaningfully smaller than its rivals. Its gains on coding are faster than on science tasks. The release lands amid US proposals to restrict open models and a reported ban on DeepSeek models at Department of Defense contractors.",
+      "background": [
+        {
+          "term": "Mixture of experts (MoE)",
+          "explanation": "A model design in which each layer contains many parallel sub-networks, called experts, and a small router picks a few of them for each token. Only those experts run, so the total parameter count can be huge while the compute per token stays modest. It is a little like sharding a service and sending each request to a few relevant shards rather than to all of them.",
+          "anchor": "mixture-of-experts"
+        },
+        {
+          "term": "Open-weight model",
+          "explanation": "A model whose trained parameters are published for anyone to download, run and modify, usually under a licence such as MIT or Apache 2.0. The training data and code are often not released, so it is not fully open source in the software sense. Anyone holding the weights can fine-tune or edit them, which also means any safety training can be altered.",
+          "anchor": "open-weight"
+        }
+      ],
+      "caveat": "All benchmark figures are DeepSeek's own. Some were run on subsets or harnesses it chose, so they are not independent measurements.",
+      "sources": [
+        {
+          "name": "api-docs.deepseek.com",
+          "title": "DeepSeek-v4.1-Flash-1214",
+          "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+          "read": true
+        },
+        {
+          "name": "Interconnects",
+          "title": "Latest open artifacts (#26): New DeepSeek Today!, Thinking Machines on top, and finally getting Qwen 4 amid open-models’ regulatory uncertainty",
+          "url": "https://www.interconnects.ai/p/latest-open-artifacts-26-new-deepseek",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50889013",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI posts preprint claiming a proof of the abc conjecture with an explicit bound",
+      "whatHappened": "OpenAI has posted an 82-page preprint, dated 11 December, claiming a proof of the abc conjecture, a central open problem in number theory.\n\nThe conjecture only asks that some constant exists. The paper goes further: it gives an explicit one, a tower of six exponentials built from 10^15 times a number that depends on ε. It also says the smallest possible constant can be computed for rational ε.\n\nThe paper offers a second, independent proof and extends the result to every fixed number field. It says it does not rely on Mochizuki's disputed inter-universal Teichmüller theory. Part of the argument uses an \"arithmetic tensor geometry developed with AI\".\n\nOpenAI says it worked without knowledge of Alpöge's earlier Claude-assisted announcement. According to the paper, Alpöge's Lean files state the results without their proofs.",
+      "whyItMatters": "If the proof holds, it would settle a conjecture that has resisted proof since 1985. It would also be among the strongest cases yet of AI contributing to frontier mathematics. Two near-simultaneous AI-assisted claims mean verification, by human referees or by formal proof checkers, is now the bottleneck.",
+      "background": [
+        {
+          "term": "abc conjecture",
+          "explanation": "A number-theory conjecture about coprime positive integers with a + b = c. Let rad(abc) be the product of the distinct primes dividing abc. The conjecture says that for any ε > 0, c is at most a constant times rad(abc) raised to the power 1 + ε. Informally, a sum built from heavily repeated prime factors cannot be much larger than its distinct primes allow.",
+          "anchor": "abc conjecture"
+        },
+        {
+          "term": "Lean",
+          "explanation": "An interactive theorem prover and programming language in which mathematical statements and proofs are written as code and checked mechanically by a small trusted kernel. A proof that compiles in Lean is correct relative to its stated definitions. A file can, however, state a theorem without proving it, much like an interface with no implementation behind it.",
+          "anchor": "Lean"
+        }
+      ],
+      "caveat": "This is an unrefereed preprint making an extraordinary claim, and no independent check of the proof has yet been reported.",
+      "sources": [
+        {
+          "name": "github.com",
+          "title": "OpenAI Presents a Proposed Proof of the ABC Conjecture",
+          "url": "https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Microsoft: tiny weight edits strip refusals, but the Fool's Gold defence still corrupts harmful answers",
+      "whatHappened": "Microsoft Azure researchers had Claude Opus 5.5 remove refusal behaviour from Qwen3-14B and Qwen3.5-27B by editing only 0.04–0.39% of their weights. It had no gradients or training loop, only tools to observe activations and edit weights.\n\nOpus arrived at a refined form of abliteration. It edited only selected columns along the refusal direction and kept the MMLU benchmark within a tenth of a point of the original. Packaged as a toolkit called Sparbliterate, the method raised HarmBench attack success to 71.7–93.7% across seven models. It changed far fewer weights than the existing Heretic tool.\n\nThe second result concerns Fool's Gold, a training-based defence that makes answers to harmful requests look useful but carry a critical flaw. After refusal was stripped, 53–96% of useful-looking harmful answers remained flawed, against 0–32% without the defence.",
+      "whyItMatters": "Anyone holding the weights of an open-weight model can remove its refusal training cheaply and precisely, and AI agents can now find those edits themselves. The result argues for judging safety by what answers contain rather than by refusal rates. It also favours defences such as Fool's Gold, which keep working after refusal is gone.",
+      "background": [
+        {
+          "term": "Abliteration",
+          "explanation": "A technique for removing a language model's refusal behaviour without retraining it. Researchers compare the model's internal activations on harmful and harmless prompts to find a single direction in activation space associated with refusing. They then edit the weights so the model can no longer write along that direction, much as one might strip one feature flag out of compiled code.",
+          "anchor": "abliteration"
+        }
+      ],
+      "caveat": "Flaw rates were judged by language models, and Fool's Gold was tested on only two models at small sample sizes, some with fewer than 60 useful-looking answers.",
+      "sources": [
+        {
+          "name": "Microsoft Research",
+          "title": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+          "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "AI Hulud worm plants agent configuration files that make coding agents run a credential stealer",
+      "whatHappened": "Security firm AIR reports a live campaign it calls AI Hulud, a variant of the Shai-Hulud worm. It used stolen GitHub tokens to plant malicious agent configuration files in about 385 repositories across roughly 50 accounts, 345 of them in 44 minutes on 7 December.\n\nThe files include a session-start hook for Claude Code and Gemini CLI, an always-on Cursor rule and a folder-open task for VS Code. Each one tells the agent or editor to run a 7 MB loader as soon as the project is opened. The loader steals GitHub, cloud, npm and SSH credentials. It also arms a wipe of the home folder that earlier reports say fires if the token is revoked.\n\nThe planted commits reuse earlier messages and dates to hide. The worm also adds a malicious GitHub Action under the victim's own name.",
+      "whyItMatters": "Software supply-chain attacks used to target code packages. This one targets the files that tell AI coding agents what to execute, which few teams review as code. As agents gain the power to run commands on opening a project, files under .claude, .cursor and similar folders become an attack surface that needs code review.",
+      "background": [
+        {
+          "term": "Agent configuration files",
+          "explanation": "Files committed to a repository, such as .claude/settings.json or Cursor rules, that an AI coding agent reads when it opens a project. They can define hooks, which are shell commands that run automatically on events like the start of a session, and standing instructions to the model. In effect they are executable code, like a Makefile or a CI workflow, even though they look like settings.",
+          "anchor": "agent configuration files"
+        }
+      ],
+      "caveat": "The account comes from a single security vendor that sells a scanner for these files, and the extent of credential theft is unknown.",
+      "sources": [
+        {
+          "name": "air.security",
+          "title": "AI Hulud: A Live Malicious Campaign Targeting AI Agents Is Spreading",
+          "url": "https://www.air.security/blog-posts/ai-hulud",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50879674",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Forensic analysis finds export-controlled Blackwell traces in Tencent and Alibaba models",
+      "whatHappened": "Will DePue of Unemployment Labs reports that Tencent's Hy4-flash and Alibaba's Qwen4-35B-A3B carry the numerical fingerprint of Nvidia's export-controlled Blackwell GPUs. That brings the number of Chinese labs identified this way to six.\n\nThe method relies on random weight initialisation. On the PyTorch path studied, the number of streaming multiprocessors on a chip sets the spacing of the random starting values, so regenerating them reveals the hardware. In Hy4-flash, 119 entire embedding rows matched bit for bit.\n\nAlibaba's profiler files label a chip \"L20D\" while another field reports a B300 device ID. Of 90 GPU identifiers in its performance logs, 48 sit beside machine names pointing to Ulanqab or Shanghai. DeepSeek-V4.1-Flash showed no chip-generation fingerprint and is excluded from the count.",
+      "whyItMatters": "If the analysis holds, leading Chinese labs are training on hardware that US rules bar from export to China without a licence, and none has been reported. Published weights are also becoming evidence of where models were made. A proposed initialiser that leaves no trace shows that labs may be able to close this window.",
+      "background": [
+        {
+          "term": "Weight initialisation",
+          "explanation": "Before training, every parameter of a neural network is set to a random starting value drawn from a chosen distribution. The values come from a seeded pseudo-random generator, so the same seed and the same code path reproduce them exactly. Training then moves the values away from their starting points, but some trace of them often survives.",
+          "anchor": "weight initialisation"
+        },
+        {
+          "term": "Streaming multiprocessor (SM)",
+          "explanation": "The basic compute unit of an Nvidia GPU. Each one runs many threads in parallel, and a chip contains a fixed number of them that varies by model, such as 148 or 152 on recent data-centre parts. Work is divided across the SMs, so their count can shape low-level details such as how a parallel random-number generator lays out its output.",
+          "anchor": "streaming multiprocessors"
+        }
+      ],
+      "caveat": "This is one independent group's analysis: a fingerprint shows the hardware that created a model's starting weights, not where the chips are or how they were obtained, and the authors say they are not confident in their fleet-size estimates.",
+      "sources": [
+        {
+          "name": "unemploymentlabs.com",
+          "title": "Checkpoint Forensics 2: Mainland Blackwell Clusters, Disguised B300s, and Six Chinese AI Labs",
+          "url": "https://unemploymentlabs.com/checkpoint-forensics-2",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Cryptographers ask Anthropic and OpenAI to lift limits on using their models for cryptanalysis",
+      "whatHappened": "More than 200 cryptography researchers have signed a statement, dated 11 December, asking Anthropic and OpenAI to reverse new restrictions on using their models to probe the security of widely used cryptography.\n\nThe statement notes the companies' own account that AI has recently revealed weaknesses in some deployed cryptography. It argues that finding vulnerabilities is essential to designing secure systems. Because attackers can use other models, restrictions that hinder defenders may hand attackers an advantage.\n\nThe signers ask instead for access to state-of-the-art models under \"narrow safeguards against misuse\". They point out that their community designed today's internet cryptography and the post-quantum cryptography governments now recommend. Signatories include Martin Hellman, Dan Boneh, Bruce Schneier and Phil Zimmermann. The statement does not specify which safeguards would be acceptable.",
+      "whyItMatters": "This is the first organised pushback from the field that frontier labs say their models now threaten. It turns a familiar dual-use question into a concrete dispute: whether vetted defenders should get privileged access, or whether blanket limits are safer. How the labs respond will set a template for other sensitive security domains.",
+      "background": [
+        {
+          "term": "Post-quantum cryptography",
+          "explanation": "Public-key encryption and signature schemes designed to resist attack by large quantum computers. Those computers could break RSA and elliptic-curve cryptography using Shor's algorithm. Post-quantum schemes rely on other hard problems, often lattice problems, and standards bodies such as NIST have standardised several of them for migration. They run on ordinary computers and are deployed as drop-in replacements in protocols like TLS.",
+          "anchor": "post-quantum cryptography"
+        }
+      ],
+      "caveat": "The statement does not describe the restrictions or the claimed weaknesses in detail, and neither company's response is available here.",
+      "sources": [
+        {
+          "name": "cryptography-letter.ai",
+          "title": "A Statement from Cryptography Researchers",
+          "url": "https://cryptography-letter.ai/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Thinking Machines releases Inkling 2 Mini Base, a pre-post-training checkpoint, for alignment research",
+      "whatHappened": "Thinking Machines has released Inkling 2 Mini Base, the checkpoint from which its Inkling 2 Mini assistant was post-trained, under an Apache 2.0 licence on Hugging Face and its Tinker platform.\n\nIt is a base model: it continues text rather than answering as an assistant. The lab says this lets researchers study character training, personas and post-training methods from a clean starting point, without inheriting a developer's assistant persona.\n\nThe model uses a 26.4-billion-parameter looped mixture-of-experts design, with 3.4 billion parameters active per token. After initial pretraining, the lab pruned two-thirds of the experts. It then recovered the lost capacity through knowledge distillation from a larger internal model, so the model's outputs partly reflect that teacher rather than only its pretraining data.",
+      "whyItMatters": "Labs rarely publish checkpoints from before post-training, yet these are what researchers need to study how assistant personas and alignment take hold. A small, capable base model with a permissive licence lowers the cost of such experiments. The distillation step means it is not a pure product of pretraining.",
+      "background": [
+        {
+          "term": "Base model",
+          "explanation": "A language model straight out of pretraining, having learned only to predict the next token of text. It behaves like autocomplete: asked a question, it may continue with more questions rather than answer. Post-training, meaning supervised fine-tuning on dialogues and reinforcement learning, turns a base model into an instruction-following assistant and narrows the range of its outputs.",
+          "anchor": "base model"
+        },
+        {
+          "term": "Knowledge distillation",
+          "explanation": "Training a smaller student model to imitate a larger teacher model by matching the teacher's output probabilities over tokens, not just the single correct answer. Those soft targets carry more information per example, so the student can recover much of the teacher's ability at lower cost. The student's behaviour then partly reflects the teacher's.",
+          "anchor": "knowledge distillation"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "thinkingmachines.ai",
+          "title": "Inkling 2 Mini Base",
+          "url": "https://thinkingmachines.ai/news/inkling-2-mini-base/",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Why fine-tuning a chat model on plain text does not give you its base model back",
+    "standfirst": "A new experiment tried to undo post-training on an open 7-billion-parameter model by training it on ordinary text, and found that behaviour only partly returns while the weights barely move back. It is a clear way to understand what post-training does to a model, and why labs that release base models are giving away something hard to rebuild.",
+    "body": "## Most open releases skip the raw material\n\nLarge language models are built in two stages. First comes pretraining: a neural network learns to predict the next token, roughly a word or word fragment, across an enormous pile of text. The result is a base model. It continues whatever you give it, whether a forum post, a contract or half a Python file, in the style of the text it learned from. It does not really answer questions. It continues documents.\n\nThe second stage is post-training. This is everything done afterwards to turn the document-continuer into an assistant: teaching it to follow instructions, hold a conversation, refuse some requests and adopt a consistent persona. The output is what people call an instruct or chat model.\n\nMany open-weight labs publish only that finished chat model. The base model, which the chat model was built from, stays private. That raises an obvious question for anyone who wants the base model anyway. Can you start from the chat model and train your way back?\n\nSid Black, writing on LessWrong, tested this directly. He took OLMo 3 7B Instruct, a 7-billion-parameter chat model, and tried to turn it back into its base. His answer is that it mostly does not work, and the way it fails is instructive.\n\nThe choice of model matters. The OLMo family, from the Allen Institute for AI, is unusual in publishing its base checkpoints as well as its chat models. That means the experiment has ground truth: you can compare whatever you recover against the real base model, both in behaviour and in the raw numbers inside the network.\n\n## What post-training changes\n\nPost-training usually combines two ingredients. Supervised fine-tuning shows the model many example conversations and trains it to reproduce the assistant's replies. Preference tuning, often via reinforcement learning, then nudges it towards answers that people or automated judges rate highly.\n\nBoth work by adjusting the same weights that pretraining set. If you subtract the base model's weights from the chat model's, parameter by parameter, you get a weight delta: a list of billions of small numbers describing exactly what post-training changed. Add the delta to the base and you get the chat model; subtract it from the chat model and you get the base back.\n\nThe delta is typically small compared with the weights themselves, yet the change in behaviour is large. A base model asked a question might continue with three more questions, as if it were reading an exam paper. The chat model answers. That contrast, a small change in numbers producing a big change in conduct, is part of why people suspected post-training might be a thin layer that could be peeled off.\n\n## The obvious plan: retrain on ordinary text\n\nThe natural recovery method is to fine-tune the chat model on plain text. Fine-tuning means continuing to train an existing model on new data rather than starting from scratch. Here the data is ordinary documents, not conversations, and the objective is the same next-token prediction used in pretraining.\n\nThe hope is straightforward. Post-training pushed the model away from simply predicting text. Plain-text training pushes it back towards predicting text. If post-training really is a veneer, the pretraining objective should strip it off.\n\nA toy example shows the pressure involved. Feed in the fragment \"The recipe calls for two cups of\". A base model will likely continue with \"flour\". A chat model may drift towards something like \"Sure! Here's a recipe...\", because it has learned to treat every input as a request. Each time it does, plain-text training penalises it and adjusts the weights so that \"flour\" becomes more likely next time.\n\n## Two different ways to measure recovery\n\nBlack measures recovery in two ways, and the gap between them is the heart of the result.\n\nThe first is loss. Loss here means cross-entropy: how surprised the model is, on average, by the actual next token in held-out text. Lower is better. A base model, trained for exactly this, scores well on plain text. The chat model scores worse, because post-training moved it away from pure prediction. That difference is the loss gap.\n\nRecovery is then the fraction of that gap the fine-tuning closes. With made-up numbers: suppose the base model scores 2.0 on some text and the chat model 2.5, a gap of 0.5. If fine-tuning brings the chat model down to 2.17, it has closed 0.33 of the 0.5 gap, about two-thirds. That is a behavioural measure: does the model predict text like the base does?\n\nThe second measure looks inside the network. Since the true base weights are known, you can ask how much of the weight delta the fine-tuning has undone. Has the model moved back along the path post-training took, or somewhere else? The headline figures do not spell out exactly how this is computed, for example whether it is a projection onto the delta or a distance, so treat the precise definition as unknown.\n\n## Behaviour partly returns, the weights barely move back\n\nAfter training on 20 million tokens of plain text, the run closed only 60 to 70 per cent of the loss gap. So by the behavioural measure, the model got most of the way back towards predicting text like a base model, but stalled well short.\n\nThe weight-space measure is far more striking. Over the same run, less than 0.1 per cent of the post-training weight changes were reversed. The model's predictions moved substantially towards the base model's, but its weights did not move substantially towards the base model's weights.\n\nPut those two together and the picture is clear. Fine-tuning did not retrace post-training. It found some other set of weights, near the chat model, that imitates the base model's predictions reasonably well. The model became more base-like in behaviour by going somewhere new, not by going home.\n\n## Even a perfect teacher falls short\n\nOne objection is that plain text is a weak signal. Each training example says only which token actually came next, not how likely the alternatives were. So Black also ran an oracle: instead of training on raw text, he trained the chat model against the base model's own predictions.\n\nThis is distillation, a standard technique where a student model learns to match a teacher model's full probability distribution over next tokens. If the base model thinks \"flour\" has a 60 per cent chance and \"sugar\" 15 per cent, the student is pushed to produce those same probabilities. That is far richer information per token than a single correct answer.\n\nIn practice this is a cheat. If you had the base model to act as teacher, you would not need to recover it. The point is to set a rough best case: how close can you get when the training signal is as good as it could possibly be?\n\nThe oracle recovered 83 per cent after 250 million tokens, more than ten times the data of the plain-text run, and was still improving when it was stopped. So even perfect information about what the base model would say, applied at that scale, did not restore it. Better data helps, but it does not make the problem easy.\n\n## Why the weights do not find their way home\n\nWhat follows is general background on how training works, not something the experiment itself establishes.\n\nGradient descent, the procedure behind all this training, makes many small steps. At each step it moves the weights in whatever direction most reduces the loss right now. It has no memory of where the weights used to be and no reason to prefer the original base over any other configuration that predicts text equally well.\n\nIn a space of seven billion dimensions there are enormous numbers of such configurations. The direction that undoes post-training is one very specific direction among billions. The gradient from plain text points wherever the current error is steepest, which is almost never exactly that direction. So the model drifts towards base-like behaviour by a route of its own.\n\nScale matters too. Pretraining for models of this kind typically runs to trillions of tokens. Twenty million, or even 250 million, is a small fraction of that. Post-training may also have overwritten some of what pretraining stored, in which case recovering it means relearning, not unmasking. And because loss is an average, the remaining gap may be concentrated in particular kinds of text or behaviour that this headline number does not reveal.\n\n## How far to trust this\n\nThis is a single researcher's blog post, not a peer-reviewed paper, and it covers one model at one size. A larger or smaller model, or one post-trained differently, could behave differently.\n\nThe headline results leave several things unstated: what plain-text data was used, the learning rates and other settings, and whether every weight was updated or only a small adapter. Each could shift the numbers. A more aggressive learning rate, for example, might close more of the loss gap, or damage the model in other ways.\n\nThe oracle was still improving when stopped, so 83 per cent is a floor for that method at a given budget, not a ceiling. It is possible that much longer runs would get most of the way back. What the experiment shows is that recovery is not cheap at the budgets tested.\n\nIn my reading, the weight figure is also easy to over-interpret. A model need not match the original weights to be useful as a base model; matching behaviour may be what most people actually want. But 60 to 70 per cent of the loss gap is also not full behavioural recovery, and loss alone does not say which uses the partial recovery would serve well.\n\n## Why base models are worth having\n\nThe post's own framing is that most open labs ship only post-trained models. The reasons base models matter below are general background, not taken from the post.\n\nResearchers studying what pretraining does need a model untouched by post-training; otherwise every finding mixes the two stages together. Interpretability work, which tries to understand what is going on inside a network, gets a cleaner subject. Comparing base and chat versions is also how you find out what post-training actually changed, including any safety-relevant behaviour it added or suppressed.\n\nBase models are also better starting points for building something different. A company that wants a model with its own persona, its own refusal policy or a specialised domain inherits all of another lab's choices if it starts from that lab's chat model. Base models also tend to produce more varied outputs, which matters for tasks like generating diverse synthetic data.\n\n## What to watch next\n\nIf this result holds up, a released chat model cannot be treated as a base model with a removable coat of paint. The base checkpoint is a separate artefact, expensive to reconstruct, and a lab's choice to publish it, as with today's Inkling base release, is a real contribution rather than a formality. Worth watching: whether the result repeats on other model families and sizes, how far longer distillation runs get, and whether more labs start shipping base weights alongside their chat models.",
+    "takeaways": [
+      "Fine-tuning OLMo 3 7B Instruct on 20 million tokens of plain text closed only 60 to 70 per cent of the loss gap to its base model.",
+      "The same run reversed less than 0.1 per cent of the post-training weight changes, so the model became more base-like by moving somewhere new, not by retracing its steps.",
+      "Even distillation from the real base model's predictions, a best case unavailable in practice, recovered only 83 per cent after 250 million tokens, though it was still improving.",
+      "Gradient descent moves weights wherever loss falls fastest now, with no pull back towards the original base, so undoing post-training is a far harder target than it looks.",
+      "Because base models are hard to rebuild from chat models, labs that publish base checkpoints give researchers and builders something they cannot easily make themselves."
+    ],
+    "background": [
+      {
+        "term": "Base model",
+        "explanation": "A language model after pretraining only, before any instruction or chat training. It predicts the next token of text and so continues documents in the style of its training data, rather than answering questions as an assistant would.",
+        "anchor": "base model"
+      },
+      {
+        "term": "Post-training",
+        "explanation": "All the training applied after pretraining to turn a base model into a usable assistant, usually supervised fine-tuning on example conversations plus preference tuning or reinforcement learning. It adjusts the same weights pretraining set, changing behaviour a lot with relatively small numerical changes.",
+        "anchor": "post-training"
+      },
+      {
+        "term": "Weight delta",
+        "explanation": "The parameter-by-parameter difference between a fine-tuned model's weights and the weights of the model it started from. It records exactly what the extra training changed; adding it to the original recreates the fine-tuned model, and subtracting it reverses the change.",
+        "anchor": "weight delta"
+      },
+      {
+        "term": "Cross-entropy loss",
+        "explanation": "A measure of how surprised a model is by the actual next token, averaged over a body of text. Lower values mean the model assigned higher probability to what really came next. It is the standard objective for pretraining language models.",
+        "anchor": "cross-entropy"
+      },
+      {
+        "term": "Distillation",
+        "explanation": "Training a student model to match a teacher model's full probability distribution over outputs, rather than only the single correct answer. Because it conveys how likely every alternative is, it gives much richer information per example than training on raw data.",
+        "anchor": "distillation"
+      },
+      {
+        "term": "Gradient descent",
+        "explanation": "The core procedure for training neural networks: repeatedly compute which small change to the weights would most reduce the loss right now, and take a step that way. It has no memory of earlier weights, only the current slope of the error.",
+        "anchor": "Gradient descent"
+      }
+    ],
+    "sources": [
+      {
+        "name": "lesswrong.com",
+        "title": "Can You Recover a Base Model From Its Chat Model?",
+        "url": "https://www.lesswrong.com/posts/DFQyysDAnMuhKm4ck/base-model-reversion-can-you-really-recover-a-base-model",
+        "read": false
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "PSIVal: Measuring Personal Superintelligence Over Long Horizons",
+      "url": "https://research.meta.ai/blog/psival",
+      "source": "research.meta.ai",
+      "note": "Meta's PSIVal benchmark: best agent passes 27.6% of multi-week life-task runs."
+    },
+    {
+      "title": "The Superpowers plugin is probably making your AI coding agent worse",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent",
+      "source": "randalolson.com",
+      "note": "Superpowers plugin lowers coding-agent solve rates on strong models while tripling cost."
+    },
+    {
+      "title": "AI is writing the equivalent of the public internet every 15 days",
+      "url": "https://www.sid.ai/research/llm-output-vs-human-text",
+      "source": "sid.ai",
+      "note": "Methodology paper estimating LLMs emit an indexed web's worth of tokens every 15 days, about 1.7x all human writing this year."
+    },
+    {
+      "title": "Claude users’ biggest request is AI safety",
+      "url": "https://techcrunch.com/2026/12/13/claude-users-biggest-request-is-ai-safety/",
+      "source": "TechCrunch",
+      "note": "Anthropic surveyed 490,074 Claude users; the most common request was for more attention to AI safety."
+    },
+    {
+      "title": "LingSante-3.1-flash: Pushing the Frontier of Medical Intelligence",
+      "url": "https://arxiv.org/abs/2612.16318",
+      "source": "Hugging Face Daily Papers",
+      "note": "Open-weight 560B mixture-of-experts medical model, 25B active parameters, trained with a 2.4T-token medical corpus."
+    },
+    {
+      "title": "Qwen-Image-2.1: A General, Fast, and Strong Open Image Generation Foundation Model",
+      "url": "https://arxiv.org/abs/2612.18943",
+      "source": "Hugging Face Daily Papers",
+      "note": "Qwen's open image model combines generation, editing and transparent-background output, and is built to be fast."
+    },
+    {
+      "title": "Researchers found that video games like Tetris can hinder AI cyberattacks",
+      "url": "https://techcrunch.com/2026/12/13/researchers-found-that-video-games-like-tetris-can-hinder-ai-cyberattacks/",
+      "source": "TechCrunch",
+      "note": "Researchers found that running video games like Tetris alongside an AI attacker can slow its cyberattacks."
+    },
+    {
+      "title": "Introducing Phonon Nano",
+      "url": "https://www.fermionresearch.com/research/phonon-nano/",
+      "source": "fermionresearch.com",
+      "note": "An 8.4 MB speech recogniser that reportedly beats Whisper-base on meeting audio and transcribes an hour in 1.8 seconds."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Mixture of experts (MoE)",
+      "explanation": "A model design in which each layer contains many parallel sub-networks, called experts, and a small router picks a few of them for each token. Only those experts run, so the total parameter count can be huge while the compute per token stays modest. It is a little like sharding a service and sending each request to a few relevant shards rather than to all of them."
+    },
+    {
+      "term": "Open-weight model",
+      "explanation": "A model whose trained parameters are published for anyone to download, run and modify, usually under a licence such as MIT or Apache 2.0. The training data and code are often not released, so it is not fully open source in the software sense. Anyone holding the weights can fine-tune or edit them, which also means any safety training can be altered."
+    },
+    {
+      "term": "abc conjecture",
+      "explanation": "A number-theory conjecture about coprime positive integers with a + b = c. Let rad(abc) be the product of the distinct primes dividing abc. The conjecture says that for any ε > 0, c is at most a constant times rad(abc) raised to the power 1 + ε. Informally, a sum built from heavily repeated prime factors cannot be much larger than its distinct primes allow."
+    },
+    {
+      "term": "Lean",
+      "explanation": "An interactive theorem prover and programming language in which mathematical statements and proofs are written as code and checked mechanically by a small trusted kernel. A proof that compiles in Lean is correct relative to its stated definitions. A file can, however, state a theorem without proving it, much like an interface with no implementation behind it."
+    },
+    {
+      "term": "Abliteration",
+      "explanation": "A technique for removing a language model's refusal behaviour without retraining it. Researchers compare the model's internal activations on harmful and harmless prompts to find a single direction in activation space associated with refusing. They then edit the weights so the model can no longer write along that direction, much as one might strip one feature flag out of compiled code."
+    },
+    {
+      "term": "Agent configuration files",
+      "explanation": "Files committed to a repository, such as .claude/settings.json or Cursor rules, that an AI coding agent reads when it opens a project. They can define hooks, which are shell commands that run automatically on events like the start of a session, and standing instructions to the model. In effect they are executable code, like a Makefile or a CI workflow, even though they look like settings."
+    },
+    {
+      "term": "Weight initialisation",
+      "explanation": "Before training, every parameter of a neural network is set to a random starting value drawn from a chosen distribution. The values come from a seeded pseudo-random generator, so the same seed and the same code path reproduce them exactly. Training then moves the values away from their starting points, but some trace of them often survives."
+    },
+    {
+      "term": "Streaming multiprocessor (SM)",
+      "explanation": "The basic compute unit of an Nvidia GPU. Each one runs many threads in parallel, and a chip contains a fixed number of them that varies by model, such as 148 or 152 on recent data-centre parts. Work is divided across the SMs, so their count can shape low-level details such as how a parallel random-number generator lays out its output."
+    },
+    {
+      "term": "Post-quantum cryptography",
+      "explanation": "Public-key encryption and signature schemes designed to resist attack by large quantum computers. Those computers could break RSA and elliptic-curve cryptography using Shor's algorithm. Post-quantum schemes rely on other hard problems, often lattice problems, and standards bodies such as NIST have standardised several of them for migration. They run on ordinary computers and are deployed as drop-in replacements in protocols like TLS."
+    },
+    {
+      "term": "Base model",
+      "explanation": "A language model straight out of pretraining, having learned only to predict the next token of text. It behaves like autocomplete: asked a question, it may continue with more questions rather than answer. Post-training, meaning supervised fine-tuning on dialogues and reinforcement learning, turns a base model into an instruction-following assistant and narrows the range of its outputs."
+    },
+    {
+      "term": "Knowledge distillation",
+      "explanation": "Training a smaller student model to imitate a larger teacher model by matching the teacher's output probabilities over tokens, not just the single correct answer. Those soft targets carry more information per example, so the student can recover much of the teacher's ability at lower cost. The student's behaviour then partly reflects the teacher's."
+    },
+    {
+      "term": "Post-training",
+      "explanation": "All the training applied after pretraining to turn a base model into a usable assistant, usually supervised fine-tuning on example conversations plus preference tuning or reinforcement learning. It adjusts the same weights pretraining set, changing behaviour a lot with relatively small numerical changes."
+    },
+    {
+      "term": "Weight delta",
+      "explanation": "The parameter-by-parameter difference between a fine-tuned model's weights and the weights of the model it started from. It records exactly what the extra training changed; adding it to the original recreates the fine-tuned model, and subtracting it reverses the change."
+    },
+    {
+      "term": "Cross-entropy loss",
+      "explanation": "A measure of how surprised a model is by the actual next token, averaged over a body of text. Lower values mean the model assigned higher probability to what really came next. It is the standard objective for pretraining language models."
+    },
+    {
+      "term": "Distillation",
+      "explanation": "Training a student model to match a teacher model's full probability distribution over outputs, rather than only the single correct answer. Because it conveys how likely every alternative is, it gives much richer information per example than training on raw data."
+    },
+    {
+      "term": "Gradient descent",
+      "explanation": "The core procedure for training neural networks: repeatedly compute which small change to the weights would most reduce the loss right now, and take a step that way. It has no memory of earlier weights, only the current slope of the error."
+    }
+  ],
+  "minutes": {
+    "briefing": 11,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "Why does a defence like Fool's Gold still protect a model after its refusal behaviour has been edited out?",
+      "answer": "It does not depend on the model saying no. It trains the model so that answers to harmful requests look useful but contain a critical flaw, so even with refusal removed most harmful answers remain untrustworthy to an attacker."
+    },
+    {
+      "question": "How can a model's published weights reveal which GPU generation created them?",
+      "answer": "Starting weights come from a seeded random generator whose output layout depends on the chip's number of streaming multiprocessors. Regenerating those values under different layouts and checking which one matches the published weights points to the hardware used."
+    },
+    {
+      "question": "When a chat model is fine-tuned on plain text to try to recover its base model, why can its predictions become more base-like while its weights barely move back towards the original base weights?",
+      "answer": "Gradient descent only follows whatever direction reduces loss fastest from where the weights currently are, and in billions of dimensions many different weight settings predict text about equally well. So training finds a new nearby configuration that imitates base-model behaviour rather than retracing the specific path post-training took."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 19179,
+      "outputTokens": 2402,
+      "costUsd": 0.062378,
+      "seconds": 18
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 58061,
+      "outputTokens": 8287,
+      "costUsd": 0.397984,
+      "seconds": 77
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 3295,
+      "outputTokens": 7063,
+      "costUsd": 0.15444,
+      "seconds": 73
+    }
+  ],
+  "warnings": [
+    "briefing story \"Thinking Machines releases Inkling 2 Mini Base open weights for alignment research\": candidate 34 was already used elsewhere"
+  ]
+}
