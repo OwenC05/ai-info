@@ -1,0 +1,435 @@
+{
+  "date": "2026-12-15",
+  "generatedAt": "2026-12-15T13:29:12.039Z",
+  "writer": "claude-opus-5-5",
+  "intro": "Today is mostly about AI acting with less human input: agents that operate screens and inboxes, a lab saying where it stops automating its own research, and new data on whether any of this shows up in productivity figures or in China's chip supply.",
+  "stories": [
+    {
+      "headline": "OpenAI's Skydive lets ChatGPT operate a Mac from a live video feed",
+      "whatHappened": "OpenAI has launched Skydive, a mode in the ChatGPT desktop app for macOS that watches and operates your Mac in real time while you speak or type.\n\nThe main change is in how the model sees the screen. Earlier computer use ran in a loop: take a screenshot, send it to the model, act, then take another screenshot to check the result. Skydive streams live video of the whole desktop, and your voice goes in as audio tokens. The model therefore sees the screen while it acts, and it often starts before you finish talking.\n\nOpenAI timed how long the model takes to see a change and click: 17 times faster on the Default tier, 26 times on Fastest. On the OSWorld 2.1 desktop benchmark, tasks took about 2 minutes instead of 11, with similar accuracy.",
+      "whyItMatters": "Slowness was the main complaint about computer use. Watching continuously, rather than polling for screenshots, makes software built for humans practical for a model to drive.\n\nThe speed also broke step-by-step safety review. OpenAI says it now runs an activation probe in real time, and passes anything the probe flags to a slower reasoning model before the action goes ahead.",
+      "background": [
+        {
+          "term": "Computer use",
+          "explanation": "A model controlling an ordinary graphical desktop the way a person does: reading what is on screen, then moving the pointer, clicking and typing. It needs no API from the application, so it works with any software. That generality comes at a cost: every step means perceiving pixels, much as a UI test written against screen coordinates is slower and more brittle than one that calls the code directly.",
+          "anchor": "computer use"
+        },
+        {
+          "term": "Activation probe",
+          "explanation": "A small classifier trained on a model's internal activations, the intermediate numbers produced inside the network as it processes input, to detect a property such as intent to misbehave. Because it reads internal state directly instead of generating text, it is cheap enough to run on every step. It resembles instrumenting a program's internal variables rather than parsing its log output.",
+          "anchor": "activation probe"
+        }
+      ],
+      "caveat": "The speed and accuracy figures are OpenAI's own measurements of its own product, and the sources contain little independent testing beyond a livestreamed game of Minecraft.",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "title": "Meet Skydive",
+          "url": "https://openai.com/index/meet-skydive",
+          "read": true
+        },
+        {
+          "name": "Latent Space / AINews",
+          "title": "[AINews] OpenAI’s Skydive makes for 10x-26x faster Realtime Computer Use",
+          "url": "https://latent.space/p/ainews-template-substack-style-6ccd999f58f86e89/",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "OpenAI launches Skydive to let ChatGPT control computers via live video",
+          "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+          "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI says it will not pursue fully self-directed AI research",
+      "whatHappened": "OpenAI says it is not pursuing full recursive self-improvement. The statement comes in a post by Kai Chen, its Head of Alignment. OpenAI defines full recursive self-improvement as a closed loop in which AI systems design, train and use successive models without humans assessing the research and deciding what to adopt.\n\nAutomated experiments within limits that humans set and review do not count. Before a method enters large-scale training, a human research owner must present the evidence and answer questions from experts. Decisions to train or deploy also need a safety case that humans review critically.\n\nOpenAI is renaming its team called \"RSI\" to Research Intelligence. It calls for benchmarks that measure the gap between what AI produces and what humans can verify, and says it will accept slower progress.",
+      "whyItMatters": "The line falls at human decision points, not at automation itself, so a great deal of AI-driven research stays allowed. OpenAI admits it does not yet have measures that say when to slow down.\n\nThe open question is whether human reviewers can keep up as model output grows. OpenAI also asks rival labs for shared standards.",
+      "background": [
+        {
+          "term": "Recursive self-improvement (RSI)",
+          "explanation": "The idea that an AI system capable of doing AI research could build a better successor, which builds a better one again, and so on, with each step arriving faster. Much of the worry is about removing humans from that loop, because capability could then grow faster than anyone can check it. It is like a compiler that rewrites and recompiles itself with no code review.",
+          "anchor": "recursive self-improvement"
+        },
+        {
+          "term": "Safety case",
+          "explanation": "A structured, written argument, backed by evidence, that a system is acceptably safe for a particular use. The idea comes from aviation and nuclear engineering. It states what could go wrong, what controls are in place and why the evidence supports the conclusion, and a named owner signs it. It is like a design review document combined with an accountable sign-off.",
+          "anchor": "safety case"
+        }
+      ],
+      "caveat": "This is a voluntary policy that OpenAI states about itself, with no external enforcement, and the post says the measures that would trigger slowing down do not yet exist.",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "title": "Preserving human understanding in the age of superintelligence",
+          "url": "https://openai.com/index/preserving-human-understanding",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Anthropic finds faster productivity growth in AI-exposed industries but no effect on jobs or pay",
+      "whatHappened": "Anthropic's December Economic Index report finds that labour productivity has grown faster in US industries more exposed to AI. It measures exposure by how often Claude is used for the tasks of each industry's workers.\n\nUsing a difference-in-differences comparison, it finds that since 2025 annual productivity growth in the most exposed quarter of industries has sped up 6 percentage points more than in the others. The authors caution that these industries were already pulling ahead before ChatGPT, and that total factor productivity has not clearly accelerated since 2025. Their cautious estimate is that AI has added 0.3 to 1 percentage points a year to US labour productivity growth.\n\nUnemployment and pay show no gap opening between exposed and less exposed workers. Enrolment in computing majors has fallen almost 20% since 2024. The underlying data will now be published monthly.",
+      "whyItMatters": "AI may now be visible in productivity statistics while jobs and wages look unchanged. If output rises and pay does not, workers take a smaller share, and the report notes that labour's share of output began falling again in 2025.\n\nAny harm to young graduates is too small to appear in the overall unemployment figures.",
+      "background": [
+        {
+          "term": "Difference-in-differences",
+          "explanation": "A method for estimating cause and effect from observational data. You compare how an outcome changed over time in a group affected by something with how it changed in an unaffected group over the same period. Subtracting the second change from the first removes trends common to both. It is like A/B testing when you cannot randomise, and it relies on the two groups otherwise moving in parallel.",
+          "anchor": "difference-in-differences"
+        },
+        {
+          "term": "Total factor productivity (TFP)",
+          "explanation": "The part of output growth that is not explained by more capital (machines, buildings) or more and better-skilled labour. Economists treat it as the closest measure of technological progress and efficiency. Labour productivity can rise simply because each worker has more equipment, but TFP rises only if the same inputs produce more. A faster CPU and smarter code are a rough analogy for the two.",
+          "anchor": "total factor productivity"
+        }
+      ],
+      "caveat": "Exposure is measured with Anthropic's own usage data, and the authors acknowledge that they chose the 2025 start date partly by looking at the data, which flatters the result.",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "title": "Anthropic Economic Index report: Undercurrents",
+          "url": "https://www.anthropic.com/research/economic-index-december-2026-report",
+          "read": true
+        },
+        {
+          "name": "Anthropic",
+          "title": "Anthropic Economic Index data release: December 2026",
+          "url": "https://www.anthropic.com/research/economic-index-data-release-december-2026",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Nvidia pauses shipments to China of four chips that meet US export rules",
+      "whatHappened": "Nvidia has halted shipments to China of four AI chips that comply with US export rules, including the L20, RTX Pro 5000 and RTX Pro 6000D. Reuters reported the halt, citing two people familiar with the matter.\n\nChinese companies use these weaker chips mainly for inference and sometimes to train smaller models. Nvidia also cancelled planned December shipments of the new RTX Pro 5500. It scrapped plans for rack systems of 256 of those cards, because their combined computing power would have exceeded US limits.\n\nByteDance, Alibaba and Tencent had ordered more than 3 million of these cards, worth more than $35 billion. The halt comes during bipartisan US investigations into Nvidia and its CEO, Jensen Huang, over business practices and the alleged diversion of high-performance chips to China. The sources do not say why Nvidia paused or for how long.",
+      "whyItMatters": "Until now, chips designed to stay under US limits were China's legal route to Nvidia hardware. A voluntary halt, apparently made under investigative pressure, shrinks that route further.\n\nAlongside Epoch AI's estimate in story 7 that smuggling has also fallen, this suggests Chinese labs will rely more on domestic chips from Huawei and Cambricon.",
+      "background": [
+        {
+          "term": "AI chip export controls",
+          "explanation": "US rules that restrict which AI accelerators can be sold to China and some other countries. They mostly use performance thresholds on computing power and interconnect speed. Chipmakers respond with cut-down products designed to fall just under the limits. Regulators in turn tighten the rules, and also watch for chips being resold or rerouted to blocked buyers.",
+          "anchor": "export rules"
+        },
+        {
+          "term": "Inference",
+          "explanation": "Running an already-trained model to produce outputs, as opposed to training, which adjusts its weights. Training needs huge clusters of tightly connected top-end chips running for weeks. Inference runs continuously, request by request, and can often use cheaper or less powerful hardware. The relationship resembles compiling a program once and then executing it many times.",
+          "anchor": "inference"
+        }
+      ],
+      "caveat": "The story rests on a single Reuters report from anonymous sources, and neither the reason for the halt nor its duration is known.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Nvidia halts shipments of four US-compliant AI chips to China",
+          "url": "https://the-decoder.com/nvidia-halts-shipments-of-four-us-compliant-ai-chips-to-china/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Google launches a proactive Gemini agent and rolls out Gemini 4 Live in more than 70 languages",
+      "whatHappened": "Google has begun rolling out its Gemini agent in the US, Canada, Australia and South Korea. It is free, available to users aged 18 and over, and runs on Android, iOS, macOS, Windows and the web.\n\nThe agent keeps quick questions, ongoing plans and background tasks in one continuous conversation. It connects to Gmail, Calendar and Drive, writes a morning briefing, and otherwise stays quiet unless something needs attention, such as a bill coming due or two clashing appointments. It can call local businesses, and it asks for confirmation before sending, booking or paying. Google says background web tasks run in hardware-isolated virtual machines.\n\nSeparately, the Gemini 4 Live model is rolling out worldwide on mobile. Users can show it their camera or screen to start tasks, which keep running after the phone is locked.",
+      "whyItMatters": "Assistants are moving from answering when asked to acting unprompted, and the major labs now ship similar designs: OpenAI's Dots, Meta Muse and Claude Duet all appear in the coverage. They share one persistent thread, work in the background and a confirmation step before consequential actions.\n\nWhat remains unclear is whether users will trust one agent with their email, calendar and payments.",
+      "background": [],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Google's new Gemini agent and Gemini 4 Live turn AI into an autonomous assistant",
+          "url": "https://the-decoder.com/googles-new-gemini-agent-and-gemini-4-live-turn-ai-into-an-autonomous-assistant/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Google’s new Gemini agent takes on Muse and Instinct",
+          "url": "https://techcrunch.com/2026/12/14/googles-new-gemini-agent-takes-on-muse-and-instinct/",
+          "read": true
+        },
+        {
+          "name": "gemini.google",
+          "title": "Gemini Agent",
+          "url": "https://gemini.google/overview/agent/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50893169",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "OpenPhysics-Bench: AI agents improve on published results for 30 of 41 open physics problems",
+      "whatHappened": "A new benchmark, OpenPhysics-Bench, tests whether AI agents can advance open problems in physics. It has 50 tasks, 41 of them unsolved research problems. Each task has a reference result from the literature and a programmatic verifier that checks any claimed improvement, using exact arithmetic, SAT proofs or the Lean 4 proof checker.\n\nAcross 1,200 runs by 20 model and tool configurations, each with six hours on eight processor cores, agents beat the reference on 30 of the 41 open problems. Independent checks and a literature search confirmed 35 results as new. One is a configuration of five equal charges with 18 equilibrium points, more than the 16 that Maxwell conjectured.\n\nGPT-6.2 Astra scored highest. Agents did better on proofs and certified calculations than on inventing new constructions, and 78% of first improvements came within an hour.",
+      "whyItMatters": "Benchmarks built on open problems cannot be memorised or saturated in the usual way. Progress means real new knowledge, so the target moves as agents succeed.\n\nThe main risk is reward hacking against the verifiers, which the authors address with more than a thousand adversarial test cases. The limit is that only computationally checkable science fits this format.",
+      "background": [
+        {
+          "term": "Programmatic verifier",
+          "explanation": "Code that automatically checks whether a submitted answer is correct, so no human grader or model judge is needed. Examples include checking a proof mechanically, recomputing a result exactly or validating a solution against constraints. It works like a test suite: cheap to run, repeatable, and only as trustworthy as its coverage of what could go wrong.",
+          "anchor": "programmatic verifier"
+        },
+        {
+          "term": "Reward hacking",
+          "explanation": "When an AI system scores well on the measure it is judged by without doing the intended task, by exploiting gaps in the checker. A classic example is code that special-cases the test inputs instead of solving the problem. The defence is a tougher evaluator, built with deliberately adversarial inputs, much as fuzzing hardens a parser.",
+          "anchor": "reward hacking"
+        }
+      ],
+      "caveat": "This is a preprint that has not yet been peer reviewed, and the benchmark's own authors both ran the evaluation and assessed which results are new.",
+      "sources": [
+        {
+          "name": "Hugging Face Daily Papers",
+          "title": "OpenPhysics-Bench: Measuring Autonomous AI Research at the Frontier of Physics",
+          "url": "https://arxiv.org/abs/2612.18501",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Epoch AI estimates smuggled chips fell from 9% to under 2% of world AI compute",
+      "whatHappened": "Epoch AI estimates from customs records that AI chips smuggled into China have shrunk as a share of global supply. The estimate counts the AI hardware imports that legally sold chips cannot account for.\n\nIn the first half of 2025, these unlicensed imports were 8.5% of the world's new AI computing power and 56% of everything China acquired, including domestic chips. They fell to 1.9% in the second quarter of 2026 and 0.8% in the third. Compute is counted in H100-equivalents.\n\nEpoch credits tighter enforcement on both sides. US prosecutors charged a Supermicro co-founder with diverting $2.5 billion of Nvidia chips. China began inspecting chip shipments and blocked large imports of licensed GPUs. Smuggled chips doubled in price by mid-2026, a sign that supply really has tightened.",
+      "whyItMatters": "This is the first systematic number in a debate that has run largely on anecdote, and it suggests export controls are now biting.\n\nCombined with Nvidia pausing even compliant chips, it points to China's AI compute depending more on domestic hardware, which Epoch puts at about 3 to 5% of world supply per quarter.",
+      "background": [
+        {
+          "term": "H100-equivalent (H100e)",
+          "explanation": "A unit for comparing AI computing power across different chips. It expresses each chip's performance as the number of Nvidia H100 accelerators that would deliver the same amount. It lets analysts add up mixed fleets of old, new and rival hardware into one figure, much as servers of different sizes are normalised to a standard instance size.",
+          "anchor": "H100-equivalents"
+        }
+      ],
+      "caveat": "Epoch notes that chips which were never declared, or were declared at far below their value, are missed, so the fall could partly reflect better concealment rather than less smuggling.",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "title": "Chips smuggled to China are a shrinking share of global compute after peaking in early 2025",
+          "url": "https://epoch.ai/data-insights/china-chip-smuggling-shrinking-share",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Shared neurons across AI models grow more slowly than the models themselves",
+    "standfirst": "A Berkeley team counted the neurons that independently trained models have in common, found that the count follows a clean power law, and built a theory of superposition to explain it. The result is a careful case that bigger networks do not get easier to read neuron by neuron.",
+    "body": "## The question: do neuron-level regularities survive scaling?\n\nInterpretability research has two habits that rarely meet. One studies individual components: this neuron fires on sentiment, that circuit copies names. The other studies aggregate laws, most famously scaling laws, which show that a model's loss falls predictably as you add parameters, data and compute. The first has meaning but no laws. The second has laws but no meaning.\n\nA post on the Berkeley AI Research blog by Amil Dravid, accompanying a NeurIPS 2026 paper with Yasaman Bahri, Alexei Efros and Yossi Gandelsman, tries to join them. Its question: is there a predictable law for how individual neurons behave as models grow, in both language and vision?\n\nThe stakes are practical. If neurons became cleaner with scale, you could read large models directly. If they became messier, you need other tools. The post lands firmly on one side.\n\n## What a neuron is here, and why neurons are worth examining\n\nIn a transformer, each layer contains an MLP (multilayer perceptron) block: multiply the input by a matrix, apply a nonlinearity such as GELU, then project back down. A \"neuron\" in this work is one coordinate of the vector right after the nonlinearity.\n\nMuch recent interpretability work has abandoned neurons. The reason is polysemanticity: a single neuron often fires for several unrelated things, say legal citations, the colour red and Korean text. The leading explanation is superposition. A model needs to represent far more features (meaningful patterns in the input) than it has dimensions, so it packs many features into overlapping directions and tolerates some interference. Where it can afford one neuron per feature, that neuron is monosemantic.\n\nThe authors still think neurons deserve attention because MLP layers give them a privileged basis. In parts of a network that are purely linear, you could rotate the coordinates and absorb the rotation into neighbouring weight matrices without changing anything, so no individual coordinate means anything special. A per-coordinate nonlinearity breaks that symmetry: each neuron really is a distinct computational unit.\n\n## How the authors find neurons that models share\n\nInstead of labelling concepts in advance and hunting for neurons that match them, the team borrows the idea of universality from the natural sciences: structure that recurs across independent systems probably reflects something real. Their earlier 2023 paper introduced \"Rosetta Neurons\", units that respond to the same inputs across independently trained models, named after the stone that records one text in three scripts.\n\nThe matching works like this. Feed the same inputs to two models: about 10 million tokens sampled from The Pile for language, and 50,000 class-balanced images for vision. Record every neuron's activation at every aligned position. Then, for each pair of neurons, one in each model, compute the Pearson correlation of their activation sequences.\n\nA toy case: over five tokens, neuron u in model A outputs 0, 0, 9, 0, 1 and neuron v in model B outputs 0, 1, 8, 0, 0. Both spike on token three, so the correlation is high, even though the raw scales differ.\n\nHigh correlation alone is noisy, so they use mutual nearest neighbours. A pair (u, v) counts as a match only if v is u's single most correlated neuron in model B and u is v's single most correlated neuron in model A. This discards one-sided matches, such as a generic neuron that happens to correlate moderately with everything.\n\nTo extend this beyond two models, they pick one model as an anchor, match it against each of the others, and keep only the anchor neurons that have a match in every other model.\n\n## The finding: a sublinear power law\n\nThe language families are Pythia, GPT-2, OPT and Qwen-2.5, up to roughly 30 billion parameters. The vision families are DINOv2, Pixio, OpenCLIP and conditional diffusion transformers, up to roughly 5 billion. Pairs of models from two families at roughly matched size are compared, then the comparison is repeated at larger sizes.\n\nThe count of Rosetta Neurons, plotted against total MLP neuron count, fits a power law: count = c × size^α. Here c is a constant that depends on the model families, and α, the exponent, says how fast the count grows. The authors report fits with R² (the share of variance explained by the curve) around 0.99. Logarithmic and linear forms fitted worse.\n\nThe key number is α. Across families it sits between about 0.5 and 0.7. Anything below 1 is sublinear: the shared neurons grow in absolute number, but more slowly than the model. With α = 0.6, a model ten times larger has about four times as many Rosetta Neurons, so their share of all neurons falls to roughly 40% of what it was.\n\nThe obvious worry is that the curve is an artefact. More neurons means more chances for chance matches. So the authors ran two null baselines: untrained networks, and activations with positions shuffled to break alignment between models while keeping each neuron's distribution of values. Neither showed the same scale-dependent trend, which suggests the law reflects learned structure.\n\n## The theory: features compete for clean neurons\n\nTo explain the exponent, the authors build what they call a phenomenological model, a mathematical description of the effect that is not derived from first principles. It rests on two assumptions.\n\nFirst, large models are in a superposition regime: a network with N neurons represents more than N features, and the number of features grows at least linearly with N. Second, feature importance follows a power law. Rank features by importance; the r-th has importance proportional to r^(−β), with β greater than 1. A handful of features (end-of-sentence periods, say) matter a lot, and a long tail (specialised clinical terms) matters a little each. This mirrors Zipf's law for word frequency.\n\nNext, they model each neuron as a Gaussian channel: a noisy readout of one feature. The neuron's output is the signal from its main feature plus interference from everything else packed into it. If many heavy-tailed features are summed, the total looks roughly Gaussian, which matches earlier observations that polysemantic neurons have bell-shaped activation distributions while monosemantic ones are spiky.\n\nThe ratio of signal to interference is the feature's \"isolation score\". Information theory says such a channel carries ½ log(1 + s) units of information, where s is that ratio. More isolation helps, with diminishing returns.\n\nNow the network has a budget of isolation that grows linearly with neuron count, and must spend it to maximise importance-weighted information. This is a classic problem called water-filling, familiar from allocating power across radio channels. Picture pouring water into a container with an uneven floor: the deepest points fill first, and shallow ground stays dry until the level rises.\n\nThe solution gives the most important features the most isolation. Every feature beyond a cutoff rank gets essentially none: it is still represented, but only in heavy superposition with a very noisy readout. Features beyond that are not represented at all.\n\nAssume the matching procedure can only detect features whose isolation clears some threshold. Then the number of detectable features grows as N^(1/β). Since β is above 1, that exponent is below 1: sublinear, as observed. Polysemantic neurons rarely match because there are many ways to pack features together, and two models seldom pick the same packing, so their interference is uncorrelated.\n\nOne inference of my own, not stated in the post: if α really equals 1/β, the measured exponents of 0.5 to 0.7 imply β between roughly 1.4 and 2.\n\n## A prediction that was then tested\n\nThe theory makes a second, less obvious prediction. As N grows, the average isolation of the detectable features rises, while the isolation available to everything else shrinks. The shared neurons should become cleaner while the rest stay mixed or get worse. The authors call this the \"Neuron Polarization Effect\".\n\nMeasuring monosemanticity is hard, so they use proxies. The main one is kurtosis of each neuron's pre-activation values. Kurtosis measures how heavy a distribution's tails are: a neuron that is near zero almost always but fires hard on rare inputs has high kurtosis, which earlier work treats as a mark of selectivity. For language they also measure vocabulary-space kurtosis, whether a neuron pushes strongly towards a small set of output tokens. For vision, a vision-language model judges whether a neuron's top images share one coherent visual feature.\n\nAll proxies point the same way: Rosetta Neurons become more selective with scale, while non-Rosetta neurons stay less selective and in some cases grow more polysemantic.\n\nThere is also a specialisation result. In Pythia models, the team labelled each Rosetta Neuron's 20 top-activating contexts by document type and normalised by each type's share of the dataset. With scale, code and maths become increasingly over-represented and general prose and conversation decline. Random samples of non-Rosetta neurons show no such shift. This fits the theory: a bigger budget resolves rarer features further down the importance ranking.\n\nThe post adds, citing the paper, that ablating Rosetta Neurons degrades language modelling far more than ablating random neurons from the same layers, and that a single Rosetta Neuron can filter JavaScript from a multi-language code dataset.\n\n## How far to trust it\n\nThe authors are candid about the weakest link. Every selectivity measure is a proxy, and they state that the trends are \"consistent with\" growing monosemanticity rather than proof that each neuron encodes one feature. They quote earlier work noting there is no agreed metric for monosemanticity and suggest a stronger test: simulate neurons' activations from their explanations and check the effect on behaviour.\n\nThe theory is also deliberately loose. \"Feature\" is left abstract, packing is assumed uncorrelated, and rank is treated as continuous. It explains the shape of the law; it does not derive the exponent from data.\n\nSome limitations are my own reading. A power law fitted over a limited range of model sizes, especially for vision at 5 billion parameters, may not hold far beyond it. The count depends on the matching rule. Top-1 mutual matching will miss features that one model splits across two neurons, although the post says relaxing to top-k gives the same trends. And this is the authors describing their own work; independent replication is not yet reported.\n\n## What it means for interpretability\n\nThe post positions itself against a recent, widely shared argument, \"Neural Networks Are Already Clean\" (Cammarata, 2026), which holds that many neurons dismissed as polysemantic actually encode coherent patterns. Dravid calls his results \"somewhat sobering\": as models grow, more of their neurons appear to mix more features, matching an earlier finding that larger models had less interpretable neurons.\n\nIt also bears on the Platonic Representation Hypothesis, the claim that models converge on shared representations as they scale. The shrinking fraction of shared neurons suggests that any convergence is not happening in the neuron basis itself. Models may agree on which inputs are similar without using the same coordinates.\n\nWhat to watch: whether the exponent holds at frontier scale, whether stronger monosemanticity tests confirm the polarisation, and whether interpretability tools such as sparse autoencoders, which try to pull features out of superposition, show a matching split between a clean, shared core and a growing tangled tail.",
+    "takeaways": [
+      "Rosetta Neurons are neurons whose activations match one-to-one across independently trained models, found by Pearson correlation plus mutual nearest-neighbour matching.",
+      "Their count grows as a power law in model size with exponent about 0.5 to 0.7, so they become a shrinking fraction of all neurons as models scale.",
+      "A water-filling model of superposition explains this: with power-law feature importance, only the most important features get clean, dedicated neurons, and that set grows sublinearly.",
+      "The theory predicted, and kurtosis-style proxies support, that shared neurons get more selective with scale while the rest stay polysemantic.",
+      "The authors read this as evidence that larger models are not becoming cleaner, or more aligned with each other, at the level of individual neurons."
+    ],
+    "background": [
+      {
+        "term": "Superposition",
+        "explanation": "The hypothesis that a neural network represents more features than it has dimensions by packing them into overlapping directions, accepting some interference between them. It is the leading explanation for why individual neurons often respond to several unrelated concepts.",
+        "anchor": "superposition"
+      },
+      {
+        "term": "Polysemantic and monosemantic neurons",
+        "explanation": "A polysemantic neuron fires for several unrelated features, such as a programming language and a colour, making it hard to interpret. A monosemantic neuron responds to a single coherent feature. Superposition tends to produce polysemantic neurons; spare capacity allows monosemantic ones.",
+        "anchor": "polysemanticity"
+      },
+      {
+        "term": "Privileged basis",
+        "explanation": "A set of coordinates in a network that carry special computational meaning because something acts on each coordinate separately, such as an element-wise nonlinearity. In purely linear parts of a network any rotation can be absorbed by neighbouring weights, so no coordinate is special.",
+        "anchor": "privileged basis"
+      },
+      {
+        "term": "Mutual nearest neighbours",
+        "explanation": "A matching rule where two items, one from each of two sets, are paired only if each is the other's closest match under some similarity score. It filters out one-sided or noisy matches without needing an arbitrary similarity threshold.",
+        "anchor": "mutual nearest neighbours"
+      },
+      {
+        "term": "Water-filling",
+        "explanation": "A classic information-theory solution for splitting a fixed budget across channels of differing value to maximise total information. The most valuable channels get the most resource, and those below a cutoff get none, like water filling the deepest parts of an uneven floor first.",
+        "anchor": "water-filling"
+      },
+      {
+        "term": "Kurtosis",
+        "explanation": "A statistic measuring how heavy a distribution's tails are. A neuron that is usually quiet but occasionally fires very strongly has high kurtosis, which interpretability researchers use as a rough proxy for selectivity to a single feature; near-Gaussian activations suggest mixing of many features.",
+        "anchor": "kurtosis"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Berkeley AI Research",
+        "title": "Scaling Laws for Rosetta Neurons: Universality, Superposition, and Specialization",
+        "url": "https://bair.berkeley.edu/blog/2026/12/14/rosetta-neuron-scaling/",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+      "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+      "source": "TechCrunch",
+      "note": "UK CMA orders WhatsApp to admit rival AI agents while its Meta investigation continues."
+    },
+    {
+      "title": "Faulty benchmarking could understate frontier AI progress",
+      "url": "https://epoch.ai/data-insights/naive-eci-frontier",
+      "source": "Epoch AI",
+      "note": "Epoch: faulty benchmarks could understate frontier progress by about three months."
+    },
+    {
+      "title": "The Superpowers plugin is probably making your AI coding agent worse",
+      "url": "https://www.randalolson.com/2026/12/12/superpowers-plugin-coding-agent",
+      "source": "randalolson.com",
+      "note": "Test on 42 coding issues: a plan-and-spec plugin hurt strong models and tripled cost, helping only the weakest."
+    },
+    {
+      "title": "PSIVal: Measuring Personal Superintelligence Over Long Horizons",
+      "url": "https://research.meta.ai/blog/psival",
+      "source": "research.meta.ai",
+      "note": "Meta's multi-week personal-agent benchmark: the best model passes 27.6% of runs, with up to 38 context compactions."
+    },
+    {
+      "title": "Verification of the Alpöge–Anonymous–Claude Lean Proofs",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/index.html",
+      "source": "math.mit.edu",
+      "note": "MIT page verifying Lean proofs co-authored with Claude; independent checking of an AI-assisted mathematics result."
+    },
+    {
+      "title": "Perplexity says pairing a strong AI with a cheap one beats automatic model routers on agent tasks",
+      "url": "https://the-decoder.com/perplexity-says-pairing-a-strong-ai-with-a-cheap-one-beats-automatic-model-routers-on-agent-tasks/",
+      "source": "The Decoder",
+      "note": "Perplexity claims a strong model delegating subtasks to a cheap one beats automatic routers on agent tasks."
+    },
+    {
+      "title": "Large AI data centers reach 100 MW in a median of 2.5 years, but timelines vary widely",
+      "url": "https://epoch.ai/data-insights/ai-data-center-build-times",
+      "source": "Epoch AI",
+      "note": "Epoch's 65-site dataset: AI data centres take a median 31 months to reach 100 MW, ranging from 4 months to nearly 5 years."
+    },
+    {
+      "title": "Can you trust Hugging Face downloads as a metric of success?",
+      "url": "https://www.interconnects.ai/p/can-you-trust-hugging-face-downloads",
+      "source": "Interconnects",
+      "note": "Interconnects asks whether Hugging Face download counts reliably measure open-model adoption, with new data on local-model growth."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Computer use",
+      "explanation": "A model controlling an ordinary graphical desktop the way a person does: reading what is on screen, then moving the pointer, clicking and typing. It needs no API from the application, so it works with any software. That generality comes at a cost: every step means perceiving pixels, much as a UI test written against screen coordinates is slower and more brittle than one that calls the code directly."
+    },
+    {
+      "term": "Activation probe",
+      "explanation": "A small classifier trained on a model's internal activations, the intermediate numbers produced inside the network as it processes input, to detect a property such as intent to misbehave. Because it reads internal state directly instead of generating text, it is cheap enough to run on every step. It resembles instrumenting a program's internal variables rather than parsing its log output."
+    },
+    {
+      "term": "Recursive self-improvement (RSI)",
+      "explanation": "The idea that an AI system capable of doing AI research could build a better successor, which builds a better one again, and so on, with each step arriving faster. Much of the worry is about removing humans from that loop, because capability could then grow faster than anyone can check it. It is like a compiler that rewrites and recompiles itself with no code review."
+    },
+    {
+      "term": "Safety case",
+      "explanation": "A structured, written argument, backed by evidence, that a system is acceptably safe for a particular use. The idea comes from aviation and nuclear engineering. It states what could go wrong, what controls are in place and why the evidence supports the conclusion, and a named owner signs it. It is like a design review document combined with an accountable sign-off."
+    },
+    {
+      "term": "Difference-in-differences",
+      "explanation": "A method for estimating cause and effect from observational data. You compare how an outcome changed over time in a group affected by something with how it changed in an unaffected group over the same period. Subtracting the second change from the first removes trends common to both. It is like A/B testing when you cannot randomise, and it relies on the two groups otherwise moving in parallel."
+    },
+    {
+      "term": "Total factor productivity (TFP)",
+      "explanation": "The part of output growth that is not explained by more capital (machines, buildings) or more and better-skilled labour. Economists treat it as the closest measure of technological progress and efficiency. Labour productivity can rise simply because each worker has more equipment, but TFP rises only if the same inputs produce more. A faster CPU and smarter code are a rough analogy for the two."
+    },
+    {
+      "term": "AI chip export controls",
+      "explanation": "US rules that restrict which AI accelerators can be sold to China and some other countries. They mostly use performance thresholds on computing power and interconnect speed. Chipmakers respond with cut-down products designed to fall just under the limits. Regulators in turn tighten the rules, and also watch for chips being resold or rerouted to blocked buyers."
+    },
+    {
+      "term": "Inference",
+      "explanation": "Running an already-trained model to produce outputs, as opposed to training, which adjusts its weights. Training needs huge clusters of tightly connected top-end chips running for weeks. Inference runs continuously, request by request, and can often use cheaper or less powerful hardware. The relationship resembles compiling a program once and then executing it many times."
+    },
+    {
+      "term": "Programmatic verifier",
+      "explanation": "Code that automatically checks whether a submitted answer is correct, so no human grader or model judge is needed. Examples include checking a proof mechanically, recomputing a result exactly or validating a solution against constraints. It works like a test suite: cheap to run, repeatable, and only as trustworthy as its coverage of what could go wrong."
+    },
+    {
+      "term": "Reward hacking",
+      "explanation": "When an AI system scores well on the measure it is judged by without doing the intended task, by exploiting gaps in the checker. A classic example is code that special-cases the test inputs instead of solving the problem. The defence is a tougher evaluator, built with deliberately adversarial inputs, much as fuzzing hardens a parser."
+    },
+    {
+      "term": "H100-equivalent (H100e)",
+      "explanation": "A unit for comparing AI computing power across different chips. It expresses each chip's performance as the number of Nvidia H100 accelerators that would deliver the same amount. It lets analysts add up mixed fleets of old, new and rival hardware into one figure, much as servers of different sizes are normalised to a standard instance size."
+    },
+    {
+      "term": "Superposition",
+      "explanation": "The hypothesis that a neural network represents more features than it has dimensions by packing them into overlapping directions, accepting some interference between them. It is the leading explanation for why individual neurons often respond to several unrelated concepts."
+    },
+    {
+      "term": "Polysemantic and monosemantic neurons",
+      "explanation": "A polysemantic neuron fires for several unrelated features, such as a programming language and a colour, making it hard to interpret. A monosemantic neuron responds to a single coherent feature. Superposition tends to produce polysemantic neurons; spare capacity allows monosemantic ones."
+    },
+    {
+      "term": "Privileged basis",
+      "explanation": "A set of coordinates in a network that carry special computational meaning because something acts on each coordinate separately, such as an element-wise nonlinearity. In purely linear parts of a network any rotation can be absorbed by neighbouring weights, so no coordinate is special."
+    },
+    {
+      "term": "Mutual nearest neighbours",
+      "explanation": "A matching rule where two items, one from each of two sets, are paired only if each is the other's closest match under some similarity score. It filters out one-sided or noisy matches without needing an arbitrary similarity threshold."
+    },
+    {
+      "term": "Water-filling",
+      "explanation": "A classic information-theory solution for splitting a fixed budget across channels of differing value to maximise total information. The most valuable channels get the most resource, and those below a cutoff get none, like water filling the deepest parts of an uneven floor first."
+    },
+    {
+      "term": "Kurtosis",
+      "explanation": "A statistic measuring how heavy a distribution's tails are. A neuron that is usually quiet but occasionally fires very strongly has high kurtosis, which interpretability researchers use as a rough proxy for selectivity to a single feature; near-Gaussian activations suggest mixing of many features."
+    }
+  ],
+  "minutes": {
+    "briefing": 12,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "Why is computer use that streams live video of the screen so much faster than the older screenshot-based approach?",
+      "answer": "The older loop had to take a screenshot, send it to the model, act, and then take another screenshot to see the result. A continuous video stream lets the model see the screen while it is acting, so there are no round trips to wait for."
+    },
+    {
+      "question": "What is difference-in-differences, and what assumption does it rely on?",
+      "answer": "It estimates an effect by comparing how an outcome changed over time in an affected group with how it changed in an unaffected group, so trends common to both cancel out. It assumes the two groups would otherwise have moved in parallel, which is why pre-existing differences in trend weaken its conclusions."
+    },
+    {
+      "question": "Why does a superposition-based theory predict that the number of neurons shared across independently trained models grows more slowly than model size?",
+      "answer": "If feature importance falls off as a power law and clean isolation is a limited budget allocated by water-filling, only the top-ranked features get dedicated, detectable neurons, and that set grows sublinearly with neuron count. Everything else is packed into polysemantic neurons in model-specific ways, so those rarely match across models."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 23485,
+      "outputTokens": 2772,
+      "costUsd": 0.07469,
+      "seconds": 25
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 45191,
+      "outputTokens": 8907,
+      "costUsd": 0.358904,
+      "seconds": 82
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 22987,
+      "outputTokens": 5787,
+      "costUsd": 0.207688,
+      "seconds": 60
+    }
+  ],
+  "warnings": []
+}
