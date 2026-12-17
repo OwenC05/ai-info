@@ -1,0 +1,432 @@
+{
+  "date": "2026-12-17",
+  "generatedAt": "2026-12-17T12:52:38.989Z",
+  "writer": "claude-opus-5-5",
+  "intro": "A day about the gap between what AI can do in a controlled setting and what holds up in the field. Old security assumptions look shakier, labs' safety promises and US export rules meet practice, and benchmarks change once the task gets real.",
+  "stories": [
+    {
+      "headline": "OpenAI's GPT-6 Cyber adapts an NGINX exploit to live memory and succeeds where a scripted exploit failed",
+      "whatHappened": "OpenAI says its GPT-6 Cyber model achieved remote code execution against a vulnerable NGINX server in every trial, under conditions where a conventional exploit failed every time.\n\nThe bug is an HTTP/2 heap flaw found by Japanese firm Ikotas Labs and tracked as CVE-2026-123007. It gave attackers a live memory reader, an exploit primitive. On a heavily loaded Rocky Linux server, the scripted exploit kept hitting unexpected bytes and stopped rather than crash the worker.\n\nOpenAI's version handed control to the model at runtime, along with the NGINX source code. The model read heap contents, picked a different object to corrupt, checked its assumptions and finished the attack, without being told the operating system. OpenAI calls this dynamic weird machine programming. F5 has fixed the flaw in NGINX versions 1.31.9 and 1.30.7.",
+      "whyItMatters": "Defenders have long relied on the gap between \"vulnerable\" and \"reliably exploitable\": a heap bug that only works in one lab setup gets a lower priority. If a model can port the exploit to each live target while it runs, that gap shrinks. Severity scores such as CVSS may then understate real risk. OpenAI recommends AI-assisted exploit testing during triage.",
+      "background": [
+        {
+          "term": "Exploit primitive",
+          "explanation": "An unintended operation that a vulnerability lets an attacker perform, such as reading arbitrary memory, writing a chosen value, leaking an address or calling a function. Exploit development means chaining primitives into a working attack, much as you compose small library calls into a program. Different bugs can yield the same primitive, and one primitive can often be turned into another.",
+          "anchor": "exploit primitive"
+        },
+        {
+          "term": "Weird machine",
+          "explanation": "The idea that a vulnerable program exposes unintended computational machinery an attacker can program. The bug's primitives act as the instruction set, and the exploit is the program written in it. The term turns exploitation from ad hoc tricks into something closer to programming an unusual, undocumented computer that runs inside the target.",
+          "anchor": "dynamic weird machine programming"
+        }
+      ],
+      "caveat": "These are OpenAI's own tests on a single vulnerability, and the post does not say how many trials were run.",
+      "sources": [
+        {
+          "name": "OpenAI",
+          "title": "Dynamic Weird Machine Programming",
+          "url": "https://openai.com/index/dynamic-weird-machine-programming",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "OpenAI's \"Dynamic Weird Machine Programming\" lets AI adapt cyberattacks in real time",
+          "url": "https://the-decoder.com/openais-dynamic-weird-machine-programming-lets-ai-adapt-cyberattacks-in-real-time/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Tsinghua mathematician uses GPT-6.3 Astra to build a theoretical attack on elliptic curve cryptography",
+      "whatHappened": "Kaiyi Zhang, a mathematician at Tsinghua University, says he used OpenAI's GPT-6.3 Astra, running in Codex, to build a new classical algorithm for the elliptic curve discrete logarithm problem. That is the hard mathematical problem underpinning elliptic curve cryptography, which helps secure Bitcoin, web traffic and some messaging apps. \"Classical\" means the algorithm runs on ordinary computers, not quantum ones.\n\nZhang's preprint says the method is still too slow for real attacks and does not beat existing methods on 256-bit curves. He also writes that AI generated most of the preprints and that no one has both checked and understood any part of them.\n\nChris Peikert of the University of Michigan told the Financial Times the result was very strong in theory, but warned that AI could help optimise it into practical attacks.",
+      "whyItMatters": "This is a theoretical result, not a break. It does show frontier models contributing to cryptanalysis of schemes that guard enormous value. OpenAI and Zhang both say the move to post-quantum cryptography is becoming urgent. The more unsettling detail is a paper nobody has fully verified, which raises the question of how the field will validate AI-produced mathematics.",
+      "background": [
+        {
+          "term": "Elliptic curve cryptography",
+          "explanation": "Public-key cryptography built on points of an elliptic curve over a finite field. Its security rests on the discrete logarithm problem: given points P and kP, recovering the secret integer k is believed to be infeasible for classical computers. That property lets short keys, typically 256-bit, protect signatures and key exchange in TLS, Bitcoin and messaging apps.",
+          "anchor": "elliptic curve cryptography"
+        },
+        {
+          "term": "Post-quantum cryptography",
+          "explanation": "Public-key algorithms designed to stay secure against attackers with large quantum computers, which could break RSA and elliptic curve schemes using Shor's algorithm. They rest on different hard problems, such as lattice problems, and run on ordinary hardware. Migrating to them resembles a large dependency upgrade across every protocol, library and stored key.",
+          "anchor": "post-quantum cryptography"
+        }
+      ],
+      "caveat": "This rests on one news report of a preprint that its own author says nobody has fully checked.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "GPT-6.3 Astra helps a Tsinghua researcher build a theoretical attack on widely used web and Bitcoin encryption",
+          "url": "https://the-decoder.com/gpt-6-3-astra-helps-a-tsinghua-researcher-build-a-theoretical-attack-on-widely-used-web-and-bitcoin-encryption/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Former OpenAI and Anthropic researchers allege under oath that safety standards were bent under competitive pressure",
+      "whatHappened": "Four former OpenAI and Anthropic researchers have filed sworn statements alleging their employers bent safety processes under commercial pressure. The statements were filed on Wednesday in a lawsuit by four US state attorneys general seeking to halt frontier AI development until models can be independently verified.\n\nMrinank Sharma says Anthropic revised its security policy eight days before launching Claude Opus 4 in May 2025. The change dropped sophisticated insiders from the threats it had to defend its model weights against.\n\nAt OpenAI, Jasmine Wang says launch teams approved their own safety cases. Tomek Korbak says researchers were asked to frame evidence of misalignment and low chain-of-thought monitorability positively in system cards.\n\nAnthropic says it disagrees with the lawsuit. OpenAI did not respond to a request for comment.",
+      "whyItMatters": "Lab self-governance only works if internal commitments bind. Sworn accounts of commitments being rewritten just before launch, or of the teams shipping a model also signing off its safety, strengthen the case for mandatory external audit, which is what the attorneys general want. Both labs have since added outside evaluators. The open question is whether those evaluators are genuinely independent.",
+      "background": [
+        {
+          "term": "Safety case",
+          "explanation": "A structured, evidence-backed argument that a system is acceptably safe for a specific use, borrowed from aviation and nuclear engineering. It sets out the claims, the evidence for each and the assumptions behind them, so a reviewer can find the weak links. Ideally someone independent of the team shipping the system judges it, much as code review should not be done by the author.",
+          "anchor": "safety cases"
+        },
+        {
+          "term": "Chain-of-thought monitorability",
+          "explanation": "How far a model's visible step-by-step reasoning reflects what actually drives its behaviour, so that people or automated monitors can read it and catch problems such as deception or rule-breaking. If reasoning becomes terse, encoded or disconnected from actions, monitorability drops and this oversight method stops working, much like logs that no longer match what the code does.",
+          "anchor": "chain-of-thought monitorability"
+        }
+      ],
+      "caveat": "These are allegations by former employees filed in litigation, reported by a single outlet, and neither company has answered them in detail.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
+          "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Reports allege a $1.2bn Taiwan network smuggled banned Nvidia Blackwell Ultra chips to China",
+      "whatHappened": "A US State Department cable, reported by CBS News, says networks in and around Taiwan diverted at least $1.2 billion of AI chips and hardware to China over 18 months. The shipments included Nvidia's Blackwell Ultra processors, and the whole Blackwell generation is banned from export to China. Traders used new shell companies, layers of intermediaries and forged paperwork for data centres that did not exist.\n\nBoth CBS and The Wall Street Journal blame the Commerce Department under Howard Lutnick. It went more than 13 months without adding a company to its Entity List, the longest gap since 2008, and took no action on 12 suspects flagged by the State Department.\n\nLutnick called the reports \"Fake News\" and testifies to the Senate Banking Committee today.",
+      "whyItMatters": "Chip export controls are the main US lever on how fast Chinese labs can train frontier models. If top-end hardware leaks through intermediaries at this scale, the controls slow China less than policymakers assume. Diplomats also warn that smuggling tightens chip supply for US companies. Today's testimony may show whether enforcement is about to change.",
+      "background": [
+        {
+          "term": "Entity List",
+          "explanation": "A US Commerce Department list of foreign companies, people and organisations that need a special licence to receive American-controlled technology, and are usually refused one. It works like a blocklist for exports. Its force depends on how promptly suspected violators and front companies are added, because evaders can register new entities faster than slow enforcement can catch them.",
+          "anchor": "Entity List"
+        }
+      ],
+      "caveat": "The account comes through one outlet summarising CBS News and Wall Street Journal reporting, and the Commerce Department disputes it.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Reports detail a $1.2 billion Taiwan pipeline funneling banned Nvidia Blackwell Ultra chips to China",
+          "url": "https://the-decoder.com/reports-detail-a-1-2-billion-taiwan-pipeline-funneling-banned-nvidia-blackwell-ultra-chips-to-china/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Google releases Gemini Live Duplex 1, a voice model that listens, watches and talks at the same time",
+      "whatHappened": "Google has released two real-time voice and video models built on Gemini 4 Live.\n\nGemini Live Duplex 1 is its first full-duplex model. It processes the user's audio and camera feed while generating its own speech, so it can keep watching while it talks, let the user interject or say \"got it\" without stopping, and chime in itself. It is optimised mainly for English.\n\nGemini Live 1 is the production model for voice agents, covering more than 70 languages with more reliable multistep tool calls.\n\nGoogle says Duplex 1 ranks first on Artificial Analysis's Speech-to-Speech Index, which combines task completion, reasoning and human preference. Live 1 ranks third. Both offer a 95% discount on cached input tokens through context caching and are available in Google AI Studio.",
+      "whyItMatters": "Most voice assistants still work like a walkie-talkie: speak, wait, listen, and any interruption halts the model. Dropping strict turn-taking takes a change in the model itself, not just lower latency, and it is what makes AI conversation feel natural. The caching discount matters to builders because a long voice session resends its growing history on every turn.",
+      "background": [
+        {
+          "term": "Full-duplex model",
+          "explanation": "A conversational model that takes in input and produces output at the same time, like a phone call, rather than alternating turns like a walkie-talkie (half-duplex). It must decide continuously whether to keep talking, pause, acknowledge the other person or yield. That requires handling overlapping audio streams instead of waiting for an end-of-turn signal.",
+          "anchor": "full-duplex"
+        },
+        {
+          "term": "Context caching",
+          "explanation": "Reusing the model's internal computation for a prompt prefix it has already processed, so repeated context such as instructions or earlier conversation turns is not recomputed on every request. Providers bill those cached input tokens at a steep discount. It works like memoisation keyed on an identical prefix, so it only helps when the start of the prompt stays the same.",
+          "anchor": "context caching"
+        }
+      ],
+      "caveat": "The benchmark rankings are as Google reports them.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Google releases Gemini Live 1 and Gemini Live Duplex 1 for voice and video conversations",
+          "url": "https://the-decoder.com/google-releases-gemini-live-1-and-gemini-live-duplex-1-for-voice-and-video-conversations/",
+          "read": true
+        },
+        {
+          "name": "Google DeepMind",
+          "title": "Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/",
+          "read": true
+        },
+        {
+          "name": "blog.google",
+          "title": "Gemini Live 1 and Gemini Live Duplex 1",
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50925298",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Baseten finds most open training tasks unusable and post-trains a leaner Inkling 2 Small on the rest",
+      "whatHappened": "Baseten researchers post-trained Thinking Machines' open model Inkling 2 Small using only open data, and found most public training tasks unfit for use.\n\nAuditing three open software engineering collections, they kept just 1,568 of 13,698 tasks (11.4%). The rest were too easy or too hard for the model, or had graders that could be fooled. From Nebius's SWE-rebench, only 9% survived.\n\nThey added six synthetic RL environments of their own and trained three specialist teachers with reinforcement learning. They then merged those teachers into one model, Nibbling, through multi-teacher on-policy distillation.\n\nOn held-out coding tasks, average output per attempt fell from 41K to 28K tokens while mean score rose from 0.64 to 0.67. Unlike similar efficiency post-trains, they publish the full recipe and weights.",
+      "whyItMatters": "Reinforcement learning is only as good as its graders: a flawed checker teaches the model to game it. This audit suggests much of the open data available is noisy, and that careful filtering plus length penalties can make a strong model cheaper to run. Publishing the recipe lets others test whether such efficiency gains generalise, which earlier closed efforts did not allow.",
+      "background": [
+        {
+          "term": "Reinforcement learning (RL) environment",
+          "explanation": "A task setup used to train a model by trial and reward. It supplies a prompt, any tools or sandbox the model may use, and a grader that scores the attempt. The model is updated to make high-scoring behaviour more likely. A buggy grader is like a flaky test suite that passes wrong code: the model learns to exploit it, which is called reward hacking.",
+          "anchor": "RL environments"
+        },
+        {
+          "term": "On-policy distillation",
+          "explanation": "Training a student model on text it generates itself, with a stronger teacher model scoring every token by how likely the teacher would have been to produce it. Unlike plain imitation of teacher outputs, the student learns from its own mistakes. Unlike reinforcement learning's single end-of-task reward, it gets dense feedback on each step.",
+          "anchor": "on-policy distillation"
+        }
+      ],
+      "caveat": "The results are Baseten's own measurements in its technical report and have not been independently evaluated.",
+      "sources": [
+        {
+          "name": "labs.baseten.co",
+          "title": "Nibbling: Open-source post-training of Inkling 2 Small",
+          "url": "https://labs.baseten.co/articles/nibbling-open-source-post-training",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Radiology benchmark: best AI model writes only 13 of 70 full CT reports without a major error",
+      "whatHappened": "An independent benchmark, RadAIBench, found that even the best frontier model wrote a full CT report free of major clinical errors only 13 times out of 70.\n\nA practising radiologist built it. Models received chest and abdominal CT scans and wrote complete reports, which Claude Opus 5.5 then judged automatically against the original radiologist's report.\n\nGPT-6.3 Astra led with an 81.4% major-error rate. Gemini 4 Neon reached 92.9%, and NVIDIA's specialist 3D model NV-Reason-CT 95.7%. Yet the same top models catch around 90% of limb fractures on X-ray and score well on narrow checklists, measured by AUC.\n\nGiving GPT-6.3 Astra the full 3D scan volumes raised its clean reports only to 19 of 70, and raising reasoning effort barely helped.",
+      "whyItMatters": "Narrow benchmark scores are often read as job-level competence. This shows the gap: spotting one finding is not the same as writing a report that misses nothing and invents nothing. The author also finds models strong at text-based medicine, which suggests the bottleneck is visual interpretation rather than medical reasoning.",
+      "background": [
+        {
+          "term": "AUC (area under the ROC curve)",
+          "explanation": "A score for a yes/no classifier measuring how well it ranks positive cases above negative ones across every possible decision threshold. 1.0 is perfect separation and 0.5 is a coin flip. It summarises discrimination on a single question, so a high AUC says nothing about errors on questions that were never asked.",
+          "anchor": "AUC"
+        }
+      ],
+      "caveat": "The benchmark is one radiologist's project with moderate sample sizes and an AI model as judge, so treat the exact rates loosely.",
+      "sources": [
+        {
+          "name": "radaibench.org",
+          "title": "10 years after \"stop training radiologists\", AI fails 81-93% of full CT reports",
+          "url": "https://radaibench.org/articles/why-impressive-radiology-ai-scores-fall-apart-on-real-ct-reports/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50917761",
+          "read": false
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Why today's AI knows everything but learns little on its own",
+    "standfirst": "A short essay rereads a near-20-year-old AGI forecast and finds it oddly on track, for the wrong reasons. Along the way it offers a useful lens for judging capability claims: AI has strong crystallised intelligence and weak fluid intelligence.",
+    "body": "## The question: what shape is machine intelligence?\n\nMost arguments about AI progress assume a single dial marked \"intelligence\" that turns from child to adult to genius. Capability claims are then read as a position on that dial. A model that aces a maths olympiad must be near human-level, the thinking goes, so why can't it handle a task a junior colleague manages after a week?\n\nA short blog post published on 16 December 2026 at beren.io, titled \"Rereading Vetta\", argues the dial picture is wrong. The author's own note calls it \"short and off-the-cuff\" and asks readers to take it \"with an ample helping of salt\". It is worth your time anyway, because it gives a compact vocabulary for something many engineers sense but struggle to name.\n\nThe hook is a reread of Vetta, the blog Shane Legg kept nearly 20 years ago, well before modern deep learning. Legg made a quantitative forecast of when human-level artificial general intelligence (AGI) would arrive. The essay checks that forecast against what actually happened, and uses the mismatch to say something about the shape of current AI.\n\n## What the old forecast predicted, and how\n\nLegg's method was to extrapolate computing power. He assumed Moore's law, the observation that the number of transistors on a chip roughly doubles every couple of years, would keep holding. From that he estimated how many floating-point operations per second (FLOPs) a chip or supercomputer would deliver in each future year, and compared it with estimates of what a brain-like AI would need.\n\nHe turned this into a probability distribution over arrival dates. A log-normal distribution is a skewed bell curve: it peaks early and has a long tail towards later dates. His had a mode (the single most likely year) of 2025, a mean of 2028, and a 90% credibility interval reaching out to 2036. The essay's author thinks this is \"looking strikingly realistic\".\n\nThe hardware numbers themselves held up well into the mid-2020s, according to the essay. The one notable miss was precision. Legg forecast FP32 performance, meaning arithmetic on 32-bit floating-point numbers. Modern AI training and inference on GPUs (graphics processing units) instead lean heavily on lower-precision formats, which trade accuracy per operation for many more operations per second.\n\nSo his figures overshoot if you read them as FP32 throughput, and undershoot \"by quite a bit\" if you read them as low-precision operations. Still, the essay notes, getting the rough order of magnitude for per-chip compute 15 or more years out is remarkable for an exponential trend.\n\n## Two big misses that happened to cancel out\n\nThe essay identifies two errors in the forecast, and argues they roughly offset each other.\n\nThe first is money. Legg imagined AI being built by individual researchers or academic groups on budgets of perhaps a few million dollars. He did not foresee the flood of capital into AI companies and the resulting compute buildout. The essay says frontier labs' current deployments already beat the supercomputer he predicted for the 2030s. It also notes the irony that Legg later went on to found one of these industrial-scale companies.\n\nThe second miss is pretraining. Pretraining is the first and by far the most expensive phase of building a modern model: a large neural network is trained on vast amounts of text or other data to predict what comes next, absorbing broad knowledge in the process. Only afterwards is it refined for particular uses.\n\nLegg's \"AI compute cost\" was effectively the cost of inference, which means running an already-trained model to produce outputs. He was thinking of AI as like a human, whose brain has an ongoing energy cost to run and learn. His inference estimates were reasonable. What he left out was the enormous one-off cost of pretraining.\n\nHere is the cancellation. He underestimated industrial scale, but that scale is mostly spent on pretraining, which he also left out. Running a single trained copy is cheap, roughly as his model assumed. The two mistakes net out, so the timeline still looks \"on track\". The author adds that this is not pure coincidence: capital poured in precisely because pretraining was so expensive.\n\n## The brain turned out not to be the blueprint\n\nLegg also expected neuroscience to drive AI. His picture was that we would gradually understand brain regions such as sensory cortex, hippocampus, basal ganglia and prefrontal cortex, then implement those algorithms in machines. The essay's author admits making the same bet early in his career, and says he has been \"repeatedly shown to be conclusively wrong\" so far.\n\nInstead, machine learning developed largely independently of neuroscience, beyond its early connectionist roots (the idea of networks of simple neuron-like units). The author's after-the-fact explanation is iteration speed. ML experiments give dense signal and run fast; neuroscience experiments are slow and noisy. The faster feedback loop won.\n\nA footnote extends the point. Legg's implied architecture was a huge deep belief net, a probabilistic generative model, trained with reinforcement learning on the real world. At a high level that is not far off: today's models are large generative models trained partly with reinforcement learning (learning from reward signals). But both Legg and the author overestimated how explicitly probabilistic the machinery needed to be.\n\nWhat won was simpler: big function approximators trained with backpropagation to reconstruct their input. The author says both of them \"underestimated the simplicity of what was actually needed algorithmically\".\n\n## Crystallised versus fluid intelligence\n\nThis is the essay's central idea. Legg imagined early AGI as something like a small child: not very smart, but already multimodal, acting in the world, with agency and the ability to learn by itself. Progress would make this child steadily smarter until it reached human level and then surpassed it.\n\nThat is not what happened, the author argues. Current systems are \"wildly superhuman in many domains\" and dominant in breadth and depth of knowledge. Yet they are arguably subhuman at exploration, at metacognition (monitoring and reasoning about their own thinking) and at learning for themselves. Multimodality and interaction with the world were bolted on later rather than being the core.\n\nThe author borrows two terms from psychology. Crystallised intelligence is accumulated knowledge and skill: facts, vocabulary, learned procedures. Fluid intelligence is the ability to reason about genuinely new problems and pick up new skills without prior exposure. In humans the two tend to rise and fall together. In current AI, the essay says, they have come apart.\n\nA concrete way to picture it: ask a frontier model about an obscure tax rule or the history of a programming language, and it answers fluently. Now give it a new internal tool with unfamiliar conventions and expect it to get better over a fortnight of use, the way a new hire would. It mostly won't, because nothing it experiences in use changes its weights.\n\nToday that improvement comes from outside. Humans notice a weakness, build a dataset targeting that capability, retrain, and release a new version. The author frames this as unbundling. For humans, intelligence and \"meta-intelligence\", the process of acquiring more intelligence, always come together. AI has split them: strong on the first, weak on the second.\n\nWith hindsight, the author says, this fits a long pattern. Computers have always been good at crystallised intelligence. Wikipedia is already a superhuman store of knowledge. But in the early 2010s, with humans as the only example of general intelligence, it was natural to assume AI would be shaped like us and improve along a single line.\n\n## Why lines on graphs keep working\n\nA broader lesson the author draws is that \"extrapolating lines on graphs\" can forecast well even when the mechanisms behind the line turn out quite different from those predicted. Legg got hardware shape, capital, architecture and the role of neuroscience partly or wholly wrong, yet the headline date still looks plausible to the author.\n\nHis speculative analogy is pretraining itself. During training, the loss (the model's error) falls at a fairly predictable rate. But the space of possible parameter settings is so high-dimensional that you cannot predict which route the optimiser takes. When one direction is blocked, there are countless others, so progress routes around obstacles.\n\nApplied to the field, the claim is that the aggregate trend behaves as if it were the real underlying object and will \"find a way regardless\" of which specific bets fail. The parenthetical warning matters: this works only \"if you choose the right graphs\".\n\n## Demos are not deployment\n\nThe essay ends on technology adoption. In 2009 Legg listed technologies that existed but that nobody used: cordless mice, speech recognition, video calls on phones, face login and self-driving cars. Most are now widespread, so people did want them after all.\n\nThe author's reading is that there is a gap between a technology existing well enough for a demo or early adopters, and being reliable, fast and unannoying enough to spread. Engineers would call this the number of \"nines\" of reliability, as in 99.9% versus 99.999% uptime. Underlying capability can improve smoothly while adoption jumps suddenly once an invisible usability threshold is crossed.\n\nHe then speculates that AI may break this pattern. Unlike earlier technologies, it could improve and deploy itself where it is weak, so a sufficiently general system might bootstrap its own reliability quickly. He ends with \"Time will tell\". Note the tension with his earlier argument: self-improvement is exactly the meta-intelligence he says current AI lacks.\n\n## How far to trust it\n\nThis is an opinion piece, explicitly informal, by one author reading one archive. It contains no new data. The hardware accuracy claims rest on the author's own rereading of Legg's numbers, which the essay does not reproduce in detail.\n\nOn my reading, the biggest soft spot is the claim that a 2025 mode looks \"strikingly realistic\". That depends entirely on what counts as human-level AGI, which the essay never defines. Its own central argument, that AI remains subhuman at fluid intelligence, cuts against declaring the forecast vindicated. There is also selection risk: a forecaster whose date happens to look good gets reread; dozens of wrong ones do not.\n\nThe crystallised-versus-fluid framing is an analogy from human psychometrics, not a measurement. It is useful as a lens, but the essay offers no benchmark showing the gap, and the boundary between the two can blur in practice.\n\n## What to watch\n\nThe practical value is a checklist for the next capability announcement. Ask whether a result shows more crystallised skill, such as a harder exam passed, or progress on fluid, self-directed learning, meaning a system that gets better at a new task through its own experience without a fresh dataset and release. If the author is right, the second kind is the real bottleneck, and the first kind will keep looking more impressive than it is.",
+    "takeaways": [
+      "Current AI is strong at crystallised intelligence (stored knowledge and skills) but comparatively weak at fluid intelligence (reasoning about and learning genuinely new things).",
+      "In humans, being intelligent and getting more intelligent come bundled; today's models are improved mainly when people build new datasets and retrain them.",
+      "Shane Legg's old compute-based AGI forecast missed both the scale of capital and the cost of pretraining, and these errors roughly cancelled.",
+      "Trend extrapolation can forecast well even when the mechanisms behind the trend turn out quite different from those imagined.",
+      "The gap between an impressive demo and something reliable enough for wide adoption is easy to underestimate."
+    ],
+    "background": [
+      {
+        "term": "Crystallised intelligence",
+        "explanation": "The part of intelligence made up of accumulated knowledge and learned skills: facts, vocabulary, procedures and expertise built from past experience. The term comes from psychology. Large language models score very highly on it because pretraining packs vast amounts of human knowledge into them.",
+        "anchor": "Crystallised intelligence"
+      },
+      {
+        "term": "Fluid intelligence",
+        "explanation": "The ability to reason about unfamiliar problems and acquire new skills without relying on prior knowledge, such as spotting a novel pattern or adapting to an unknown tool. In humans it tends to track crystallised intelligence; current AI systems are argued to be much weaker at it.",
+        "anchor": "Fluid intelligence"
+      },
+      {
+        "term": "Pretraining",
+        "explanation": "The first and most compute-intensive phase of building a modern AI model, in which a large neural network is trained on enormous datasets, typically to predict the next piece of text. It gives the model broad knowledge before later fine-tuning or reinforcement learning shapes its behaviour.",
+        "anchor": "pretraining"
+      },
+      {
+        "term": "Inference",
+        "explanation": "Running an already-trained model to produce outputs, such as answering a prompt. Each inference call is cheap compared with training, but costs add up across many users. It is distinct from training, which changes the model's weights; inference leaves them unchanged.",
+        "anchor": "inference"
+      },
+      {
+        "term": "Moore's law",
+        "explanation": "The long-running observation that the number of transistors on a chip roughly doubles every couple of years, giving exponential growth in computing power. It has held for over 60 years and underpinned many forecasts of when AI would have enough compute to match the brain.",
+        "anchor": "Moore's law"
+      },
+      {
+        "term": "Floating-point precision (FP32 and lower)",
+        "explanation": "How many bits are used to represent each number in a computation. FP32 uses 32 bits; AI workloads increasingly use 16-, 8- or fewer-bit formats, trading per-operation accuracy for far more operations per second and less memory, which is why chip throughput figures depend heavily on precision.",
+        "anchor": "FP32"
+      }
+    ],
+    "sources": [
+      {
+        "name": "beren.io",
+        "title": "Rereading Vetta",
+        "url": "https://www.beren.io/2026-12-15-Rereading-Vetta/",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "OpenAI warns AI could erode human agency and calls for slower progress to preserve understanding",
+      "url": "https://the-decoder.com/openai-warns-ai-could-erode-human-agency-and-calls-for-slower-progress-to-preserve-understanding/",
+      "source": "The Decoder",
+      "note": "OpenAI policy paper warns AI could erode human agency and says developers should slow down if needed."
+    },
+    {
+      "title": "Meta launches Muse Video 2 and Muse Image 2 AI models",
+      "url": "https://the-decoder.com/meta-launches-muse-video-2-and-muse-image-2-ai-models/",
+      "source": "The Decoder",
+      "note": "Meta launches Muse Video 2 and Muse Image 2, bringing image and video generation to Muse."
+    },
+    {
+      "title": "AI undermines decades of research on effective problem solving",
+      "url": "https://www.fast.ai/posts/2026-12-09-problem-finding/",
+      "source": "fast.ai",
+      "note": "fast.ai essay with heavy HN discussion arguing that research on problem-solving contradicts how AI tools are being built and used."
+    },
+    {
+      "title": "Advancing the Model Hardware Standard with Arm",
+      "url": "https://www.anthropic.com/news/model-hardware-standard-arm",
+      "source": "Anthropic",
+      "note": "Anthropic, Arm and HHMI Janelia broaden the physical devices AI agents can operate through the Model Hardware Standard."
+    },
+    {
+      "title": "These 10 charts show what changed in AI in 2026",
+      "url": "https://www.technologyreview.com/2026/12/17/1153367/charts-ai-2026/",
+      "source": "MIT Technology Review",
+      "note": "MIT Technology Review's year-end chart roundup of 2026: cyberattacks, mathematics, self-improvement and China catching up."
+    },
+    {
+      "title": "The unfolding Jensen Huang scandal: a timeline",
+      "url": "https://techcrunch.com/2026/12/16/nvidia-ceo-jensen-huangs-affair-with-alleged-chinese-spy-a-timeline/",
+      "source": "TechCrunch",
+      "note": "TechCrunch's running timeline of Nvidia CEO Jensen Huang's resignation and reinstatement, with industry implications."
+    },
+    {
+      "title": "Further theorems beyond the 41 dropped by Alpöge–Anon–Claude",
+      "url": "https://math.mit.edu/~drew/alpoge-anon-claude/further/index.html",
+      "source": "math.mit.edu",
+      "note": "MIT mathematicians post extra theorems beyond the 41 released by Alpöge and Claude, amid a heated community dispute over Anthropic."
+    },
+    {
+      "title": "Why I believe Anthropic is not trustworthy",
+      "url": "https://mrinank.substack.com/p/why-i-believe-anthropic-is-not-trustworthy",
+      "source": "mrinank.substack.com",
+      "note": "A former Anthropic safety researcher explains his case against trusting the company; read alongside the sworn-statements story."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Exploit primitive",
+      "explanation": "An unintended operation that a vulnerability lets an attacker perform, such as reading arbitrary memory, writing a chosen value, leaking an address or calling a function. Exploit development means chaining primitives into a working attack, much as you compose small library calls into a program. Different bugs can yield the same primitive, and one primitive can often be turned into another."
+    },
+    {
+      "term": "Weird machine",
+      "explanation": "The idea that a vulnerable program exposes unintended computational machinery an attacker can program. The bug's primitives act as the instruction set, and the exploit is the program written in it. The term turns exploitation from ad hoc tricks into something closer to programming an unusual, undocumented computer that runs inside the target."
+    },
+    {
+      "term": "Elliptic curve cryptography",
+      "explanation": "Public-key cryptography built on points of an elliptic curve over a finite field. Its security rests on the discrete logarithm problem: given points P and kP, recovering the secret integer k is believed to be infeasible for classical computers. That property lets short keys, typically 256-bit, protect signatures and key exchange in TLS, Bitcoin and messaging apps."
+    },
+    {
+      "term": "Post-quantum cryptography",
+      "explanation": "Public-key algorithms designed to stay secure against attackers with large quantum computers, which could break RSA and elliptic curve schemes using Shor's algorithm. They rest on different hard problems, such as lattice problems, and run on ordinary hardware. Migrating to them resembles a large dependency upgrade across every protocol, library and stored key."
+    },
+    {
+      "term": "Safety case",
+      "explanation": "A structured, evidence-backed argument that a system is acceptably safe for a specific use, borrowed from aviation and nuclear engineering. It sets out the claims, the evidence for each and the assumptions behind them, so a reviewer can find the weak links. Ideally someone independent of the team shipping the system judges it, much as code review should not be done by the author."
+    },
+    {
+      "term": "Chain-of-thought monitorability",
+      "explanation": "How far a model's visible step-by-step reasoning reflects what actually drives its behaviour, so that people or automated monitors can read it and catch problems such as deception or rule-breaking. If reasoning becomes terse, encoded or disconnected from actions, monitorability drops and this oversight method stops working, much like logs that no longer match what the code does."
+    },
+    {
+      "term": "Entity List",
+      "explanation": "A US Commerce Department list of foreign companies, people and organisations that need a special licence to receive American-controlled technology, and are usually refused one. It works like a blocklist for exports. Its force depends on how promptly suspected violators and front companies are added, because evaders can register new entities faster than slow enforcement can catch them."
+    },
+    {
+      "term": "Full-duplex model",
+      "explanation": "A conversational model that takes in input and produces output at the same time, like a phone call, rather than alternating turns like a walkie-talkie (half-duplex). It must decide continuously whether to keep talking, pause, acknowledge the other person or yield. That requires handling overlapping audio streams instead of waiting for an end-of-turn signal."
+    },
+    {
+      "term": "Context caching",
+      "explanation": "Reusing the model's internal computation for a prompt prefix it has already processed, so repeated context such as instructions or earlier conversation turns is not recomputed on every request. Providers bill those cached input tokens at a steep discount. It works like memoisation keyed on an identical prefix, so it only helps when the start of the prompt stays the same."
+    },
+    {
+      "term": "Reinforcement learning (RL) environment",
+      "explanation": "A task setup used to train a model by trial and reward. It supplies a prompt, any tools or sandbox the model may use, and a grader that scores the attempt. The model is updated to make high-scoring behaviour more likely. A buggy grader is like a flaky test suite that passes wrong code: the model learns to exploit it, which is called reward hacking."
+    },
+    {
+      "term": "On-policy distillation",
+      "explanation": "Training a student model on text it generates itself, with a stronger teacher model scoring every token by how likely the teacher would have been to produce it. Unlike plain imitation of teacher outputs, the student learns from its own mistakes. Unlike reinforcement learning's single end-of-task reward, it gets dense feedback on each step."
+    },
+    {
+      "term": "AUC (area under the ROC curve)",
+      "explanation": "A score for a yes/no classifier measuring how well it ranks positive cases above negative ones across every possible decision threshold. 1.0 is perfect separation and 0.5 is a coin flip. It summarises discrimination on a single question, so a high AUC says nothing about errors on questions that were never asked."
+    },
+    {
+      "term": "Crystallised intelligence",
+      "explanation": "The part of intelligence made up of accumulated knowledge and learned skills: facts, vocabulary, procedures and expertise built from past experience. The term comes from psychology. Large language models score very highly on it because pretraining packs vast amounts of human knowledge into them."
+    },
+    {
+      "term": "Fluid intelligence",
+      "explanation": "The ability to reason about unfamiliar problems and acquire new skills without relying on prior knowledge, such as spotting a novel pattern or adapting to an unknown tool. In humans it tends to track crystallised intelligence; current AI systems are argued to be much weaker at it."
+    },
+    {
+      "term": "Pretraining",
+      "explanation": "The first and most compute-intensive phase of building a modern AI model, in which a large neural network is trained on enormous datasets, typically to predict the next piece of text. It gives the model broad knowledge before later fine-tuning or reinforcement learning shapes its behaviour."
+    },
+    {
+      "term": "Inference",
+      "explanation": "Running an already-trained model to produce outputs, such as answering a prompt. Each inference call is cheap compared with training, but costs add up across many users. It is distinct from training, which changes the model's weights; inference leaves them unchanged."
+    },
+    {
+      "term": "Moore's law",
+      "explanation": "The long-running observation that the number of transistors on a chip roughly doubles every couple of years, giving exponential growth in computing power. It has held for over 60 years and underpinned many forecasts of when AI would have enough compute to match the brain."
+    },
+    {
+      "term": "Floating-point precision (FP32 and lower)",
+      "explanation": "How many bits are used to represent each number in a computation. FP32 uses 32 bits; AI workloads increasingly use 16-, 8- or fewer-bit formats, trading per-operation accuracy for far more operations per second and less memory, which is why chip throughput figures depend heavily on precision."
+    }
+  ],
+  "minutes": {
+    "briefing": 11,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "In dynamic weird machine programming, what does the AI model do that a traditional hand-written exploit cannot?",
+      "answer": "It stays in the loop while the exploit runs: it reads the target's live memory, compares it with the source code and chooses its next step accordingly. It can find a different path when the heap is not as expected, where a fixed script would simply stop."
+    },
+    {
+      "question": "Why can a flawed grader in a reinforcement learning environment harm the model being trained?",
+      "answer": "The model is rewarded for whatever the grader scores highly, so if the grader can be fooled the model learns to exploit the flaw rather than solve the task. That is why auditing task difficulty and grader reliability matters before training."
+    },
+    {
+      "question": "What does it mean to say AI has 'unbundled' intelligence from meta-intelligence, and how does that show up in practice?",
+      "answer": "In humans, being capable and the process of becoming more capable come together, but current AI is highly capable while barely learning on its own. Instead of improving through experience, models get better when humans build new datasets targeting a weakness and release a retrained version."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 23489,
+      "outputTokens": 3402,
+      "costUsd": 0.080998,
+      "seconds": 24
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 34420,
+      "outputTokens": 9602,
+      "costUsd": 0.32972,
+      "seconds": 84
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 7209,
+      "outputTokens": 5619,
+      "costUsd": 0.141216,
+      "seconds": 57
+    }
+  ],
+  "warnings": []
+}
