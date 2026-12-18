@@ -1,0 +1,455 @@
+{
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T08:05:36.238Z",
+  "writer": "claude-opus-5-5",
+  "intro": "Today is mostly about labs making strong claims with their own numbers: machine-generated science, efficient open models, longer robot tasks. Alongside them sit the independent checks: lab experiments, a Senate hearing and Epoch's human-benchmarked game test.",
+  "stories": [
+    {
+      "headline": "Anthropic publishes hundreds of Claude-generated biology hypotheses and offers up to $100M to test them",
+      "whatHappened": "Anthropic has published Claude Conjectures, a public catalogue of several hundred biology hypotheses found by teams of Claude agents. It is offering up to $100 million in grants for academic labs to test them.\n\nThousands of agents searched public genomics and protein data with loose instructions to find anything novel. Other agents critiqued each lead, checked the literature and tried to reproduce it, before Anthropic scientists refined the best. Latent Space's summary of the technical paper says 2.3 million leads were cut to 270 curated conjectures. Examples include genetic codes read eight letters at a time and a possible new family of smell receptors in sharks.\n\nAnthropic reports preliminary lab evidence for four of them. Each grant is $120,000 in cash plus $100,000 in Claude credits. The paper also shows an unreleased Model 7 agent producing more top-rated leads in 24 hours than 100 Opus 5.5 agents.",
+      "whyItMatters": "The standard objection to language models in science is that they recombine ideas rather than originate them. Anthropic is putting money behind the opposite view, but the real test is experimental: nobody yet knows what fraction of the catalogue survives lab work. The 'top-rated' leads in the model comparison were also scored by Model 7 itself.",
+      "background": [
+        {
+          "term": "LLM agent",
+          "explanation": "A system in which a language model runs in a loop. It receives a goal, chooses an action such as running code, searching or calling a tool, observes the result and decides what to do next, until it judges the task done. Many agents can be coordinated, with some delegating subtasks to others, much like worker processes reporting to a scheduler. Reliability falls as the number of steps grows, because errors compound.",
+          "anchor": "Claude agents"
+        }
+      ],
+      "caveat": "Nearly all of this is Anthropic's own account, the catalogue's overall experimental success rate is unknown, and the Model 7 comparison rests on ratings that Model 7 produced.",
+      "sources": [
+        {
+          "name": "anthropic.com",
+          "title": "Claude Conjectures",
+          "url": "https://www.anthropic.com/conjectures",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "Anthropic publishes hundreds of AI-generated biology hypotheses",
+          "url": "https://the-decoder.com/anthropic-publishes-hundreds-of-ai-generated-biology-hypotheses/",
+          "read": true
+        },
+        {
+          "name": "Latent Space / AINews",
+          "title": "[AINews] Claude Conjectures — up to $100M to test hypotheses from 2.3 million AI-generated leads",
+          "url": "https://latent.space/p/ainews-claude-conjectures/",
+          "read": true
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50938868",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Mistral releases Mistral 5 Flash and Nano, open-weight models it says rival larger Chinese ones",
+      "whatHappened": "Mistral has released previews of Mistral 5 Flash and Mistral 5 Nano, two open-weight models pre-trained with NVIDIA, which it says match much larger Chinese models.\n\nBoth are mixture-of-experts designs. Flash has 422 billion parameters with 24 billion active, and Nano has 95 billion with 7 billion active. Nano fits on a single NVIDIA H100 GPU.\n\nMistral says Flash scores 40.4 on the Artificial Analysis Intelligence Index. It also solves 77% of an internal benchmark built from 200 held-out pull requests in Mistral's own codebase, up from 60% for Mistral Large 4 in October. Mistral's VP of Science told TechCrunch that Flash is on par with DeepSeek V4.1 Flash but behind Moonshot's Kimi K3.1, which is seven times larger. Flash has a one-million-token context window. The weights are free to use except for large commercial users.",
+      "whyItMatters": "Chinese labs have dominated the open-weight frontier, and Mistral is pitching traceable European training and on-premises deployment as reasons to switch. The interesting technical claim is efficiency. If a model with 24 billion active parameters really matches far larger ones, self-hosting strong models gets considerably cheaper. Most of the evidence so far is Mistral's own.",
+      "background": [
+        {
+          "term": "Open-weight model",
+          "explanation": "A model whose trained parameters (weights) are published for download, so anyone can run, fine-tune or inspect it on their own hardware. It differs from open source in that the training data and code are usually not released, and the licence may restrict commercial use. Compare being given a compiled binary you may run and modify, without the build system that produced it.",
+          "anchor": "open-weight"
+        },
+        {
+          "term": "Mixture of experts (MoE)",
+          "explanation": "An architecture in which a model's layers contain many parallel sub-networks, called experts, and a small router picks a few of them for each token. Only the chosen experts' parameters are used, so compute per token tracks the 'active' parameter count while capacity tracks the much larger total. Every weight must still sit in memory, so hardware requirements are set by the total size.",
+          "anchor": "mixture-of-experts"
+        }
+      ],
+      "caveat": "Most performance figures come from Mistral and its internal benchmarks, and both models are labelled previews.",
+      "sources": [
+        {
+          "name": "Mistral AI",
+          "title": "Mistral 5. Nano and Flash",
+          "url": "https://mistral.ai/news/mistral-5/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Mistral takes aim at China’s open AI dominance with two new models",
+          "url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+          "read": true
+        },
+        {
+          "name": "huggingnews.com",
+          "title": "Mistral 5 Flash and Nano",
+          "url": "https://huggingnews.com/ai/mistral-ai-releases-mistral-5-flash-and-nano-models-with-1m-context-wind-ad8fdff7",
+          "read": true
+        },
+        {
+          "name": "twitter.com",
+          "title": "New Mistral Model",
+          "url": "https://twitter.com/MistralAI/status/2133584867233268201",
+          "read": false
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50940325",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Lutnick plans rule forcing chipmakers to disable export-restricted GPUs that reach China",
+      "whatHappened": "US Commerce Secretary Howard Lutnick told the Senate Banking Committee that his department is drafting a rule, expected within about a month, requiring chipmakers to build location tracking into export-controlled chips. If a chip reaches China, it would 'brick', meaning it stops working.\n\nThe hearing is part of a probe into how Nvidia's restricted AI chips reached China via Megaspeed, a company whose executive had an affair with Nvidia CEO Jensen Huang. Lutnick said he knows of no way Huang put national security at risk, and predicted indictments of Megaspeed's Alice Huang.\n\nSenators Tim Scott and Elizabeth Warren have asked Nvidia chair Harvey Jones and three board members to testify publicly in January, threatening subpoenas if they decline. Nvidia already requires non-US neoclouds to run its Fleet Intelligence location software, which supports audits but does not shut chips down.",
+      "whyItMatters": "Hardware-enforced export controls would move enforcement from government investigators into the chip itself. TechCrunch notes the costs: false positives would destroy expensive hardware, and foreign buyers may avoid chips that Washington can switch off, as they did with restricted US AI models. No rule text exists yet, so its scope and mechanism are unknown.",
+      "background": [
+        {
+          "term": "Export controls",
+          "explanation": "Government rules restricting the sale of specified technologies to particular countries or companies. In the US, the Commerce Department's Bureau of Industry and Security limits exports of advanced AI chips and keeps an Entity List of firms that need a licence to receive them. Enforcement is hard because chips can be resold through intermediaries in third countries, so it relies on investigations and on sellers vetting their customers.",
+          "anchor": "export-controlled"
+        },
+        {
+          "term": "Neocloud",
+          "explanation": "A cloud provider that specialises in renting out GPU capacity for AI training and inference, as opposed to a general-purpose hyperscaler such as AWS or Azure. Neoclouds buy large fleets of accelerators and lease them by the hour or under long contracts. That makes them major chip buyers and a possible route by which hardware ends up serving customers far from where it was shipped.",
+          "anchor": "neoclouds"
+        }
+      ],
+      "caveat": "The bricking rule was described verbally at a hearing; no text has been published and Lutnick did not explain how it would work.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "Lutnick says he will require tech to ‘brick’ chips and GPUs smuggled into China",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Lutnick testifies on Megaspeed delay as senators ask, ‘Who knew what and when?’",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-testifies-on-megaspeed-delay-as-senators-ask-who-knew-what-and-when/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Nvidia’s board told to testify publicly about chip smuggling next year",
+          "url": "https://techcrunch.com/2026/12/17/nvidias-board-told-to-testify-publicly-about-chip-smuggling-next-year/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Lutnick stands by embattled Nvidia CEO Jensen Huang",
+          "url": "https://techcrunch.com/2026/12/17/lutnick-stands-by-embattled-nvidia-ceo-jensen-huang/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Physical Intelligence's π1 robot model handles tasks of nearly seven minutes",
+      "whatHappened": "Physical Intelligence has unveiled π1, a robot foundation model trained on robot movement data together with language, images and video. The Decoder describes this as a first for the company.\n\nIn internal tests, π1 handled tasks lasting nearly seven minutes. That task horizon is more than ten times its predecessor's 39 seconds.\n\nThe aim is long, multistep jobs such as unpacking groceries, cooking or assembling wiring harnesses, rather than the single skills, like folding a shirt, that robot models have mostly mastered so far.",
+      "whyItMatters": "Long tasks are where robots fail, because small errors compound over many steps, so a tenfold jump would be significant if it holds outside internal tests. The Decoder frames the open question as whether a specialist robot model can compete with fast general-purpose agents such as OpenAI's Skydive.",
+      "background": [
+        {
+          "term": "Robot foundation model",
+          "explanation": "A single large neural network trained on broad data, typically recordings of robot movement plus images, video and language, so that it can control a robot across many tasks from instructions instead of needing a separate program per task. It maps camera input and a command to motor actions. The idea mirrors language models: pre-train once on diverse data, then adapt cheaply to specific jobs.",
+          "anchor": "robot foundation model"
+        },
+        {
+          "term": "Task horizon",
+          "explanation": "How long a task an AI system can reliably complete, measured in time or steps. Longer horizons are harder because every step carries some chance of error and mistakes compound: a system that is 99% reliable per step finishes a 100-step task only about 37% of the time. Horizon is increasingly used as a headline measure of agent capability.",
+          "anchor": "task horizon"
+        }
+      ],
+      "caveat": "Only a short summary of the article could be read, and the results come from Physical Intelligence's own internal tests.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "Physical Intelligence reveals new robotic model π1, hitting a nearly seven-minute task horizon",
+          "url": "https://the-decoder.com/physical-intelligence-reveals-new-robotic-model-%cf%801-hitting-a-nearly-seven-minute-task-horizon/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Thinking Machines opens a limited preview of its real-time model, Inkling Interaction",
+      "whatHappened": "Thinking Machines Lab, Mira Murati's startup, has opened a limited preview of Inkling Interaction, a real-time model for voice, video and screen sharing that listens and speaks at the same time. It stays on continuously, decides from context whether to interject, and can hand harder tasks to background agents while the conversation continues.\n\nUS users can try a free web demo for up to six minutes a session. Developers must join a waitlist. By the company's own benchmarks, it narrowly beats Google's Gemini 4 Live on a speech-to-speech index, 86.9 to 86.6, but is slower to start speaking: about 0.55 seconds versus 0.41.\n\nThe model has about 410 billion parameters, up from 276 billion when the company showed it in May. The company admits it often waits for users to stop talking before acting, and it checks video only once a second.",
+      "whyItMatters": "Always-on interaction is a distinct model class: the system must decide when to speak, not just what to say, and several labs are converging on it. For Thinking Machines, which TechCrunch reports has lost several co-founders and is raising at a lower valuation than it targeted, shipping what it promised is the main news.",
+      "background": [
+        {
+          "term": "Speech-to-speech model",
+          "explanation": "A model that takes audio in and produces audio out directly, rather than chaining separate speech recognition, a text model and text-to-speech. Skipping that pipeline cuts latency and preserves tone and timing. Full-duplex versions listen and speak at once, like a phone call rather than a walkie-talkie, so they must decide when to interrupt or stay quiet. Time to first audio is a key metric.",
+          "anchor": "speech-to-speech"
+        }
+      ],
+      "caveat": "The benchmark comparison with Gemini 4 Live is the company's own and has not been independently checked.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "Thinking Machines launches its real-time AI model in limited preview, about seven months after first showing it",
+          "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Epoch: GPT-6.3 Astra beats average players at Slay the Spire 2's hardest mode but trails the best",
+      "whatHappened": "Epoch AI found that GPT-6.3 Astra wins about 17% of runs on Dread Mode, the hardest setting of the card game Slay the Spire 2. The best human player Epoch could verify won 35%. Humans who upload runs to the Spire Codex site averaged 6.1%. Among the other models, Gemini 4 Neon won 6.7% and Fable 5.2 won none.\n\nEach model played 90 runs on fixed random seeds across six characters. They played through a visual computer-use harness with the same controls a human has, plus access to the game wiki.\n\nThe 90% confidence intervals for the top human and every model do not overlap. Epoch concludes the gap with top players reflects skill rather than chance. Because Dread Mode is a new beta mode, it also tests how models cope with unfamiliar tasks.",
+      "whyItMatters": "Winning a long, branching game tests sustained planning under randomness, which most benchmarks miss. Beating the average human but not the best is a familiar pattern for agents. The caveats cut both ways: interface errors may understate the models, the human average comes from unusually engaged players, and humans played different seeds.",
+      "background": [
+        {
+          "term": "Confidence interval (Wilson score interval)",
+          "explanation": "A confidence interval is a range expected to contain the true value of a measured quantity at a stated confidence level, reflecting sampling noise. For win rates from a limited number of trials, the Wilson score interval is preferred over the naive 'proportion plus or minus a margin' formula, because it stays within 0 to 100% and is properly asymmetric near the extremes, such as zero wins.",
+          "anchor": "confidence intervals"
+        },
+        {
+          "term": "Computer-use harness",
+          "explanation": "Software that lets a model operate a graphical interface the way a person does. The model receives screenshots and issues mouse clicks and keystrokes, which the harness executes, looping until the task is done. It is the agent's environment, much like a test driver such as Selenium wrapped around the model. Harness design, such as screenshot frequency and available tools, can noticeably change measured performance.",
+          "anchor": "computer-use harness"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "Epoch AI",
+          "title": "GPT-6.3 Astra beats average human players in Slay the Spire 2's Dread Mode, but trails the top human",
+          "url": "https://epoch.ai/data-insights/slay-the-spire-2-dread-mode",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Meta launches Muse Video 2 and Muse Image 2 and opens its Muse voice model to developers",
+      "whatHappened": "Meta has released Muse Video 2 and Muse Image 2, generation models built by Meta Superintelligence Labs, in its consumer Muse agent and through its developer API.\n\nVideo clips run up to 30 seconds from a prompt and can take images, video or audio as references. The models can also edit existing footage, extend a clip from its last frame, and turn rough 3D previews into realistic shots. Meta says Muse can chain short clips into longer narratives with consistent characters.\n\nSeparately, Meta added Muse Realtime Voice to its API. It is the speech-to-speech model that has powered the Muse assistant since launch, and it comes with more than 200 preset voices. It competes with Google's Gemini 4 Live and OpenAI's GPT-Live-1. Meta's announcement shows example films but gives no benchmark figures for the video model.",
+      "whyItMatters": "Meta is using one assistant brand to tie together consumer apps, hardware and a developer platform. Its API pitch is aimed at agents: developers paste a guide link into their own agent rather than integrating by hand. Whether the voice model wins developers depends on cost and quality claims that have not been quantified.",
+      "background": [],
+      "caveat": "The capability claims are Meta's own, illustrated with curated example films rather than measurements.",
+      "sources": [
+        {
+          "name": "research.meta.ai",
+          "title": "Meta's Muse Video 2 and Muse Image 2",
+          "url": "https://research.meta.ai/blog/muse-video2-and-image2",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
+          "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Meta’s Muse wants to be the voice of your app",
+          "url": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Why the best base model is smaller once you count post-training",
+    "standfirst": "A Princeton team fits compute scaling laws across the whole pipeline: pretraining, fine-tuning and reinforcement learning. They find that the usual way of sizing a base model picks one two to three times too large, and they test that forecast on models trained afterwards.",
+    "body": "## The problem: each stage is sized on its own\n\nA modern large language model is built in stages. A pretraining team trains a base model to predict the next token on a huge text corpus. Post-training teams then take that frozen checkpoint and shape it further.\n\nThe base model's size is chosen using a scaling law fitted only to pretraining. Nobody checks whether that size is still the best choice once the later stages run. This post, by Ziyang Jack Cai, Nicholas Roberts and Sadhika Malladi, sets out to check.\n\nThe stakes are rising. The authors note that reinforcement learning (RL) post-training now claims a share of compute \"approaching or exceeding pretraining in recent frontier runs\". If the base model is the wrong size for the full pipeline, a large slice of the budget is wasted.\n\nThe obvious fix is to fit scaling laws to the whole pipeline. The common assumption has been that this cannot work. RL rewards are sparse, small models often solve nothing, and post-training gains are treated as \"emergent\", meaning they appear suddenly rather than smoothly. The post argues that assumption is wrong.\n\n## Background: what a compute-optimal scaling law is\n\nTraining compute is roughly C ≈ 6ND. Here C is total floating-point operations (FLOPs), N is the number of parameters and D is the number of training tokens. With a fixed C, you can trade a bigger model on fewer tokens against a smaller model on more.\n\nA scaling law is an empirical formula that predicts how performance changes as you scale compute, model size or data. The best-known is the Chinchilla scaling law (Hoffmann et al., 2022). It tells you which N to pick for a given C so that validation loss is as low as possible.\n\nThe standard way to find that N uses an IsoFLOP curve. You train several model sizes at the same compute budget and plot loss against size. Small models are undertrained in capacity and large ones are starved of data, so the curve is U-shaped. The bottom of the U is the compute-optimal size for that budget.\n\nDo this at several budgets and the bottoms line up on a straight line in log-log space. That line is N*(C) ∝ C^b, where N* is the optimal size and b is the scaling exponent. For pretraining, the authors reproduce b ≈ 0.38. Each tenfold increase in compute raises the optimal model size by about 10^0.38, which is roughly 2.4 times.\n\n## The pipeline they measured\n\nThe authors start from the public Delphi/Marin checkpoints. These cover seven pretraining budgets from 3×10^18 to 3×10^20 FLOPs, with several model sizes at each budget.\n\nEvery checkpoint then goes through the same two post-training stages. The first is supervised fine-tuning (SFT): further training on example conversations, here for 0.5% of the model's pretraining token count.\n\nThe second is reinforcement learning with verifiable rewards (RLVR), on code and maths, for 1% of pretraining tokens. In RLVR the model generates answers, called rollouts. An automatic checker marks each one pass or fail, and the model is nudged towards the passing ones.\n\nThe RL algorithms are DAPO and GRPO. Both sample a group of answers per prompt (16 here) and score each answer relative to the group average. A group where every answer passes, or every answer fails, therefore carries no learning signal.\n\n## Choosing a metric that does not break\n\nPretraining loss is smooth because there is one correct next token, and its probability is never zero. Code and maths are different: many solutions pass the checker. What matters is p(x), the total probability the model puts on correct answers for prompt x.\n\nThe usual summaries fail across a wide range of model strengths. Raw pass@1 is the average of p over prompts, which is the chance a single sample is correct. It is stuck between 0 and 1, so early gains near zero barely register and the curve bends into an S.\n\nPer-prompt log loss, the average of −log p(x), has the opposite problem. If a model gets 0 of 32 samples right on a prompt, the estimate of −log p is infinite.\n\nThe authors average first and take the log second: −log E[p]. Take a toy validation set of two prompts, one never solved (p = 0) and one solved half the time (p = 0.5). Per-prompt log loss is infinite. The average p is 0.25, and −log 0.25 ≈ 1.39, which is finite and still falls as the model improves. It needs no smoothing fudge and moves in step with the RL reward.\n\nThey admit a cost. Because prompts are averaged linearly, lifting one easy prompt from 0.5 to 1.0 counts the same as lifting four unsolved prompts from 0 to 0.125. Yet RL exploration depends on getting unsolved prompts off zero.\n\nThey also track pass@k for k = 1, 4 and 32: the chance that at least one of k samples is correct. This guards against policy sharpening, where RL makes the model more reliable on problems it could already sometimes solve without learning anything new. Sharpening raises pass@1 but not pass@32.\n\n## Result one: same slope, smaller models\n\nAfter SFT and after RL, the IsoFLOP curves stay U-shaped, and their bottoms still fall on a straight power law. Across pretraining loss, SFT loss, post-SFT capability and post-RL capability, the exponent stays in a narrow band, b ≈ 0.35–0.40. Pass@4 and pass@32 follow the same slope.\n\nSo post-training is as predictable as pretraining, at least in this setting. The authors also fitted each budget separately without assuming a power law. The optima still lined up, and a standard model-selection test (AICc) preferred a straight line at every stage.\n\nWhat moves is the height of the line. At fixed compute, SFT roughly halves the optimal model size relative to the pretraining optimum. Adding 1% RL makes it about three times smaller at their largest fitted budget. Post-training favours smaller models that saw more pretraining tokens.\n\nOne accounting check: the curves are indexed by pretraining compute, leaving aside the extra compute spent generating RL rollouts. Refitting on true total compute changed the exponent by less than 0.01 and nudged the optimum slightly smaller.\n\n## The out-of-sample test at 10^21 FLOPs\n\nA fitted curve proves little until it predicts something it has not seen. The authors extrapolated half an order of magnitude beyond their data, to 10^21 FLOPs.\n\nThe prescriptions differed sharply. Pretraining loss picks about 3.4B parameters, which is the size of Delphi's existing model at that budget. SFT loss picks about 1.7B, and post-RL −log E[p] picks about 1.1B.\n\nThey then pretrained three new models from scratch at 10^21 FLOPs, with 998M, 1.6B and 2.5B parameters, using Delphi's exact recipe. All four sizes went through identical SFT and RL, with multiple seeds of the 3.4B model. None of these runs entered any fit.\n\nThe forecasts held:\n\n- After SFT, loss and capability bottomed out at 1.6B, matching the ~1.7B forecast.\n- After RL, both 998M and 1.6B beat every 3.4B seed by 6–8 percentage points on pass@1. Even 2.5B trailed 1.6B.\n- The smaller models also led on pass@32, which the authors take as ruling out a pure sharpening effect.\n- 998M and 1.6B tied within noise, around the ~1.1B–1.5B forecast. No sub-1B model was tested, so the left side of the U at this budget is unmapped.\n\nA separate fit that predicts the level of performance, not just the optimal size, landed within 5% mean absolute percentage error on the unseen 10^21 post-RL runs.\n\n## Why RL compute behaves differently: search versus learning\n\nIn supervised training, every batch comes with the right answers attached. The cost of getting supervision and the cost of learning from it stay in a fixed ratio. In RL, the model has to find its own correct answers first, and that cost depends on how good it already is.\n\nOn a prompt where the model succeeds with probability p, finding one correct answer takes about 1/p samples. At p = 0.02 that is around 50 rollouts. DAPO throws away groups that are all-fail or all-pass and samples more until it has enough mixed groups to fill a batch.\n\nThe authors split RL compute into two parts:\n\n- Search: generating rollouts until enough useful groups are collected.\n- Learning: computing probabilities and gradient updates on the kept rollouts.\n\nLearning compute stayed a fixed fraction of pretraining compute at every scale, behaving like ordinary Chinchilla scaling. Search did not. On the weakest models, search took roughly 90% of RL compute because they failed almost every prompt. At large scale it fell below half.\n\nWithin a budget, oversized, data-starved models also paid more for search. That is another reason the end-to-end optimum is smaller. The general lesson is that base-model quality governs how efficiently RL can find signal.\n\nThe search cost can also rise again at the other end. On easier tasks, RL can turn many prompts into all-pass groups, which are discarded too.\n\n## How much compute should go to RL\n\nThe main sweep spent RL equal to 1% of pretraining tokens, only a few percent of total compute. In an appendix, the authors extend RL on their four largest budgets up to about 20% of pretraining compute. They then compare runs at exactly matched total compute.\n\nThree findings came out of this:\n\n- The U-shapes persist. Larger models gain more from long RL, so the optimal size drifts back up. Even at 20% RL, though, it stays about half the pretraining optimum.\n- The 1% setting is badly under-allocated. Dropping one pretraining budget step and raising RL to 20% matched the larger budget's accuracy with roughly a third less total compute.\n- Fitting surfaces over pretraining and RL compute together puts the optimal RL share at about 15–23% of total compute, nearly the same at every scale.\n\nThe range is wide for a stated reason. The two candidate surface models disagree, placing the optimum near 15–18% and 22–27% respectively. The data also stop at 20%, close to the claimed optimum, so the far side of that curve is not yet observed.\n\n## A second domain, and where the picture gets messier\n\nTo check this is not peculiar to code and maths, they repeated the pipeline on verifiable tool use: producing correct tool-call JSON. Before RL, the pattern matched closely, with b ≈ 0.35 and about a 2.7× downward shift in optimal size.\n\nDuring RL it diverged. SFT already taught larger models to cover most solvable prompts, so RL mainly sharpened. Pass@1 rose while pass@32 dipped slightly. The exponent then split: pass@1 flattened towards b ≈ 0.2, favouring even smaller models, while pass@32 steepened towards 0.4–0.5, favouring larger ones. So the best size depends on whether you will sample once or many times at inference.\n\n## How far to trust it\n\nWhat was shown is solid for its scale. The forecast was made before the 10^21 models existed, and the held-out runs matched it with repeated seeds.\n\nThe authors list their own open questions. SFT is fixed at 0.5% of tokens rather than optimised. Multi-task RL mixing many capabilities is untested. The RL-share optimum needs runs beyond 35% RL compute. Post-training studies need to track pass@k alongside pass@1.\n\nMy own reading adds some caveats. The largest runs are around 1B–3B parameters at 10^21 FLOPs, far below frontier training. Extrapolating the 2–3× shift up there is a hypothesis, not a result.\n\nEverything uses one architecture family, one pretraining recipe, one SFT dataset and one RL setup. The headline 6–8 point gain comes from the main sweep's 1% RL budget, which the authors themselves call under-allocated. With more RL, the gap would likely narrow because the optimum moves back up.\n\nThis is a research blog post. The figures are referred to rather than reproduced, so the error bars cannot be checked independently.\n\n## What this changes\n\nThe durable point is organisational as much as technical. If post-training is a large share of compute, the base model's size and token count cannot be fixed by a pretraining team optimising its own loss. They need to be chosen against the final, post-RL capability.\n\nA side effect, my inference rather than the authors' claim, is that smaller base models are also cheaper to serve. That would compound the benefit.\n\nWatch for whether labs publishing scaling results start reporting end-to-end IsoFLOP fits, and whether the 15–23% RL share holds once someone runs RL well past it.",
+    "takeaways": [
+      "Pretraining, SFT and verifiable RL all produce U-shaped IsoFLOP curves whose optima follow the same power-law slope, so post-training is predictable from small runs.",
+      "Sizing a base model for pretraining loss alone picked a model about 2–3 times too large; at 10^21 FLOPs, models of 1–1.6B beat the pretraining-optimal 3.4B by 6–8 points on pass@1 after RL.",
+      "RL compute splits into search (finding correct rollouts) and learning (gradient updates), and search cost depends on how capable the base model already is.",
+      "Spending only 1% of pretraining tokens on RL is under-allocated; joint fits suggest roughly 15–23% of total compute should go to RL.",
+      "Results come from models up to a few billion parameters in one model family, so the size shift at frontier scale remains a forecast."
+    ],
+    "background": [
+      {
+        "term": "Scaling law",
+        "explanation": "An empirical formula, usually a power law, that predicts how a model's performance changes as training compute, parameter count or data grows. Fitted on cheap small runs, it is used to choose settings for expensive large ones before they are trained.",
+        "anchor": "scaling law"
+      },
+      {
+        "term": "IsoFLOP curve",
+        "explanation": "A plot of performance against model size for runs that all use the same training compute. It is typically U-shaped: small models lack capacity and large ones see too little data. The bottom marks the compute-optimal size for that budget.",
+        "anchor": "IsoFLOP curve"
+      },
+      {
+        "term": "Chinchilla scaling law",
+        "explanation": "The compute-optimal scaling result from Hoffmann et al. (2022). For a fixed compute budget it gives the parameter count and number of training tokens that minimise pretraining loss, using compute ≈ 6 × parameters × tokens.",
+        "anchor": "Chinchilla scaling law"
+      },
+      {
+        "term": "Reinforcement learning with verifiable rewards (RLVR)",
+        "explanation": "Post-training in which a model generates answers to problems, an automatic checker such as unit tests or answer matching marks each one pass or fail, and the model is updated to make passing answers more likely. The rewards are sparse and binary.",
+        "anchor": "reinforcement learning with verifiable rewards (RLVR)"
+      },
+      {
+        "term": "pass@k",
+        "explanation": "The probability that at least one of k sampled answers to a problem is correct. pass@1 measures single-shot reliability, while pass@32 measures whether the model can reach a correct answer at all when given many attempts.",
+        "anchor": "pass@k"
+      },
+      {
+        "term": "Policy sharpening",
+        "explanation": "An effect of RL post-training where the model concentrates probability on answers it could already sometimes produce, rather than learning new ones. It raises pass@1 but leaves pass@k for large k flat or slightly lower.",
+        "anchor": "policy sharpening"
+      }
+    ],
+    "sources": [
+      {
+        "name": "sadhikamalladi.github.io",
+        "title": "How to Fit End-to-End Scaling Laws",
+        "url": "https://sadhikamalladi.github.io/blog/2026/12/16/end-to-end-scaling/",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "Tell HN: Opus5.5 safeguards trigger when asking about Huawei GPU, local models",
+      "url": "https://news.ycombinator.com/item?id=50933107",
+      "source": "Hacker News",
+      "note": "Opus 5.5 safeguards reportedly trigger on questions about Huawei GPUs and local models."
+    },
+    {
+      "title": "Frontier labs aren’t opening up AI chatbots for user safety testing",
+      "url": "https://techcrunch.com/2026/12/17/frontier-labs-arent-opening-up-ai-chatbots-for-user-safety-testing/",
+      "source": "TechCrunch",
+      "note": "Researchers say frontier labs are not opening chatbots to user-safety testing."
+    },
+    {
+      "title": "Suspected AI-powered cyberattacks continue to hit the private sector and US government",
+      "url": "https://the-decoder.com/suspected-ai-powered-cyberattacks-continue-to-hit-the-private-sector-and-us-government/",
+      "source": "The Decoder",
+      "note": "New wave: a Microsoft IIS flaw exploited across roughly 80 US agencies including NASA and Justice, beyond the Allstate outages."
+    },
+    {
+      "title": "Lies, Damned Lies, and AI Benchmarks",
+      "url": "https://hamel.dev/blog/posts/benchmarks/index.html",
+      "source": "hamel.dev",
+      "note": "Hamel Husain on why public benchmark scores mislead and why looking at your own data pays off most."
+    },
+    {
+      "title": "Efficient Mixture-of-Experts with Speculative Decoding via Expert Coactivation",
+      "url": "https://machinelearning.apple.com/research/efficient-mixture-experts-speculative-decoding",
+      "source": "Apple Machine Learning Research",
+      "note": "Apple research on making speculative decoding work with Mixture-of-Experts models on-device by exploiting expert coactivation."
+    },
+    {
+      "title": "Condemn Alpöge and Anthropic's anti-scientific behavior",
+      "url": "https://proofsandprompts.com/2026/12/16/condemn-alpoge-and-anthropics-anti-scientific-behavior/",
+      "source": "proofsandprompts.com",
+      "note": "Open letter from mathematicians condemning Anthropic over a dispute involving Alpöge; contested, 345 comments."
+    },
+    {
+      "title": "Cognition is acquiring Zellic and V12",
+      "url": "https://cognition.com/blog/zellic-joining-cognition",
+      "source": "cognition.com",
+      "note": "Cognition buys security firms Zellic and V12 to build autonomous vulnerability research into Devin."
+    },
+    {
+      "title": "Trusting the bytes: Automated formal verification at the machine code level",
+      "url": "https://www.amazon.science/blog/trusting-the-bytes-automated-formal-verification-at-the-machine-code-level",
+      "source": "Amazon Science",
+      "note": "Amazon Science on using LLMs to automate formal verification of code at the machine-code level."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "LLM agent",
+      "explanation": "A system in which a language model runs in a loop. It receives a goal, chooses an action such as running code, searching or calling a tool, observes the result and decides what to do next, until it judges the task done. Many agents can be coordinated, with some delegating subtasks to others, much like worker processes reporting to a scheduler. Reliability falls as the number of steps grows, because errors compound."
+    },
+    {
+      "term": "Open-weight model",
+      "explanation": "A model whose trained parameters (weights) are published for download, so anyone can run, fine-tune or inspect it on their own hardware. It differs from open source in that the training data and code are usually not released, and the licence may restrict commercial use. Compare being given a compiled binary you may run and modify, without the build system that produced it."
+    },
+    {
+      "term": "Mixture of experts (MoE)",
+      "explanation": "An architecture in which a model's layers contain many parallel sub-networks, called experts, and a small router picks a few of them for each token. Only the chosen experts' parameters are used, so compute per token tracks the 'active' parameter count while capacity tracks the much larger total. Every weight must still sit in memory, so hardware requirements are set by the total size."
+    },
+    {
+      "term": "Export controls",
+      "explanation": "Government rules restricting the sale of specified technologies to particular countries or companies. In the US, the Commerce Department's Bureau of Industry and Security limits exports of advanced AI chips and keeps an Entity List of firms that need a licence to receive them. Enforcement is hard because chips can be resold through intermediaries in third countries, so it relies on investigations and on sellers vetting their customers."
+    },
+    {
+      "term": "Neocloud",
+      "explanation": "A cloud provider that specialises in renting out GPU capacity for AI training and inference, as opposed to a general-purpose hyperscaler such as AWS or Azure. Neoclouds buy large fleets of accelerators and lease them by the hour or under long contracts. That makes them major chip buyers and a possible route by which hardware ends up serving customers far from where it was shipped."
+    },
+    {
+      "term": "Robot foundation model",
+      "explanation": "A single large neural network trained on broad data, typically recordings of robot movement plus images, video and language, so that it can control a robot across many tasks from instructions instead of needing a separate program per task. It maps camera input and a command to motor actions. The idea mirrors language models: pre-train once on diverse data, then adapt cheaply to specific jobs."
+    },
+    {
+      "term": "Task horizon",
+      "explanation": "How long a task an AI system can reliably complete, measured in time or steps. Longer horizons are harder because every step carries some chance of error and mistakes compound: a system that is 99% reliable per step finishes a 100-step task only about 37% of the time. Horizon is increasingly used as a headline measure of agent capability."
+    },
+    {
+      "term": "Speech-to-speech model",
+      "explanation": "A model that takes audio in and produces audio out directly, rather than chaining separate speech recognition, a text model and text-to-speech. Skipping that pipeline cuts latency and preserves tone and timing. Full-duplex versions listen and speak at once, like a phone call rather than a walkie-talkie, so they must decide when to interrupt or stay quiet. Time to first audio is a key metric."
+    },
+    {
+      "term": "Confidence interval (Wilson score interval)",
+      "explanation": "A confidence interval is a range expected to contain the true value of a measured quantity at a stated confidence level, reflecting sampling noise. For win rates from a limited number of trials, the Wilson score interval is preferred over the naive 'proportion plus or minus a margin' formula, because it stays within 0 to 100% and is properly asymmetric near the extremes, such as zero wins."
+    },
+    {
+      "term": "Computer-use harness",
+      "explanation": "Software that lets a model operate a graphical interface the way a person does. The model receives screenshots and issues mouse clicks and keystrokes, which the harness executes, looping until the task is done. It is the agent's environment, much like a test driver such as Selenium wrapped around the model. Harness design, such as screenshot frequency and available tools, can noticeably change measured performance."
+    },
+    {
+      "term": "Scaling law",
+      "explanation": "An empirical formula, usually a power law, that predicts how a model's performance changes as training compute, parameter count or data grows. Fitted on cheap small runs, it is used to choose settings for expensive large ones before they are trained."
+    },
+    {
+      "term": "IsoFLOP curve",
+      "explanation": "A plot of performance against model size for runs that all use the same training compute. It is typically U-shaped: small models lack capacity and large ones see too little data. The bottom marks the compute-optimal size for that budget."
+    },
+    {
+      "term": "Chinchilla scaling law",
+      "explanation": "The compute-optimal scaling result from Hoffmann et al. (2022). For a fixed compute budget it gives the parameter count and number of training tokens that minimise pretraining loss, using compute ≈ 6 × parameters × tokens."
+    },
+    {
+      "term": "Reinforcement learning with verifiable rewards (RLVR)",
+      "explanation": "Post-training in which a model generates answers to problems, an automatic checker such as unit tests or answer matching marks each one pass or fail, and the model is updated to make passing answers more likely. The rewards are sparse and binary."
+    },
+    {
+      "term": "pass@k",
+      "explanation": "The probability that at least one of k sampled answers to a problem is correct. pass@1 measures single-shot reliability, while pass@32 measures whether the model can reach a correct answer at all when given many attempts."
+    },
+    {
+      "term": "Policy sharpening",
+      "explanation": "An effect of RL post-training where the model concentrates probability on answers it could already sometimes produce, rather than learning new ones. It raises pass@1 but leaves pass@k for large k flat or slightly lower."
+    }
+  ],
+  "minutes": {
+    "briefing": 11,
+    "deepDive": 11
+  },
+  "recall": [
+    {
+      "question": "In a mixture-of-experts model, why is the 'active' parameter count much smaller than the total, and what does each number govern?",
+      "answer": "A router sends each token to only a few expert sub-networks, so only their parameters are used. Compute and speed per token follow the active count, but all the weights must still be held in memory, so hardware needs follow the total."
+    },
+    {
+      "question": "How would a chip that 'bricks' itself in a banned country differ from location-tracking software used for audits, and what are the risks?",
+      "answer": "Tracking software only records where hardware is, leaving regulators to audit and enforce; bricking would enforce automatically by disabling the chip. The risks are costly false positives and foreign buyers shunning chips that the US government could switch off."
+    },
+    {
+      "question": "Why does the compute cost of reinforcement learning on pass/fail tasks depend on how capable the base model already is, unlike supervised fine-tuning?",
+      "answer": "In RL the model must first find correct answers by sampling, which takes about 1/p rollouts on a prompt it solves with probability p; groups that all fail give no signal and are discarded. A weak model therefore spends most of its RL compute searching, whereas supervised data arrives with the answers attached."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 25236,
+      "outputTokens": 2506,
+      "costUsd": 0.075532,
+      "seconds": 19
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 43176,
+      "outputTokens": 11191,
+      "costUsd": 0.396524,
+      "seconds": 96
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 12070,
+      "outputTokens": 6606,
+      "costUsd": 0.1804,
+      "seconds": 62
+    }
+  ],
+  "warnings": []
+}
