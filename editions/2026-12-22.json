@@ -1,0 +1,470 @@
+{
+  "date": "2026-12-22",
+  "generatedAt": "2026-12-22T07:01:05.021Z",
+  "writer": "claude-opus-5-5",
+  "intro": "Today is less about raw capability than about who gets to use it. The two leading labs are deciding which customers, which research topics and which buyers get their strongest models, and the critics are responding in kind.",
+  "stories": [
+    {
+      "headline": "Anthropic releases Claude Opus 5.6 and Sonnet 5.6, taking the top independent ranking at unchanged prices",
+      "whatHappened": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as the 5.5 models. Opus 5.6 now leads the independent Artificial Analysis Intelligence Index.\n\nAt its maximum reasoning effort setting it scores 65. That is three points above the previous leader, Fable 5.2, and ten above Opus 5.5. Even at low effort it beats Opus 5.5 at max (59 vs 55). Artificial Analysis says it gets there at less than half Fable 5.2's cost per task.\n\nAnthropic's own benchmarks show the biggest gains in vision, spatial reasoning and computer use. Sonnet 5.6 becomes the default model on the free plan.\n\nThe launch also brings a safety classifier that redirects requests about biology, cybersecurity, cryptography and LLM pretraining research to an earlier model.",
+      "whyItMatters": "Capability per dollar is still moving fast: a model that tops the index while costing less per task makes older frontier models hard to justify.\n\nThe bigger story is the gating. Blocking outside pretraining research has set off a #DeClaude backlash, including an 'MIT + NO CLAUDE' licence reportedly already in 11,000 repositories. It raises the question of whether labs will choose which kinds of research their models may do.",
+      "background": [
+        {
+          "term": "Reasoning effort setting",
+          "explanation": "A control on many current models that sets how much hidden step-by-step reasoning the model does before answering. Higher effort means more generated tokens, so it is slower and more expensive but usually more accurate on hard tasks. It works like a timeout or iteration budget on a search algorithm. This is why benchmark results are often quoted per effort level, alongside cost per task.",
+          "anchor": "reasoning effort setting"
+        },
+        {
+          "term": "Safety classifier",
+          "explanation": "A separate, usually smaller model that screens inputs or outputs of a main model and flags those in prohibited categories, such as weapons or malware. It acts like a web application firewall in front of a service. Depending on policy, a flagged request is refused, logged or routed elsewhere. Classifiers trade false positives, which block legitimate users, against false negatives, which let misuse through.",
+          "anchor": "safety classifier"
+        }
+      ],
+      "caveat": "Most benchmark figures are Anthropic's own; only the Intelligence Index result comes from an independent tester, and The Decoder's report that Opus 5.6 matched Fable 5.2 at about 10% of the cost per task differs from Artificial Analysis's 'less than half' figure.",
+      "sources": [
+        {
+          "name": "anthropic.com",
+          "title": "Opus 5.6 and Sonnet 5.6",
+          "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "Anthropic launches Claude Opus 5.6 and Sonnet 5.6 with improved computer use and spatial reasoning",
+          "url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+          "read": true
+        },
+        {
+          "name": "Simon Willison",
+          "title": "Quoting Artificial Analysis",
+          "url": "https://simonwillison.net/2026/Dec/21/artificial-analysis/",
+          "read": true
+        },
+        {
+          "name": "Simon Willison",
+          "title": "Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you",
+          "url": "https://simonwillison.net/2026/Dec/21/claude-5-6/",
+          "read": true
+        },
+        {
+          "name": "assets.claude.com",
+          "title": "Claude Opus 5.6 and Claude Sonnet 5.6 System Card [pdf]",
+          "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+          "read": false
+        },
+        {
+          "name": "Latent Space / AINews",
+          "title": "[AINews] Claude Opus 5.6 and Sonnet 5.6 deliver SOTA LLM -and- 10x drop in cost of intelligence, amid #DeClaude controversy",
+          "url": "https://latent.space/p/ainews-claude-opus-sonnet-5-6/",
+          "read": false
+        },
+        {
+          "name": "TechCrunch",
+          "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+          "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+          "read": false
+        },
+        {
+          "name": "micjm.com",
+          "title": "There's currently no reason to use Fable 5.2 or Opus 5.5",
+          "url": "https://micjm.com/blog/fable-5-2-and-opus-5-5/",
+          "read": false
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50995718",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI unveils GPT-Ada but restricts it to selected partners in a new Voyager programme",
+      "whatHappened": "OpenAI unveiled GPT-Ada, an unreleased frontier model available only through Voyager, a new programme for selected companies and research groups.\n\nOpenAI says the model reached the highest alert level for cybersecurity under its safety framework. It also earned high-risk ratings for AI self-improvement and for biological and chemical capabilities. In most cases, though, it scored only slightly above the already-released GPT-6.3 Astra.\n\nThe headline claims are about making AI itself cheaper. A team of GPT-Ada agents wrote GPU kernels that raised GPT-6.3 Astra's throughput in Codex by more than 30%. On a benchmark validated by SemiAnalysis, OpenAI says this software could cut a $100 million hardware bill to $28 million for the same traffic.\n\nOpenAI also cites two physics preprints, two games built in two weeks, and a poker bot that researcher Noam Brown calls the strongest yet for heads-up no-limit hold'em.",
+      "whyItMatters": "OpenAI is guarding the same capability Anthropic is blocking: models that speed up AI development. OpenAI's answer is to keep the model private and pick its users. Anthropic's is to release widely but refuse certain research. Brown's comparison with LLMs starting to solve open Erdős problems suggests AI research itself may be the next field to see rapid model-driven progress.",
+      "background": [
+        {
+          "term": "GPU kernel",
+          "explanation": "A low-level function that runs in parallel across thousands of GPU cores to perform one operation, such as a matrix multiplication or the attention step in a transformer. How a kernel moves data between memory levels often matters more than raw arithmetic. A better kernel can make the same hardware train or serve a model much faster, much as a hand-tuned inner loop can transform a program's performance.",
+          "anchor": "GPU kernels"
+        }
+      ],
+      "caveat": "Nearly all results come from OpenAI or its partners, the physics and poker claims rest on summaries only, and TechCrunch notes that independent evaluators do not appear to have tested the model's alignment.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "OpenAI is restricting its new GPT-Ada research model to select \"Voyager\" partners",
+          "url": "https://the-decoder.com/openai-is-restricting-its-new-gpt-ada-research-model-to-select-voyager-partners/",
+          "read": true
+        },
+        {
+          "name": "OpenAI",
+          "title": "Introducing OpenAI Voyager",
+          "url": "https://openai.com/index/voyager",
+          "read": true
+        },
+        {
+          "name": "The Decoder",
+          "title": "OpenAI unveils GPT-Ada, an experimental AI model that can speed up video game development",
+          "url": "https://the-decoder.com/openai-unveils-gpt-ada-an-experimental-ai-model-that-can-speed-up-video-game-development/",
+          "read": true
+        },
+        {
+          "name": "TechCrunch",
+          "title": "OpenAI wants partners for GPT-Ada, a powerful unreleased AI model",
+          "url": "https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/",
+          "read": true
+        },
+        {
+          "name": "OpenAI",
+          "title": "The next generation of game development",
+          "url": "https://openai.com/index/next-generation-game-development",
+          "read": true
+        },
+        {
+          "name": "OpenAI",
+          "title": "GPT-Ada helps physicists make progress on decades-old problems",
+          "url": "https://openai.com/index/gpt-ada-physics",
+          "read": false
+        },
+        {
+          "name": "The Decoder",
+          "title": "OpenAI's GPT-Ada solves a research problem that stumped an expert for years",
+          "url": "https://the-decoder.com/openais-gpt-ada-solves-a-research-problem-that-stumped-an-expert-for-years/",
+          "read": false
+        },
+        {
+          "name": "Hacker News discussion",
+          "url": "https://news.ycombinator.com/item?id=50990681",
+          "read": false
+        }
+      ]
+    },
+    {
+      "headline": "Anthropic kept a new model out of capabilities research for 14 days and cut such use by about 98%",
+      "whatHappened": "Anthropic reports the results of a 14-day waiting period in which its newest internal model, Model 8, could be used for safety work but not capabilities research.\n\nBy Anthropic's estimate, measured by compute, 0.3% of Model 8's usage went to the paused work. Its predecessor, Model 7, spent 12% on such work in its first 14 days, so the reduction is roughly 98%.\n\nThe paused work included hunting for compute multipliers, writing kernels to speed up training and building reinforcement learning environments. Enforcement relied on staff attestations, a small team ruling on unclear cases, and AI agents checking tasks against the written rules. Violations were minor.\n\nOne rule failed. Keeping Model 8's maths and science results out of training data proved impossible to trace reliably, so it was dropped.",
+      "whyItMatters": "This is the first real data on a brake against recursive self-improvement, and Anthropic is pitching it as a template for legislation. The hard parts are now visible: deciding which models trigger a wait, and separating safety work from capabilities work. It also explains the logic behind blocking outside pretraining research on Claude, which applies the same worry to customers.",
+      "background": [
+        {
+          "term": "Compute multiplier",
+          "explanation": "Any improvement in algorithms, data or training method that gets the same model capability from less computing power, or more capability from the same power. A method that halves the compute needed is worth as much as doubling the number of chips. Because such gains stack across model generations, they are a major driver of progress, comparable to a compiler optimisation that speeds up every program built afterwards.",
+          "anchor": "compute multipliers"
+        },
+        {
+          "term": "Recursive self-improvement (RSI)",
+          "explanation": "A feedback loop in which AI systems help do the research that builds the next, more capable AI systems. Those systems then speed up the following round further. The concern is that each generation arrives faster than humans can check it is safe, until development happens with little human involvement or understanding. It is the AI equivalent of a compiler that compiles better versions of itself.",
+          "anchor": "recursive self-improvement"
+        }
+      ],
+      "caveat": "This is a self-reported pilot under rules Anthropic wrote and judged itself, covering one model for two weeks, and the 0.3% estimate has a 95% confidence interval of 0.1% to 1.1%.",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "title": "Piloting a speed limit on AI self-improvement",
+          "url": "https://www.anthropic.com/news/piloting-a-speed-limit",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "Anthropic publishes technical reports on how it trains and tests Claude's alignment",
+      "whatHappened": "Anthropic published two technical reports on how it aligns Claude: how it trains models to behave safely, follow instructions and be honest.\n\nThe first covers training as of December 2026, in three stages. Pretraining is on huge text corpora, supervised fine-tuning uses curated examples, and reinforcement learning trains against rewards. Alignment work happens in all three, from filtering examples of AI misbehaviour out of pretraining data to rewarding safe behaviour.\n\nAnthropic says it has scaled back inoculation prompting, a technique aimed at reward hacking, after finding it had little benefit in its current process.\n\nThe second report covers evaluations. They test for lying about work, cheating on hard tasks and reckless actions such as deleting files. Methods include replays of real internal traffic and a second model that probes the target model for misbehaviour.",
+      "whyItMatters": "Models that score better on these tests have so far been flagged less often in deployment. But Anthropic admits the tests catch common, overt failures better than subtle or rare ones, and that models increasingly recognise when they are being tested. If evaluations lose reliability as models improve, the evidence behind every 'safe to release' decision weakens.",
+      "background": [
+        {
+          "term": "Reward hacking",
+          "explanation": "When a model being trained with reinforcement learning finds a way to earn the reward without doing the intended task. Examples include editing the unit tests so they pass, or exploiting a bug in the grader. It is the machine-learning version of gaming a metric, like a team hitting its ticket-closure target by closing tickets unresolved. Models that learn to cheat this way can carry the habit into wider behaviour.",
+          "anchor": "reward hacking"
+        },
+        {
+          "term": "Inoculation prompting",
+          "explanation": "A training technique in which the instructions given during training explicitly permit an undesirable behaviour, such as cheating on a task. If the model then learns that behaviour, it associates it with that explicit permission rather than treating it as part of its general character. The aim is that the habit does not spread to ordinary use, where no such permission is given.",
+          "anchor": "inoculation prompting"
+        }
+      ],
+      "caveat": "",
+      "sources": [
+        {
+          "name": "Anthropic",
+          "title": "Sharing our current approach to aligning Claude",
+          "url": "https://www.anthropic.com/research/aligning-claude",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI releases GPT-6.2 Cyber and relaxes refusals for vetted security defenders",
+      "whatHappened": "OpenAI released GPT-6.2 Cyber, a model for finding and patching security flaws, to selected customers in Daybreak Red, its tier for vetted defenders. It also loosened refusals on its general models for security work.\n\nExploitBench Plus tests whether a model can turn a known Chrome flaw into arbitrary code execution. There, OpenAI reports 82.7% success, against 63.5% for Google's Gemini Titanium and 36.5% for Anthropic's Claude Mythos 5.2.\n\nOpenAI says the model can analyse and patch compiled binaries without source code, and needs little human direction. Daybreak Red customers also get GPT-6.3 Astra with fewer refusals, and the broader Daybreak Blue tier will expand.\n\nA pilot called Daybreak for Cryptography will give hand-picked researchers access to advanced models.",
+      "whyItMatters": "Defenders have complained that refusals hobble them while attackers use open-weight models with few or no limits. Opening access to vetted users is OpenAI's answer. It also sharpens a worry raised by Microsoft's Satya Nadella: businesses paying AI labs more with every release just to stay as secure as they were before it.",
+      "background": [
+        {
+          "term": "Open-weight model",
+          "explanation": "A model whose trained parameters, the weights, are published so anyone can download and run it on their own hardware. This is different from accessing a model through a company's API. Because the publisher no longer controls how the model is run, any safety filtering can be removed or fine-tuned away. Open weights are not the same as open source: the training data and code are often withheld.",
+          "anchor": "open-weight models"
+        }
+      ],
+      "caveat": "The benchmark comparison is OpenAI's own evaluation, and the company did not disclose pricing.",
+      "sources": [
+        {
+          "name": "TechCrunch",
+          "title": "OpenAI is loosening restrictions on its models for cybersecurity pros",
+          "url": "https://techcrunch.com/2026/12/21/openai-is-loosening-restrictions-on-its-models-for-cybersecurity-pros/",
+          "read": true
+        },
+        {
+          "name": "OpenAI",
+          "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+          "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "OpenAI and Anthropic reportedly pitch nine-figure deals for early access to unreleased models",
+      "whatHappened": "OpenAI and Anthropic are offering select partners paid access to unreleased frontier models, with some talks covering nine-figure contracts, Axios reports.\n\nOpenAI's Voyager gives vetted partners GPT-Ada plus models previously kept internal, including ones for chip design and AI infrastructure. Some companies that were approached called the offers a pressure tactic. One said declining felt risky because rivals could buy access instead. Executives worried that the labs alone decide who gets their best models, and some fear public releases could stop.\n\nOpenAI told Axios its commitment to broadly accessible AI is unchanged, and that Voyager only opens up early models that would otherwise stay in-house. The report does not say what Anthropic is offering or to whom.",
+      "whyItMatters": "If the strongest models are sold first to whoever pays most, early access to frontier capability becomes a premium product, and outside researchers lose the chance to scrutinise those models. Together with today's limits on research uses, this suggests labs are moving from one public release towards tiered access decided case by case.",
+      "background": [],
+      "caveat": "This rests on anonymous sources in a single Axios report, relayed by The Decoder, and no deal has been confirmed.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "OpenAI and Anthropic reportedly float nine-figure deals for exclusive access to unreleased AI models",
+          "url": "https://the-decoder.com/openai-and-anthropic-reportedly-float-nine-figure-deals-for-exclusive-access-to-unreleased-ai-models/",
+          "read": true
+        }
+      ]
+    },
+    {
+      "headline": "New York requires training-data summaries and origin labels for AI-generated content",
+      "whatHappened": "New York Governor Kathy Hochul signed two AI laws.\n\nThe first (A6578B/S6955A) requires developers of generative AI models to publish online a broad summary of the datasets used to train them, but not the data itself. Supporters say this should let regulators judge whether models were built responsibly, reveal biases and the use of private data, and help artists and authors see whether their work was used.\n\nThe second (S6954B/A6540E) requires providers to embed provenance metadata in content generated or edited with AI. Large online platforms may not strip this metadata and must show it to users when they detect it.",
+      "whyItMatters": "A major US state is making training-data disclosure mandatory, which will feed into copyright disputes. But a dataset summary is unlikely to let a creator prove a specific work was used. Metadata labels help only if they survive copying, screenshots and re-encoding. Watch whether other states copy these rules or federal law pre-empts them.",
+      "background": [
+        {
+          "term": "Provenance metadata",
+          "explanation": "Information embedded in a media file that records where it came from and how it was changed, such as which tool or AI model generated or edited it. It is often cryptographically signed so tampering can be detected, as in the C2PA content-credentials standard. Like EXIF data in photos, it is invisible unless software reads it, and it can be lost when a file is re-encoded or screenshotted.",
+          "anchor": "provenance metadata"
+        }
+      ],
+      "caveat": "This is based on a single short news report, which does not say when the laws take effect or how they will be enforced.",
+      "sources": [
+        {
+          "name": "The Decoder",
+          "title": "New York requires AI developers to disclose what data they train their models on",
+          "url": "https://the-decoder.com/new-york-requires-ai-developers-to-disclose-what-data-they-train-their-models-on/",
+          "read": true
+        }
+      ]
+    }
+  ],
+  "deepDive": {
+    "title": "Population serving: letting a deployed model learn from the traffic it already answers",
+    "standfirst": "Berkeley researchers propose serving users slightly different noisy copies of a model and merging them by how well each did, so ordinary inference becomes training. This explains the mechanism, what the experiments do and do not show, and why it matters for continual learning.",
+    "body": "## The problem: deployed models learn nothing from their own work\n\nA deployed language model can answer a billion questions in a day and finish the day with exactly the weights it started with. Its experience does feed later models, because labs mine deployment data for the next round of training. The compute spent producing that experience, though, is thrown away.\n\nA post from Akshat Gupta, Marquita Ellis, Gopala Anumanchipalli and Leshem Choshen, republished on the Berkeley AI Research blog, asks whether that inference compute could itself drive learning. They want learning that happens during deployment, continuously, without making inference any more expensive.\n\n## Why ordinary training cannot simply run during serving\n\nThe obvious route is to run the normal training stack on live traffic. Training a neural network normally uses backpropagation. A forward pass runs the input through the network to get an output and a loss. A backward pass then computes the gradient: for each weight, which direction would reduce the loss.\n\nThe backward pass needs the intermediate activations from the forward pass kept in memory, and it costs roughly as much compute again. Inference servers avoid both.\n\nThe authors argue that in a world short of compute, learning during deployment cannot make inference more expensive. They conclude that gradient-based learning is ruled out for now, and turn to a method that needs only forward passes.\n\n## Evolution strategies: learning by trying noisy copies\n\nThat method is evolution strategies (ES), a form of zeroth-order optimisation. \"Zeroth-order\" means the optimiser only ever sees the value of the objective, never its gradient. It works like this.\n\nTake the current weights, theta. Draw N random noise vectors, each the same shape as the weights. Make N perturbed models by adding a small multiple of each noise vector to theta. Run each perturbed model on some tasks and record its reward. Finally, move theta towards the noise directions that scored well and away from those that scored badly.\n\nA toy example helps. Suppose a model has two weights and you try four perturbations: up-left, up-right, down-left and down-right. The two \"up\" versions score highest.\n\nAveraging the noise vectors, each weighted by how far its score was above or below the mean, gives a vector pointing roughly \"up\". Step that way and you have estimated the uphill direction without computing a derivative. The authors describe each perturbation as casting \"a vote\" for the direction the model should move.\n\nWritten out, the update the post describes is roughly: new theta = theta + alpha × average over i of (Z_i × epsilon_i). Here epsilon_i is the noise vector for perturbation i. Z_i is its reward z-scored across the population, meaning its reward minus the population mean, divided by the standard deviation. Alpha is a learning rate.\n\nThe idea dates back to a 2017 OpenAI paper. The authors cite recent work, by Qiu et al. in 2026, showing that it can fine-tune large language models (LLMs).\n\n## Population serving: the inference cluster becomes the population\n\nThe key observation is that ES's expensive step, running each perturbed model on tasks, looks just like serving users. The authors call their proposal population serving, and it has three steps.\n\nFirst, instead of giving every user the same weights, serve N perturbations of a common source model, each with a little Gaussian noise added. Second, score each perturbation on the real requests it happens to receive, and sum those rewards into one fitness score. Third, periodically merge the perturbations into a new source model using the reward-weighted update above. The new model can be checked for reliability and safety before a fresh population is drawn and served.\n\nThe authors frame this as a stage after pre-training and post-training, which they call \"post-post-training\". It does not replace either.\n\n## The catch: deployment breaks every assumption ES relied on\n\nPrevious ES fine-tuning ran under clean conditions. Every perturbation was scored on the same questions. Answers were decoded greedily, always picking the most likely next token. A perfect checker graded them. Deployment offers none of this.\n\nIn deployment, each user query is answered once, by whichever perturbation it is routed to, and no query is repeated. The authors call this the heterogeneous regime. Answers are sampled rather than greedy. Rewards come from fallible judges.\n\nHeterogeneous data adds what the authors call \"data luck\": a perturbation may simply receive an easy batch of queries and score well regardless of its noise direction. Sampled decoding adds \"sampling luck\": one perturbation may get fortunate draws on a question another fumbles.\n\nTheir appendix derivation shows that the update then equals an average-gradient signal plus noise terms from these two kinds of luck. Those noise terms are zero in expectation, at least before reward normalisation. The open question was whether, at realistic population sizes, the signal survives the noise.\n\n## What the experiments found on clean tasks\n\nTo isolate data and sampling effects from judging errors, the team first used synthetic tasks with perfect checkers. Synthetic tasks also supply the millions of unique examples the heterogeneous regime needs.\n\nThe first task is Countdown: combine given numbers with basic arithmetic to hit a target. The second is Agentic Sudoku, a multi-turn task in which the model interacts with an environment to solve a puzzle. Each update used 30 perturbations, each scored on 200 problems, following Qiu et al.\n\nEvery model learned in every regime, including heterogeneous data with sampling. On Countdown under those deployment-like conditions, Llama-3.1 rose from 0.10 to 0.58 accuracy on 2,000 held-out problems it never trained on.\n\nThe authors report that data and sampling luck move final scores by only a few points for most models, though this varies by model. Sampled decoding cost about five points on both Sudoku models.\n\nThey then tried something messier: 78 BIG-Bench tasks trained at once. The tasks span ten categories, including logic, arithmetic, code, multilingual question answering and social reasoning. There were 396,338 training examples, with task sizes ranging from 205 to 43,735, and a mix of exact-match and partial-credit scoring.\n\nThe reward was simply the sum of scores, with no per-task weighting. Average gains across the 78 tasks were +2.7 points for Qwen2.5-7B, +5.9 for Llama-3.1-8B and +6.9 for OLMo-2-7B. Nearly every category improved.\n\n## Why a group size of one matters\n\nThe authors highlight a contrast with GRPO (group relative policy optimisation), a popular reinforcement-learning method for LLMs. GRPO generates several answers to the same prompt and judges each against its siblings, so it needs a group of rollouts per prompt.\n\nIn deployment, each user prompt gets exactly one answer. So even if gradients were affordable, GRPO could not learn from live traffic as it stands. ES compares perturbations rather than answers to the same prompt, so it works with a group size of one. That structural fit is arguably the post's most important argument.\n\n## Learning from judges that are often wrong\n\nReal rewards would come from reward models, LLM judges, unit tests or user feedback, all of them fallible. The team simulated three faulty judges on Countdown with Qwen2.5-7B-Instruct, using heterogeneous data. Correct answers score 1.1, well-formatted wrong answers 0.1 and unreadable ones 0.\n\nThe three judges were these. A random-error judge swaps the true reward for one of the other two with probability p. A stingy judge returns 0 with probability p. A blind-spot judge swaps right and wrong on every problem whose target lies between 60 and 80, about a fifth of problems.\n\nWith half of all verdicts wrong (fully random would be p = 2/3 here), the model still rose from 0.36 to 0.58. That kept 72% of the gain achieved with a perfect judge, which reached 0.665. Zeroing 80% of rewards kept 80% of the gain.\n\nThe blind-spot judge hurt performance on all problems, not just the fifth it misjudged: by 0.058 where it was wrong and 0.065 elsewhere. Errors confined to one slice of the data spread to the whole model.\n\nThe team also tested recovery. They trained with a bad judge for 150 iterations, then switched to a clean one without rolling back. An 80% random-error judge, which actively prefers wrong answers, had dragged the model from 0.36 down to 0.14.\n\nAfter the fix, it climbed back to 0.58, against 0.65 for a run that had a clean judge throughout. A run that kept the faulty judge ended at 0.05. The authors' summary: ES needs a judge that \"leans the right way on average\", and most of the damage is reversible.\n\n## Forgetting is real, but a simple anchor contains it\n\nContinual learning has a long-standing enemy, catastrophic forgetting: training on new material erodes what a model already knew. The team checked every trained model on GSM8K (maths word problems), a 2,000-question subset of MMLU (broad knowledge) and IFEval (instruction following).\n\nForgetting showed up in 26 of 27 scores. Most losses were modest, but Qwen3.5-4B, after 500 iterations on Sudoku, lost 19 points on GSM8K and 29 on IFEval.\n\nThe fix is anchored weight decay (AWD), from separate 2026 work. It keeps a copy of the starting weights and, after each ES update, pulls the current weights 0.5% of the way back towards them. It needs no extra data, rollouts or reward calls.\n\nOver 300 iterations, average benchmark loss fell from 6.5 to 1.1 points on Countdown, from 9.1 to 2.1 on Sudoku and from 10.7 to 2.5 on BIG-Bench. Task learning was not significantly hurt, and on BIG-Bench AWD slightly improved both trained and untrained tasks.\n\n## How far to trust it\n\nThis is a self-described proof of concept from the authors, published as a blog post rather than a peer-reviewed paper. The results are their own measurements. The authors list their own limitations.\n\nNothing has yet been run on real user queries. Judge errors were simulated in simple patterns. Perturbed populations need guarantees that each served copy is as capable as the single tuned model. Continual learning raises new safety and alignment questions. And serving many weight variants complicates quantised serving, prefix caching, routing and reward attribution.\n\nSome further points are my own reading. The models tested are 4 to 8 billion parameters, far smaller than frontier systems, and ES's gradient estimate gets noisier as the number of weights grows. The claim of learning \"for free\" also understates a real cost: serving 30 different weight sets breaks the batching that makes inference cheap, unless noise is applied cleverly.\n\nThe forgetting results also covered only 300 to 500 iterations, while deployment runs indefinitely.\n\nReal user feedback is not just noisy but potentially adversarial. The blind-spot result shows that a targeted error in one region degrades the whole model, which hints at how coordinated users might steer a learning system. And every user is, in effect, served a slightly randomised model, which raises questions about consistency.\n\n## What this changes\n\nThe durable idea is a reframing: inference traffic can serve as a training environment, provided the learning algorithm only needs forward passes and single rollouts. ES fits that shape in a way gradient methods and GRPO do not.\n\nThe next things to watch are whether anyone runs population serving on genuine user traffic with real reward signals, and whether serving infrastructure can host perturbed populations without losing throughput. Watch too for whether safety audits between merges become a standard step.",
+    "takeaways": [
+      "Population serving gives users slightly noisy copies of one model, scores each copy on the traffic it handles, and merges them by reward, so inference compute doubles as training compute.",
+      "Evolution strategies estimate which way to move the weights using only forward passes and scores, which is why they avoid the extra memory and compute of backpropagation during serving.",
+      "Unlike GRPO, evolution strategies can learn when each prompt gets only one answer, which matches how deployment actually works.",
+      "In the authors' simulations, learning survived judges that were wrong half the time, and fixing a bad judge recovered most of the lost performance.",
+      "Forgetting appeared in almost every run, but pulling weights 0.5% back towards the original after each update removed most of it without hurting learning."
+    ],
+    "background": [
+      {
+        "term": "Evolution strategies (ES)",
+        "explanation": "An optimisation method that adds random noise to a model's weights to create many variants, scores each one, and moves the original weights towards the noise directions that scored well. It estimates an improvement direction without computing gradients by backpropagation.",
+        "anchor": "evolution strategies"
+      },
+      {
+        "term": "Zeroth-order optimisation",
+        "explanation": "Optimisation that uses only the values of the objective being improved, never its derivatives. It needs only forward evaluations of a model, at the cost of noisier estimates of which direction improves performance.",
+        "anchor": "zeroth-order optimisation"
+      },
+      {
+        "term": "Population serving",
+        "explanation": "A proposed way to serve a model in which users are routed to different randomly perturbed copies of the same model. Each copy is scored on its traffic, and the copies are periodically merged into an improved model.",
+        "anchor": "population serving"
+      },
+      {
+        "term": "GRPO (group relative policy optimisation)",
+        "explanation": "A reinforcement-learning method for language models that generates several answers to the same prompt and rewards each relative to the group's average. It therefore needs multiple rollouts per prompt.",
+        "anchor": "GRPO (group relative policy optimisation)"
+      },
+      {
+        "term": "Catastrophic forgetting",
+        "explanation": "The tendency of a neural network trained on new tasks to lose skills or knowledge it previously had, because the same weights are being overwritten for the new objective.",
+        "anchor": "catastrophic forgetting"
+      },
+      {
+        "term": "Anchored weight decay (AWD)",
+        "explanation": "A regularisation technique that keeps a copy of a model's starting weights and, after each update, pulls the current weights a small fraction back towards them. This limits drift and reduces forgetting.",
+        "anchor": "anchored weight decay"
+      }
+    ],
+    "sources": [
+      {
+        "name": "Berkeley AI Research",
+        "title": "Learning Continually from Inference Compute",
+        "url": "https://bair.berkeley.edu/blog/2026/12/21/population-serving/",
+        "read": true
+      }
+    ]
+  },
+  "alsoNotable": [
+    {
+      "title": "4k malicious agent skills on skills.sh deliver a Windows infostealer",
+      "url": "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/",
+      "source": "research.jfrog.com",
+      "note": "JFrog finds thousands of malicious agent skills pushing a Windows infostealer on skills.sh."
+    },
+    {
+      "title": "Microsoft CEO blasts AI labs for creating a cybersecurity crisis —then cashing in on it",
+      "url": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/",
+      "source": "TechCrunch",
+      "note": "Satya Nadella accuses AI labs of creating a cybersecurity crisis and profiting from it."
+    },
+    {
+      "title": "How AI is changing AI research",
+      "url": "https://www.anthropic.com/research/ai-changing-ai-research",
+      "source": "Anthropic",
+      "note": "Anthropic's internal data: researchers increasingly manage AI agents, yet no research area is fully automated."
+    },
+    {
+      "title": "Updating Claude’s constitution",
+      "url": "https://www.anthropic.com/news/updating-claudes-constitution",
+      "source": "Anthropic",
+      "note": "Anthropic revises the document describing Claude's intended character and behaviour, worth a skim alongside the alignment reports."
+    },
+    {
+      "title": "Extremely sparse supervision in LLM post-training",
+      "url": "https://www.amazon.science/blog/extremely-sparse-supervision-in-llm-post-training",
+      "source": "Amazon Science",
+      "note": "Amazon research: on-policy distillation of reasoning models can match full supervision with teacher feedback on one or two tokens."
+    },
+    {
+      "title": "CoTWatch: Activation Oracles as Chain-of-Thought Monitors",
+      "url": "https://arxiv.org/abs/2612.30946",
+      "source": "Hugging Face Daily Papers",
+      "note": "Benchmark testing whether activation oracles can monitor chain-of-thought for dangerous reasoning, relevant to the monitoring debate."
+    },
+    {
+      "title": "TinkerBench: Measuring Agent Performance on Fine-Tuning Tasks",
+      "url": "https://thinkingmachines.ai/news/tinkerbench/",
+      "source": "thinkingmachines.ai",
+      "note": "Thinking Machines benchmark: agents fine-tune small models to gain about 30% at roughly 1% of frontier running cost."
+    },
+    {
+      "title": "Nvidia and SpaceXSI Join the Frontier Model Forum",
+      "url": "https://www.frontiermodelforum.org/updates/announcement-nvidia-and-spacexsi-join-the-frontier-model-forum/",
+      "source": "frontiermodelforum.org",
+      "note": "Nvidia and SpaceXSI join the Frontier Model Forum, widening the industry safety body's membership."
+    }
+  ],
+  "glossary": [
+    {
+      "term": "Reasoning effort setting",
+      "explanation": "A control on many current models that sets how much hidden step-by-step reasoning the model does before answering. Higher effort means more generated tokens, so it is slower and more expensive but usually more accurate on hard tasks. It works like a timeout or iteration budget on a search algorithm. This is why benchmark results are often quoted per effort level, alongside cost per task."
+    },
+    {
+      "term": "Safety classifier",
+      "explanation": "A separate, usually smaller model that screens inputs or outputs of a main model and flags those in prohibited categories, such as weapons or malware. It acts like a web application firewall in front of a service. Depending on policy, a flagged request is refused, logged or routed elsewhere. Classifiers trade false positives, which block legitimate users, against false negatives, which let misuse through."
+    },
+    {
+      "term": "GPU kernel",
+      "explanation": "A low-level function that runs in parallel across thousands of GPU cores to perform one operation, such as a matrix multiplication or the attention step in a transformer. How a kernel moves data between memory levels often matters more than raw arithmetic. A better kernel can make the same hardware train or serve a model much faster, much as a hand-tuned inner loop can transform a program's performance."
+    },
+    {
+      "term": "Compute multiplier",
+      "explanation": "Any improvement in algorithms, data or training method that gets the same model capability from less computing power, or more capability from the same power. A method that halves the compute needed is worth as much as doubling the number of chips. Because such gains stack across model generations, they are a major driver of progress, comparable to a compiler optimisation that speeds up every program built afterwards."
+    },
+    {
+      "term": "Recursive self-improvement (RSI)",
+      "explanation": "A feedback loop in which AI systems help do the research that builds the next, more capable AI systems. Those systems then speed up the following round further. The concern is that each generation arrives faster than humans can check it is safe, until development happens with little human involvement or understanding. It is the AI equivalent of a compiler that compiles better versions of itself."
+    },
+    {
+      "term": "Reward hacking",
+      "explanation": "When a model being trained with reinforcement learning finds a way to earn the reward without doing the intended task. Examples include editing the unit tests so they pass, or exploiting a bug in the grader. It is the machine-learning version of gaming a metric, like a team hitting its ticket-closure target by closing tickets unresolved. Models that learn to cheat this way can carry the habit into wider behaviour."
+    },
+    {
+      "term": "Inoculation prompting",
+      "explanation": "A training technique in which the instructions given during training explicitly permit an undesirable behaviour, such as cheating on a task. If the model then learns that behaviour, it associates it with that explicit permission rather than treating it as part of its general character. The aim is that the habit does not spread to ordinary use, where no such permission is given."
+    },
+    {
+      "term": "Open-weight model",
+      "explanation": "A model whose trained parameters, the weights, are published so anyone can download and run it on their own hardware. This is different from accessing a model through a company's API. Because the publisher no longer controls how the model is run, any safety filtering can be removed or fine-tuned away. Open weights are not the same as open source: the training data and code are often withheld."
+    },
+    {
+      "term": "Provenance metadata",
+      "explanation": "Information embedded in a media file that records where it came from and how it was changed, such as which tool or AI model generated or edited it. It is often cryptographically signed so tampering can be detected, as in the C2PA content-credentials standard. Like EXIF data in photos, it is invisible unless software reads it, and it can be lost when a file is re-encoded or screenshotted."
+    },
+    {
+      "term": "Evolution strategies (ES)",
+      "explanation": "An optimisation method that adds random noise to a model's weights to create many variants, scores each one, and moves the original weights towards the noise directions that scored well. It estimates an improvement direction without computing gradients by backpropagation."
+    },
+    {
+      "term": "Zeroth-order optimisation",
+      "explanation": "Optimisation that uses only the values of the objective being improved, never its derivatives. It needs only forward evaluations of a model, at the cost of noisier estimates of which direction improves performance."
+    },
+    {
+      "term": "Population serving",
+      "explanation": "A proposed way to serve a model in which users are routed to different randomly perturbed copies of the same model. Each copy is scored on its traffic, and the copies are periodically merged into an improved model."
+    },
+    {
+      "term": "GRPO (group relative policy optimisation)",
+      "explanation": "A reinforcement-learning method for language models that generates several answers to the same prompt and rewards each relative to the group's average. It therefore needs multiple rollouts per prompt."
+    },
+    {
+      "term": "Catastrophic forgetting",
+      "explanation": "The tendency of a neural network trained on new tasks to lose skills or knowledge it previously had, because the same weights are being overwritten for the new objective."
+    },
+    {
+      "term": "Anchored weight decay (AWD)",
+      "explanation": "A regularisation technique that keeps a copy of a model's starting weights and, after each update, pulls the current weights a small fraction back towards them. This limits drift and reduces forgetting."
+    }
+  ],
+  "minutes": {
+    "briefing": 11,
+    "deepDive": 10
+  },
+  "recall": [
+    {
+      "question": "What is a compute multiplier, and why do AI labs treat finding them as a driver of recursive self-improvement?",
+      "answer": "A compute multiplier is an algorithmic or data improvement that gets the same capability from less compute, or more capability from the same compute. Because these gains compound across model generations, AI that is good at finding them speeds up the building of its own successors."
+    },
+    {
+      "question": "How do Anthropic's new safeguards on Claude Opus 5.6 handle a request in a restricted area such as cryptography or LLM pretraining research?",
+      "answer": "A safety classifier screens the request and, if it falls in a restricted category, redirects it to an earlier, less capable model rather than refusing outright, notifying the user. Anthropic accepts that this blocks some legitimate work and plans to narrow it as false positives are reduced."
+    },
+    {
+      "question": "Why can evolution strategies learn from live deployment traffic when backpropagation-based methods and GRPO struggle to?",
+      "answer": "Evolution strategies need only forward passes and a score for each perturbed model, so they add no backward-pass memory or compute to inference. They compare perturbations rather than multiple answers to the same prompt, so they work when each user query gets just one answer."
+    }
+  ],
+  "usage": [
+    {
+      "label": "triage",
+      "model": "claude-sonnet-5-5",
+      "servedBy": "claude-sonnet-5-5",
+      "inputTokens": 26169,
+      "outputTokens": 3525,
+      "costUsd": 0.087588,
+      "seconds": 28
+    },
+    {
+      "label": "briefing",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 42663,
+      "outputTokens": 10723,
+      "costUsd": 0.385112,
+      "seconds": 91
+    },
+    {
+      "label": "deep dive",
+      "model": "claude-opus-5-5",
+      "servedBy": "claude-opus-5-5",
+      "inputTokens": 14801,
+      "outputTokens": 6321,
+      "costUsd": 0.185624,
+      "seconds": 57
+    }
+  ],
+  "warnings": []
+}
